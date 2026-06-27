@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Convolutional Neural Networks — AI Learning Hub</title>
+  <meta name="description" content="Learn Convolutional Neural Networks: convolutions, pooling, feature maps, and modern architectures like ResNet. Understand how CNNs revolutionized computer vision."/>
+  <script>(function(){var s=localStorage.getItem('ai-hub-theme');var m=window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',s?JSON.parse(s):(m?'dark':'light'));})();</script>
+    <link rel="stylesheet" href="../../assets/css/tokens.css"/>
+  <link rel="stylesheet" href="../../assets/css/reset.css"/>
+  <link rel="stylesheet" href="../../assets/css/typography.css"/>
+  <link rel="stylesheet" href="../../assets/css/layout.css"/>
+  <link rel="stylesheet" href="../../assets/css/components.css"/>
+  <link rel="stylesheet" href="../../assets/css/animations.css"/>
+  <link rel="stylesheet" href="../../assets/css/themes.css"/>
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/logo.svg"/>
+</head>
+<body data-page="lesson" data-domain="deep-learning" data-lesson="cnn">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <nav class="nav" role="navigation" aria-label="Main navigation"><div class="nav__inner"><a href="../../index.html" class="nav__brand"><img src="../../assets/images/logo.svg" alt="" class="nav__logo-img" width="32" height="32"/><span class="nav__brand-name">AI Learning Hub</span></a><div class="nav__links" role="list"><a href="../../catalog.html" class="nav__link">Catalog</a><a href="../../catalog.html" class="nav__link">Learning Paths</a><a href="../../glossary.html" class="nav__link">Glossary</a><a href="../../resources.html" class="nav__link">Resources</a></div><div class="nav__actions"><button class="btn-search" data-search-open aria-label="Search"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Search…<span class="kbd">Ctrl K</span></button><button class="btn-icon" id="theme-toggle" aria-label="Switch to light mode"><svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button class="nav__hamburger btn-icon" aria-label="Open navigation menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div></div></nav>
+  <div id="drawer-overlay" class="drawer-overlay"></div>
+  <div id="drawer" class="drawer" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;"><a href="../../index.html" class="nav__brand"><img src="../../assets/images/logo.svg" alt="" width="28" height="28"/><span class="nav__brand-name" style="font-size:.9rem;">AI Learning Hub</span></a><button id="drawer-close" class="btn-icon" aria-label="Close menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><nav style="display:flex;flex-direction:column;gap:4px;margin-bottom:24px;"><a href="../../index.html" class="sidebar-link">🏠 Home</a><a href="../../catalog.html" class="sidebar-link">📚 Catalog</a><a href="../../catalog.html" class="sidebar-link">🗺️ Learning Paths</a><a href="../../glossary.html" class="sidebar-link">📝 Glossary</a><a href="../../resources.html" class="sidebar-link">📁 Resources</a></nav><div id="drawer-nav"></div></div>
+  <div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-hidden="true"><div id="search-backdrop" class="search-modal__backdrop"></div><div class="search-modal__box"><div class="search-modal__input-wrap"><svg class="search-modal__icon" width="18" height="18" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input id="search-input" class="search-modal__input" type="search" placeholder="Search…" autocomplete="off" aria-label="Search input" role="combobox" aria-expanded="false" aria-controls="search-results"/><button id="search-close" class="search-modal__esc">Esc</button></div><div id="search-results" class="search-results" role="listbox"></div><div class="search-footer"><span>↑↓ Navigate</span><span>↵ Select</span><span>Esc Close</span></div></div></div>
+
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main-content lesson-article" id="main-content" role="main">
+      <nav class="breadcrumb"><a href="../../index.html">Home</a><span class="breadcrumb__sep">/</span><a href="../../catalog.html?domain=deep-learning">Deep Learning</a><span class="breadcrumb__sep">/</span><span class="breadcrumb__current">Convolutional Neural Networks</span></nav>
+      <header class="lesson-header">
+        <div class="lesson-header__badges"><span class="badge badge--dl">Deep Learning</span><span class="badge badge--intermediate">Intermediate</span></div>
+        <h1>Convolutional Neural Networks</h1>
+        <div class="lesson-meta"><span class="lesson-meta__item"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v3.5l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 15 min read</span><span>📖 Lesson 3 of 4</span></div>
+      </header>
+
+      <p class="lead">Convolutional Neural Networks (CNNs) transformed computer vision by exploiting the spatial structure of images. Instead of flattening pixels into a vector and feeding them into a fully-connected network, CNNs apply learned filters that slide across the image, detecting edges, textures, shapes, and eventually complete objects — all while using dramatically fewer parameters than dense layers.</p>
+
+      <h2 id="convolution-operation">The Convolution Operation</h2>
+      <p>A convolution is a mathematical operation that slides a small matrix called a <strong>kernel</strong> (or filter) across the input image, computing the dot product at each position. Formally, given an input I and a kernel K of size k×k, the output feature map at position (i, j) is: <strong>S(i, j) = (I ∗ K)(i, j) = Σ<sub>m</sub>Σ<sub>n</sub> I(i+m, j+n) · K(m, n)</strong>.</p>
+      <p>Each kernel detects a specific pattern — vertical edges, horizontal edges, corners, textures. In practice, a convolutional layer learns many kernels simultaneously. The number of kernels determines the depth of the output feature map. For example, a layer with 64 kernels applied to a 224×224 RGB image (3 channels) produces an output volume of shape 224×224×64.</p>
+      <p>Three hyperparameters control the spatial size of the output: <strong>stride</strong> (how many pixels the kernel moves between applications), <strong>padding</strong> (adding zeros around the border to preserve spatial dimensions), and <strong>kernel size</strong> (commonly 3×3, 5×5, or 7×7). A 3×3 kernel with stride 1 and same-padding preserves the input's height and width.</p>
+
+      <div class="diagram"><figure class="diagram__inner"><svg viewBox="0 0 600 200" width="100%" xmlns="http://www.w3.org/2000/svg"><defs><marker id="cnn-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0l10 5-10 5Z" fill="#6366F1"/></marker></defs><rect x="10" y="50" width="80" height="80" rx="6" fill="#6366F1" opacity="0.6"/><text x="50" y="95" text-anchor="middle" fill="#fff" font-size="10">224×224×3</text><text x="50" y="40" text-anchor="middle" fill="#6366F1" font-size="11">Input</text><path d="M90 90h30" stroke="#6366F1" stroke-width="2" marker-end="url(#cnn-arrow)"/><rect x="120" y="45" width="60" height="60" rx="6" fill="#8B5CF6" opacity="0.7"/><text x="150" y="78" text-anchor="middle" fill="#fff" font-size="9">Conv 3×3</text><text x="150" y="92" text-anchor="middle" fill="#fff" font-size="9">64</text><path d="M180 75h20" stroke="#8B5CF6" stroke-width="2" marker-end="url(#cnn-arrow)"/><rect x="200" y="50" width="40" height="40" rx="6" fill="#0EA5E9" opacity="0.7"/><text x="220" y="76" text-anchor="middle" fill="#fff" font-size="9">Pool</text><path d="M240 70h20" stroke="#0EA5E9" stroke-width="2" marker-end="url(#cnn-arrow)"/><rect x="260" y="45" width="60" height="60" rx="6" fill="#8B5CF6" opacity="0.7"/><text x="290" y="72" text-anchor="middle" fill="#fff" font-size="9">Conv 3×3</text><text x="290" y="86" text-anchor="middle" fill="#fff" font-size="9">128</text><path d="M320 75h20" stroke="#8B5CF6" stroke-width="2" marker-end="url(#cnn-arrow)"/><rect x="340" y="60" width="40" height="40" rx="6" fill="#0EA5E9" opacity="0.7"/><text x="360" y="86" text-anchor="middle" fill="#fff" font-size="9">Pool</text><path d="M380 70h20" stroke="#0EA5E9" stroke-width="2" marker-end="url(#cnn-arrow)"/><rect x="400" y="55" width="60" height="60" rx="6" fill="#8B5CF6" opacity="0.7"/><text x="430" y="82" text-anchor="middle" fill="#fff" font-size="9">Conv 3×3</text><text x="430" y="96" text-anchor="middle" fill="#fff" font-size="9">256</text><path d="M460 85l-20 15" stroke="#8B5CF6" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#cnn-arrow)"/><text x="510" y="90" text-anchor="middle" fill="#8B5CF6" font-size="11">× N conv blocks</text><path d="M510 105v15" stroke="#8B5CF6" stroke-width="1.5" stroke-dasharray="3 3"/><rect x="510" y="120" width="80" height="40" rx="8" fill="#10B981" opacity="0.8"/><text x="550" y="146" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">FC Classifier</text></svg><figcaption>A typical CNN architecture: alternating convolution and pooling layers extract hierarchical features, followed by fully-connected classifier layers.</figcaption></figure></div>
+
+      <h2 id="pooling">Pooling: Downsampling Without Parameters</h2>
+      <p>Pooling layers reduce the spatial dimensions of feature maps, providing <strong>translation invariance</strong> (small shifts in the input produce the same pooled output) and controlling overfitting by reducing the number of parameters. The most common form is <strong>max pooling</strong>, which slides a 2×2 window with stride 2 across the feature map and retains the maximum value in each window. This halves the spatial dimensions while preserving the depth.</p>
+      <p>Average pooling is an alternative that computes the mean within each window, though max pooling generally performs better for object detection tasks because it preserves the strongest activations. Global average pooling is sometimes used before the final classifier layer, replacing flatten operations entirely by reducing each feature map to a single value.</p>
+
+      <div class="callout callout--tip"><span class="callout__icon">💡</span><div class="callout__content"><div class="callout__title">Why Pooling Works</div><div class="callout__body">Pooling provides built-in translation invariance. When an object shifts by a few pixels in the input image, its activated features also shift, but pooling over local regions captures the same maximum response regardless of exact position. This is why CNNs can recognize objects regardless of where they appear in the image.</div></div></div>
+
+      <h2 id="modern-architectures">Modern CNN Architectures</h2>
+      <p>The evolution of CNN architectures has been driven by the goal of training ever-deeper networks. Key milestones include:</p>
+
+      <h3 id="alexnet-vgg">AlexNet and VGG</h3>
+      <p>AlexNet (Krizhevsky et al., 2012) was the first deep CNN to win ImageNet, using 5 convolutional layers followed by 3 fully-connected layers, ReLU activations, and dropout. VGG (Simonyan & Zisserman, 2014) simplified the design by using only 3×3 convolutions with stride 1 and same-padding, stacking them to achieve 16–19 layers. VGG demonstrated that depth alone — with a simple, uniform design — significantly improves accuracy.</p>
+
+      <h3 id="resnet">ResNet and Skip Connections</h3>
+      <p>ResNet (He et al., 2015) introduced <strong>residual learning</strong>: instead of learning the desired underlying mapping H(x) directly, the network learns the residual F(x) = H(x) − x, and the original input x is added back via a <strong>skip connection</strong>. Formally, the layer output becomes F(x) + x. This reformulation makes training networks with 50, 101, or even 152 layers possible and stable.</p>
+
+      <div class="code-block" data-lang="python"><div class="code-block__header"><span class="code-block__lang">python</span><button class="code-block__copy" type="button">Copy</button></div>
+      <pre><code><span class="kw">import</span> torch.nn <span class="kw">as</span> nn
+
+<span class="kw">class</span> <span class="nb">BasicBlock</span>(nn.Module):
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="nm">self</span>, in_ch, out_ch, stride=<span class="nb">1</span>):
+        <span class="kw">super</span>().<span class="fn">__init__</span>()
+        <span class="nm">self</span>.conv1 = nn.Conv2d(in_ch, out_ch,
+                            kernel_size=<span class="nb">3</span>, stride=stride, padding=<span class="nb">1</span>)
+        <span class="nm">self</span>.bn1 = nn.BatchNorm2d(out_ch)
+        <span class="nm">self</span>.relu = nn.ReLU(inplace=<span class="nb">True</span>)
+        <span class="nm">self</span>.conv2 = nn.Conv2d(out_ch, out_ch,
+                            kernel_size=<span class="nb">3</span>, stride=<span class="nb">1</span>, padding=<span class="nb">1</span>)
+        <span class="nm">self</span>.bn2 = nn.BatchNorm2d(out_ch)
+        <span class="nm">self</span>.shortcut = nn.Sequential()
+        <span class="kw">if</span> stride != <span class="nb">1</span> <span class="kw">or</span> in_ch != out_ch:
+            <span class="nm">self</span>.shortcut = nn.Sequential(
+                nn.Conv2d(in_ch, out_ch, kernel_size=<span class="nb">1</span>, stride=stride),
+                nn.BatchNorm2d(out_ch))
+
+    <span class="kw">def</span> <span class="fn">forward</span>(<span class="nm">self</span>, x):
+        out = <span class="nm">self</span>.relu(<span class="nm">self</span>.bn1(<span class="nm">self</span>.conv1(x)))
+        out = <span class="nm">self</span>.bn2(<span class="nm">self</span>.conv2(out))
+        out += <span class="nm">self</span>.shortcut(x)
+        <span class="kw">return</span> <span class="nm">self</span>.relu(out)</code></pre></div>
+
+      <h3 id="efficientnet">EfficientNet and Neural Architecture Search</h3>
+      <p>EfficientNet (Tan & Le, 2019) systematically scales network depth, width, and resolution using a compound coefficient. Neural Architecture Search (NAS) automatically discovers optimal architectures by searching over design choices (kernel size, number of layers, connectivity patterns). These methods produce state-of-the-art models that achieve top accuracy with minimal computational cost.</p>
+
+      <h2 id="beyond-classification">Beyond Classification: CNNs for Other Tasks</h2>
+      <p>CNNs extend far beyond image classification. <strong>Semantic segmentation</strong> (U-Net, DeepLab) assigns a class label to every pixel using encoder-decoder architectures. <strong>Object detection</strong> (YOLO, Faster R-CNN) draws bounding boxes around multiple objects and classifies each one. <strong>Image generation</strong> uses transposed convolutions (deconvolutions) to upsample feature maps into high-resolution images in GANs and diffusion models.</p>
+
+      <div class="callout callout--caution"><span class="callout__icon">🛑</span><div class="callout__content"><div class="callout__title">Computational Cost</div><div class="callout__body">Deep CNNs are computationally expensive. Training a ResNet-152 on ImageNet requires weeks on a single GPU. Techniques like depthwise separable convolutions (MobileNet), pruning, and quantization reduce the footprint for mobile and edge deployment. Always consider the inference latency requirements of your application.</div></div></div>
+
+      <h2 id="summary">Summary</h2>
+      <ul>
+        <li>Convolution layers apply learned filters that slide across the input, detecting spatial patterns like edges and textures.</li>
+        <li>Pooling layers downsample feature maps, providing translation invariance and reducing parameter count.</li>
+        <li>Modern CNN architectures (ResNet, EfficientNet) use skip connections, batch normalization, and systematic scaling to train very deep networks.</li>
+        <li>CNNs power image classification, object detection, segmentation, and generation tasks.</li>
+        <li>Computational cost is a key consideration — depthwise separable convolutions enable efficient mobile deployment.</li>
+      </ul>
+
+      <div style="display:flex;align-items:center;gap:var(--space-4);margin-top:var(--space-10);padding:var(--space-5) var(--space-6);background:var(--color-bg-surface);border:1px solid var(--color-border);border-radius:var(--radius-xl);">
+        <button id="mark-complete-btn" class="btn btn--ghost" aria-pressed="false" type="button"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M5 8l2.5 2.5 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="btn-label">Mark Complete</span></button>
+        <a href="../../quiz.html?quiz=cnn-quiz" class="btn btn--primary">Test Your Knowledge →</a>
+      </div>
+      <nav class="lesson-nav" aria-label="Lesson navigation">
+        <a href="backpropagation.html" class="lesson-nav__btn lesson-nav__btn--prev"><span class="lesson-nav__dir"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4l-4 4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Previous</span><span class="lesson-nav__title">Backpropagation & Gradient Descent</span></a>
+        <a href="rnn-lstm.html" class="lesson-nav__btn lesson-nav__btn--next"><span class="lesson-nav__dir">Next <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lesson-nav__title">RNNs & LSTMs</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail" id="toc-rail"></aside>
+  </div>
+  <footer class="footer" role="contentinfo"><div class="footer__bottom" style="max-width:var(--page-max);margin:0 auto;padding:var(--space-6) var(--space-8);"><span>© 2026 AI Learning Hub</span><span style="display:flex;gap:16px;"><a href="../../catalog.html" class="footer__link">Catalog</a><a href="../../glossary.html" class="footer__link">Glossary</a></span></div></footer>
+  <script type="module" src="../../assets/js/main.js"></script>
+</body>
+</html>

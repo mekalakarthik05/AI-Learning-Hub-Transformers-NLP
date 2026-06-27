@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#080C14"/>
+  <title>GPT — Autoregressive Language Models — AI Learning Hub</title>
+  <meta name="description" content="How OpenAI's Generative Pre-trained Transformer uses the Decoder stack for text generation."/>
+  <script>(function(){var s=localStorage.getItem('ai-hub-theme');var m=window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',s?JSON.parse(s):(m?'dark':'light'));})();</script>
+  <link rel="stylesheet" href="../../assets/css/tokens.css"/>
+  <link rel="stylesheet" href="../../assets/css/reset.css"/>
+  <link rel="stylesheet" href="../../assets/css/typography.css"/>
+  <link rel="stylesheet" href="../../assets/css/layout.css"/>
+  <link rel="stylesheet" href="../../assets/css/components.css"/>
+  <link rel="stylesheet" href="../../assets/css/animations.css"/>
+  <link rel="stylesheet" href="../../assets/css/themes.css"/>
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/logo.svg"/>
+</head>
+<body data-page="lesson" data-domain="module-10" data-lesson="gpt-overview">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <nav class="nav" role="navigation" aria-label="Main navigation"><div class="nav__inner"><a href="../../index.html" class="nav__brand"><img src="../../assets/images/logo.svg" alt="" width="32" height="32"/><span class="nav__brand-name">AI Learning Hub</span></a><div class="nav__links" role="list"><a href="../../catalog.html" class="nav__link">Catalog</a><a href="../../glossary.html" class="nav__link">Glossary</a><a href="../../resources.html" class="nav__link">Resources</a></div><div class="nav__actions"><button class="btn-search" id="search-toggle" data-search-open aria-label="Search"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Search�<span class="kbd">Ctrl K</span></button><button class="btn-icon" id="theme-toggle" aria-label="Switch to light mode"><svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button class="nav__hamburger btn-icon" aria-label="Open navigation menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div></div></nav>
+  <div id="drawer-overlay" class="drawer-overlay"></div>
+  <div id="drawer" class="drawer" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-6);">
+      <span style="font-weight:var(--font-bold);font-size:var(--text-lg);">Menu</span>
+      <button id="drawer-close" class="btn-icon" aria-label="Close menu">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15 5L5 15M5 5l10 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div id="drawer-nav"></div>
+  </div>
+
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main-content lesson-article" id="main-content" role="main">
+
+      <nav class="breadcrumb">
+        <a href="../../index.html">Home</a><span class="breadcrumb__sep">/</span><a href="../../catalog.html?domain=module-10">Natural Language Processing</a><span class="breadcrumb__sep">/</span><span class="breadcrumb__current">GPT</span>
+      </nav>
+
+      <header class="lesson-header">
+        <div class="lesson-header__badges">
+          <span class="badge" style="background:rgba(16,185,129,0.15);color:#10B981;">Module 10</span>
+          <span class="badge badge--intermediate">Intermediate</span>
+        </div>
+        <h1>GPT: Generative Pre-trained Transformer</h1>
+        <div class="lesson-meta"><span class="lesson-meta__item">18 min read</span><span>📖 Lesson 4 of 9</span></div>
+      </header>
+
+      <p class="lead">
+        While Google focused on the Encoder for deep comprehension (BERT), OpenAI focused on the Decoder for text generation. The result was GPT, an autoregressive language model that eventually powered ChatGPT.
+      </p>
+
+      <h2 id="why-this-exists">Why Does This Exist?</h2>
+      <p>
+        BERT is excellent at understanding text (e.g., classifying a review as positive or negative), but it is terrible at writing text. Because BERT looks at the whole sentence bidirectionally during training, it cannot effectively generate words one-by-one into an unknown future. GPT was built to solve the generation problem.
+      </p>
+
+      <h2 id="decoder-only">The Decoder-Only Architecture</h2>
+      <p>
+        GPT drops the Encoder entirely and consists only of a massive stack of Transformer Decoders. 
+        Because there is no encoder, there is no need for the "Encoder-Decoder Cross-Attention" sub-layer. A GPT block only contains:
+      </p>
+      <ul>
+        <li>Masked Multi-Head Self-Attention</li>
+        <li>Position-wise Feed-Forward Network</li>
+      </ul>
+
+      <h2 id="autoregressive">Autoregressive Generation</h2>
+      <p>
+        "Autoregressive" means the model predicts future values based on past values. In NLP, this simply means predicting the next word in a sequence. 
+      </p>
+      <p>
+        The <strong>Masked Self-Attention</strong> is crucial here. When training GPT on petabytes of internet text, it processes whole documents at once, but the mask ensures that when predicting word <em>N</em>, it can only see words 1 through <em>N-1</em>. It is forced to learn the statistical patterns of human language from left to right.
+      </p>
+
+      <h2 id="few-shot">Zero-Shot and Few-Shot Learning</h2>
+      <p>
+        Unlike BERT, which requires supervised fine-tuning with a labeled dataset to perform specific tasks, GPT-3 demonstrated that massive autoregressive models exhibit <em>emergent abilities</em>.
+      </p>
+      <p>
+        If a model is large enough and has read enough of the internet, you can simply "prompt" it to perform a task it was never explicitly trained for:
+      </p>
+      <div style="background:var(--color-bg-alt);padding:var(--space-4);border-radius:var(--radius-lg);margin:var(--space-4) 0;font-family:var(--font-mono);">
+        Translate English to French:<br/>
+        cheese => fromage<br/>
+        water => eau<br/>
+        hello => [Model generates "bonjour"]
+      </div>
+      <p>This is known as Few-Shot learning (providing a few examples in the prompt) or Zero-Shot learning (providing no examples, just instructions).</p>
+
+      <div class="real-world-box">
+        <div class="real-world-box__header">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          Real-World Application
+        </div>
+        <p>GitHub Copilot is powered by a descendant of GPT (Codex). By treating programming code as just another language, OpenAI trained an autoregressive decoder on billions of lines of public GitHub repositories, allowing it to predict the next lines of code based on the context of your currently open file.</p>
+      </div>
+
+      <div class="interview-box">
+        <div class="interview-box__header">
+          <div class="interview-box__icon">?</div>
+          <div class="interview-box__title">Interview Question</div>
+        </div>
+        <div class="interview-box__q">"Why does GPT use Masked Self-Attention, whereas BERT uses unmasked Self-Attention?"</div>
+        <div class="interview-box__a">
+          GPT is designed for autoregressive text generation, meaning it must predict the next word based only on previous words. Masked Self-Attention hides future tokens to prevent the model from cheating during training. BERT is designed for language understanding tasks (like classification) where it is advantageous to look at the entire surrounding context bidirectionally.
+        </div>
+      </div>
+
+      <div class="recap-box">
+        <div class="recap-box__title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          Quick Recap
+        </div>
+        <ul>
+          <li>GPT uses a Decoder-only architecture.</li>
+          <li>It generates text autoregressively (predicting the next token).</li>
+          <li>It relies heavily on Masked Self-Attention to hide future context.</li>
+          <li>Large GPT models exhibit Zero-Shot learning via prompt engineering.</li>
+        </ul>
+      </div>
+
+      <!-- Complete + Next Nav -->
+      <div style="display:flex;align-items:center;gap:var(--space-4);margin-top:var(--space-10);padding:var(--space-5) var(--space-6);background:var(--color-bg-surface);border:1px solid var(--color-border);border-radius:var(--radius-xl);">
+        <button id="mark-complete-btn" class="btn btn--ghost" aria-pressed="false"><span class="btn-label">Mark Complete</span></button>
+      </div>
+
+      <nav class="lesson-nav">
+        <a href="bert-overview.html" class="lesson-nav__btn lesson-nav__btn--prev"><span class="lesson-nav__title">BERT</span></a>
+        <a href="text-classification.html" class="lesson-nav__btn lesson-nav__btn--next"><span class="lesson-nav__title">Text Classification</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail" id="toc-rail"></aside>
+  </div>
+  <script type="module" src="../../assets/js/main.js"></script>
+  <div class="search-modal" id="search-modal" role="dialog" aria-label="Search" aria-modal="true">
+    <div class="search-modal__backdrop" id="search-backdrop"></div>
+    <div class="search-modal__box">
+      <div class="search-modal__input-wrap">
+        <svg class="search-modal__icon" width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <input class="search-modal__input" id="search-input" type="search" placeholder="Search lessons, terms..." autocomplete="off" aria-label="Search query">
+        <button class="search-modal__esc" id="search-close" aria-label="Close search">Esc</button>
+      </div>
+      <div class="search-results" id="search-results" role="listbox"></div>
+      <div class="search-footer">
+        <span>?? Navigate</span>
+        <span>? Open</span>
+        <span>Esc Close</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

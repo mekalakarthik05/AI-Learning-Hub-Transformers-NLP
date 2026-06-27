@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Image Segmentation — AI Learning Hub</title>
+  <meta name="description" content="Deep dive into image segmentation: semantic segmentation, instance segmentation, U-Net, Mask R-CNN, panoptic segmentation, and real-world applications in medical imaging and autonomous driving."/>
+  <script>(function(){var s=localStorage.getItem('ai-hub-theme');var m=window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',s?JSON.parse(s):(m?'dark':'light'));})();</script>
+    <link rel="stylesheet" href="../../assets/css/tokens.css"/>
+  <link rel="stylesheet" href="../../assets/css/reset.css"/>
+  <link rel="stylesheet" href="../../assets/css/typography.css"/>
+  <link rel="stylesheet" href="../../assets/css/layout.css"/>
+  <link rel="stylesheet" href="../../assets/css/components.css"/>
+  <link rel="stylesheet" href="../../assets/css/animations.css"/>
+  <link rel="stylesheet" href="../../assets/css/themes.css"/>
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/logo.svg"/>
+</head>
+<body data-page="lesson" data-domain="computer-vision" data-lesson="image-segmentation">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <nav class="nav" role="navigation" aria-label="Main navigation"><div class="nav__inner"><a href="../../index.html" class="nav__brand"><img src="../../assets/images/logo.svg" alt="" class="nav__logo-img" width="32" height="32"/><span class="nav__brand-name">AI Learning Hub</span></a><div class="nav__links" role="list"><a href="../../catalog.html" class="nav__link">Catalog</a><a href="../../catalog.html" class="nav__link">Learning Paths</a><a href="../../glossary.html" class="nav__link">Glossary</a><a href="../../resources.html" class="nav__link">Resources</a></div><div class="nav__actions"><button class="btn-search" data-search-open aria-label="Search"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Search…<span class="kbd">Ctrl K</span></button><button class="btn-icon" id="theme-toggle" aria-label="Switch to light mode"><svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button class="nav__hamburger btn-icon" aria-label="Open navigation menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div></div></nav>
+  <div id="drawer-overlay" class="drawer-overlay"></div>
+  <div id="drawer" class="drawer" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;"><a href="../../index.html" class="nav__brand"><img src="../../assets/images/logo.svg" alt="" width="28" height="28"/><span class="nav__brand-name" style="font-size:.9rem;">AI Learning Hub</span></a><button id="drawer-close" class="btn-icon" aria-label="Close menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><nav style="display:flex;flex-direction:column;gap:4px;margin-bottom:24px;"><a href="../../index.html" class="sidebar-link">🏠 Home</a><a href="../../catalog.html" class="sidebar-link">📚 Catalog</a><a href="../../catalog.html" class="sidebar-link">🗺️ Learning Paths</a><a href="../../glossary.html" class="sidebar-link">📝 Glossary</a><a href="../../resources.html" class="sidebar-link">📁 Resources</a></nav><div id="drawer-nav"></div></div>
+  <div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-hidden="true"><div id="search-backdrop" class="search-modal__backdrop"></div><div class="search-modal__box"><div class="search-modal__input-wrap"><svg class="search-modal__icon" width="18" height="18" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input id="search-input" class="search-modal__input" type="search" placeholder="Search…" autocomplete="off" aria-label="Search input" role="combobox" aria-expanded="false" aria-controls="search-results"/><button id="search-close" class="search-modal__esc">Esc</button></div><div id="search-results" class="search-results" role="listbox"></div><div class="search-footer"><span>↑↓ Navigate</span><span>↵ Select</span><span>Esc Close</span></div></div></div>
+
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main-content lesson-article" id="main-content" role="main">
+      <nav class="breadcrumb"><a href="../../index.html">Home</a><span class="breadcrumb__sep">/</span><a href="../../catalog.html?domain=computer-vision">Computer Vision</a><span class="breadcrumb__sep">/</span><span class="breadcrumb__current">Image Segmentation</span></nav>
+      <header class="lesson-header">
+        <div class="lesson-header__badges"><span class="badge badge--cv">Computer Vision</span><span class="badge badge--intermediate">Intermediate</span></div>
+        <h1>Image Segmentation</h1>
+        <div class="lesson-meta"><span class="lesson-meta__item"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v3.5l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 15 min read</span><span>📖 Lesson 3 of 3</span></div>
+      </header>
+
+      <p class="lead">Image segmentation partitions an image into meaningful regions at the pixel level. While object detection draws boxes around objects, segmentation provides per-pixel labels — enabling applications like medical diagnosis, autonomous driving, and augmented reality to understand scenes with surgical precision.</p>
+
+      <h2 id="types-of-segmentation">Types of Segmentation</h2>
+      <p>Segmentation tasks are organized into three categories with increasing granularity:</p>
+      <ul>
+        <li><strong>Semantic Segmentation</strong> — Assign every pixel a class label (road, building, sky, pedestrian). All pixels belonging to the same class receive the same label, regardless of individual object instances. For example, three pedestrians all get the "person" label.</li>
+        <li><strong>Instance Segmentation</strong> — Detect and segment each individual object instance separately. Each pedestrian gets a unique ID and a precise mask. This combines object detection (localizing instances) with segmentation (delineating their boundaries).</li>
+        <li><strong>Panoptic Segmentation</strong> — The unified task that merges semantic and instance segmentation. "Stuff" classes (sky, road, grass) receive semantic labels, while "thing" classes (person, car, dog) receive instance-level masks with unique IDs.</li>
+      </ul>
+
+      <div class="diagram"><figure class="diagram__inner"><svg viewBox="0 0 720 160" width="100%" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="200" height="140" rx="8" fill="#0F1628" stroke="#10B981" stroke-width="1"/><text x="110" y="40" text-anchor="middle" fill="#10B981" font-size="12" font-weight="700">Semantic</text><rect x="30" y="55" width="50" height="40" rx="4" fill="#6366F1" opacity="0.7"/><rect x="90" y="65" width="40" height="30" rx="4" fill="#6366F1" opacity="0.7"/><rect x="140" y="60" width="50" height="40" rx="4" fill="#6366F1" opacity="0.7"/><rect x="50" y="105" width="120" height="30" rx="4" fill="#8B5CF6" opacity="0.7"/><text x="110" y="135" text-anchor="middle" fill="#94A3B8" font-size="9">Same color = same class</text><rect x="250" y="10" width="200" height="140" rx="8" fill="#0F1628" stroke="#8B5CF6" stroke-width="1"/><text x="350" y="40" text-anchor="middle" fill="#8B5CF6" font-size="12" font-weight="700">Instance</text><rect x="270" y="55" width="40" height="35" rx="4" fill="#6366F1" opacity="0.8"/><rect x="315" y="60" width="35" height="30" rx="4" fill="#10B981" opacity="0.8"/><rect x="355" y="55" width="45" height="35" rx="4" fill="#F59E0B" opacity="0.8"/><rect x="405" y="62" width="30" height="25" rx="4" fill="#EF4444" opacity="0.8"/><text x="350" y="135" text-anchor="middle" fill="#94A3B8" font-size="9">Each instance = unique ID</text><rect x="490" y="10" width="220" height="140" rx="8" fill="#0F1628" stroke="#F59E0B" stroke-width="1"/><text x="600" y="40" text-anchor="middle" fill="#F59E0B" font-size="12" font-weight="700">Panoptic</text><rect x="510" y="55" width="40" height="35" rx="4" fill="#6366F1" opacity="0.8"/><rect x="555" y="60" width="35" height="30" rx="4" fill="#10B981" opacity="0.8"/><rect x="595" y="55" width="45" height="35" rx="4" fill="#F59E0B" opacity="0.8"/><rect x="510" y="100" width="180" height="30" rx="4" fill="#8B5CF6" opacity="0.6"/><text x="600" y="135" text-anchor="middle" fill="#94A3B8" font-size="9">Stuff (semantic) + Things (instance)</text></svg><figcaption>Three levels of segmentation: semantic (class-level), instance (object-level), and panoptic (combined). Each level requires different architectural components.</figcaption></figure></div>
+
+      <h2 id="encoder-decoder-architectures">Encoder-Decoder Architectures</h2>
+      <p>Most modern segmentation networks follow an encoder-decoder design. The <strong>encoder</strong> (a CNN backbone like ResNet or EfficientNet) progressively downsamples the input to learn high-level semantic features. The <strong>decoder</strong> then upsamples these features back to the original resolution, producing a dense per-pixel prediction map.</p>
+      <p>The key challenge is preserving spatial detail during downsampling. Pooling and strided convolutions discard precise localization information that is essential for accurate segmentation masks. Skip connections — which link early encoder layers with corresponding decoder layers — recover this spatial detail by fusing low-level edge information with high-level semantic features.</p>
+
+      <h3 id="u-net">U-Net</h3>
+      <p>U-Net was originally designed for biomedical image segmentation but has become a general-purpose architecture. Its symmetric "U" shape consists of a contracting path (encoder) and an expanding path (decoder), connected by skip connections at each resolution level. The skip connections concatenate feature maps from the encoder directly to the decoder at the same spatial resolution, giving the decoder access to fine-grained spatial details.</p>
+      <p>U-Net's key innovation is that it can learn effectively from very few labeled images — the paper demonstrated strong results on just 30 annotated biomedical images — making it invaluable in domains where annotation is expensive.</p>
+
+      <div class="code-block" data-lang="python"><div class="code-block__header"><span class="code-block__lang">python</span><button class="code-block__copy" type="button">Copy</button></div>
+      <pre><code><span class="kw">import</span> torch
+<span class="kw">import</span> torch.nn <span class="kw">as</span> nn
+
+<span class="kw">class</span> <span class="fn">ConvBlock</span>(nn.Module):
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="nm">self</span>, in_c, out_c):
+        <span class="nb">super</span>().<span class="fn">__init__</span>()
+        <span class="nm">self</span>.conv = nn.Sequential(
+            nn.Conv2d(in_c, out_c, kernel_size=<span class="nb">3</span>, padding=<span class="nb">1</span>),
+            nn.ReLU(inplace=<span class="nb">True</span>),
+            nn.Conv2d(out_c, out_c, kernel_size=<span class="nb">3</span>, padding=<span class="nb">1</span>),
+            nn.ReLU(inplace=<span class="nb">True</span>),
+        )
+    <span class="kw">def</span> <span class="fn">forward</span>(<span class="nm">self</span>, x):
+        <span class="kw">return</span> <span class="nm">self</span>.conv(x)
+
+<span class="kw">class</span> <span class="fn">UNet</span>(nn.Module):
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="nm">self</span>, in_ch=<span class="nb">3</span>, out_ch=<span class="nb">1</span>):
+        <span class="nb">super</span>().<span class="fn">__init__</span>()
+        <span class="nm">self</span>.enc1 = ConvBlock(in_ch, <span class="nb">64</span>)
+        <span class="nm">self</span>.enc2 = ConvBlock(<span class="nb">64</span>, <span class="nb">128</span>)
+        <span class="nm">self</span>.enc3 = ConvBlock(<span class="nb">128</span>, <span class="nb">256</span>)
+        <span class="nm">self</span>.pool = nn.MaxPool2d(<span class="nb">2</span>)
+        <span class="nm">self</span>.up3 = nn.ConvTranspose2d(<span class="nb">256</span>, <span class="nb">128</span>, <span class="nb">2</span>, stride=<span class="nb">2</span>)
+        <span class="nm">self</span>.dec3 = ConvBlock(<span class="nb">256</span>, <span class="nb">128</span>)
+        <span class="nm">self</span>.up2 = nn.ConvTranspose2d(<span class="nb">128</span>, <span class="nb">64</span>, <span class="nb">2</span>, stride=<span class="nb">2</span>)
+        <span class="nm">self</span>.dec2 = ConvBlock(<span class="nb">128</span>, <span class="nb">64</span>)
+        <span class="nm">self</span>.out = nn.Conv2d(<span class="nb">64</span>, out_ch, <span class="nb">1</span>)</code></pre></div>
+
+      <h2 id="instance-segmentation">Instance Segmentation with Mask R-CNN</h2>
+      <p>Mask R-CNN extends Faster R-CNN by adding a third branch — alongside classification and bounding box regression — that predicts a binary segmentation mask for each region proposal. The mask branch is a small FCN applied to each RoI, producing a 28×28 mask that is then upsampled to the full RoI resolution.</p>
+      <p>Key technical contributions of Mask R-CNN include <strong>RoIAlign</strong>, which fixes the coarse quantization problem of RoIPool. RoIAlign uses bilinear interpolation to compute exact pixel values at fractional coordinates, preserving the sub-pixel spatial information needed for accurate mask prediction. This seemingly small change improves mask mAP by 10–15%.</p>
+
+      <div class="callout callout--note"><span class="callout__icon">📌</span><div class="callout__content"><div class="callout__title">RoIAlign vs. RoIPool</div><div class="callout__body">RoIPool quantizes floating-point coordinates to integers when extracting feature maps — losing sub-pixel precision. RoIAlign avoids quantization by sampling four regular points per bin and using bilinear interpolation. This is especially important for segmentation, where pixel-accurate boundaries matter.</div></div></div>
+
+      <h2 id="loss-functions">Loss Functions for Segmentation</h2>
+      <p>Choosing the right loss function is critical for training segmentation networks. The most common choices are:</p>
+      <ul>
+        <li><strong>Cross-Entropy Loss</strong> — The standard pixel-wise classification loss. Each pixel independently contributes to the loss. Works well when classes are balanced, but struggles with severe class imbalance.</li>
+        <li><strong>Dice Loss</strong> — Directly optimizes the Dice coefficient (F1-score at the pixel level). Computes the overlap between predicted and ground-truth masks. Handles class imbalance naturally and is widely used in medical imaging.</li>
+        <li><strong>Focal Loss</strong> — A variant of cross-entropy that down-weights easy examples and focuses on hard, misclassified pixels. Originally designed for dense object detection (RetinaNet), it is also effective for segmentation with long-tail class distributions.</li>
+        <li><strong>Combined Loss</strong> — Many state-of-the-art models use a weighted combination: e.g., Cross-Entropy + Dice Loss, which provides both pixel-level accuracy and region-level overlap optimization.</li>
+      </ul>
+
+      <div class="code-block" data-lang="python"><div class="code-block__header"><span class="code-block__lang">python</span><button class="code-block__copy" type="button">Copy</button></div>
+      <pre><code><span class="kw">import</span> torch
+
+<span class="kw">def</span> <span class="fn">dice_loss</span>(preds, targets, smooth=<span class="nb">1e-6</span>):
+    <span class="cm"># preds: (N, C, H, W), targets: (N, H, W)</span>
+    preds = torch.softmax(preds, dim=<span class="nb">1</span>)
+    targets_onehot = torch.nn.functional.one_hot(
+        targets, num_classes=preds.shape[<span class="nb">1</span>]
+    ).permute(<span class="nb">0</span>, <span class="nb">3</span>, <span class="nb">1</span>, <span class="nb">2</span>)
+
+    intersection = (preds * targets_onehot).sum(dim=(<span class="nb">2</span>, <span class="nb">3</span>))
+    union = preds.sum(dim=(<span class="nb">2</span>, <span class="nb">3</span>)) + targets_onehot.sum(dim=(<span class="nb">2</span>, <span class="nb">3</span>))
+    dice = (<span class="nb">2</span> * intersection + smooth) / (union + smooth)
+    <span class="kw">return</span> <span class="nb">1</span> - dice.mean()</code></pre></div>
+
+      <div class="callout callout--tip"><span class="callout__icon">💡</span><div class="callout__content"><div class="callout__title">Medical Imaging</div><div class="callout__body">Segmentation is the dominant CV paradigm in medical imaging — tumor boundary delineation, organ segmentation, cell counting, and vessel tracing all rely on per-pixel predictions. U-Net variants (Attention U-Net, nnU-Net) achieve state-of-the-art results across most medical benchmarks due to their efficient use of limited annotated data.</div></div></div>
+
+      <h2 id="evaluation">Evaluation Metrics</h2>
+      <p>Segmentation quality is measured by region-based and boundary-based metrics:</p>
+      <ul>
+        <li><strong>mIoU (Mean Intersection over Union)</strong> — The primary metric for semantic segmentation. For each class, compute IoU = (TP) / (TP + FP + FN), then average across classes. Also called the Jaccard index.</li>
+        <li><strong>Pixel Accuracy</strong> — (Correct pixels) / (Total pixels). Simple but misleading when classes are imbalanced — a model that always predicts "background" can achieve 95%+ on some datasets.</li>
+        <li><strong>Dice Coefficient</strong> — Equivalent to F1-score at the pixel level. More robust to class imbalance than pixel accuracy.</li>
+        <li><strong>Boundary F1 (BFScore)</strong> — Precision and recall computed only on contour pixels. Measures boundary quality independent of region overlap.</li>
+      </ul>
+
+      <h2 id="summary">Summary</h2>
+      <ul>
+        <li>Semantic segmentation assigns per-pixel class labels; instance segmentation separates individual objects; panoptic segmentation combines both.</li>
+        <li>Encoder-decoder architectures with skip connections (U-Net) are the backbone of modern segmentation.</li>
+        <li>Mask R-CNN extends Faster R-CNN with a mask prediction branch and RoIAlign for accurate instance segmentation.</li>
+        <li>Dice loss and focal loss handle class imbalance better than standard cross-entropy for segmentation tasks.</li>
+        <li>mIoU is the standard evaluation metric; Dice coefficient is preferred in medical imaging.</li>
+      </ul>
+
+      <div style="display:flex;align-items:center;gap:var(--space-4);margin-top:var(--space-10);padding:var(--space-5) var(--space-6);background:var(--color-bg-surface);border:1px solid var(--color-border);border-radius:var(--radius-xl);">
+        <button id="mark-complete-btn" class="btn btn--ghost" aria-pressed="false" type="button"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M5 8l2.5 2.5 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="btn-label">Mark Complete</span></button>
+        <a href="../../quiz.html?quiz=image-segmentation-quiz" class="btn btn--primary">Take the Quiz →</a>
+      </div>
+      <nav class="lesson-nav" aria-label="Lesson navigation">
+        <a href="object-detection.html" class="lesson-nav__btn lesson-nav__btn--prev"><span class="lesson-nav__dir"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4l-4 4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Previous</span><span class="lesson-nav__title">Object Detection</span></a>
+        <a href="../../catalog.html?domain=computer-vision" class="lesson-nav__btn lesson-nav__btn--next"><span class="lesson-nav__dir">Next <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lesson-nav__title">All Computer Vision Lessons</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail" id="toc-rail"></aside>
+  </div>
+  <footer class="footer" role="contentinfo"><div class="footer__bottom" style="max-width:var(--page-max);margin:0 auto;padding:var(--space-6) var(--space-8);"><span>© 2026 AI Learning Hub</span><span style="display:flex;gap:16px;"><a href="../../catalog.html" class="footer__link">Catalog</a><a href="../../glossary.html" class="footer__link">Glossary</a></span></div></footer>
+  <script type="module" src="../../assets/js/main.js"></script>
+</body>
+</html>

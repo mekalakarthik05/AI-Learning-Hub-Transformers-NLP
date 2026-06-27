@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Introduction to Machine Learning — AI Learning Hub</title>
+  <meta name="description" content="Learn what machine learning is, how it differs from traditional programming, and explore the major categories of ML with real-world examples.">
+  <link rel="icon" href="../../assets/images/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/reset.css">
+  <link rel="stylesheet" href="../../assets/css/typography.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/animations.css">
+  <link rel="stylesheet" href="../../assets/css/themes.css">
+  <script>
+  (function(){
+    var s = localStorage.getItem('ai-hub-theme');
+    var m = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme',
+      s ? JSON.parse(s) : (m ? 'dark' : 'light')
+    );
+  })();
+  </script>
+</head>
+<body data-page="lesson" data-lesson="intro-to-ml" data-domain="ml-fundamentals">
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <div id="drawer-overlay" class="drawer-overlay" aria-hidden="true"></div>
+  <div id="drawer" class="drawer" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-6);">
+      <span style="font-weight:var(--font-bold);font-size:var(--text-lg);">Menu</span>
+      <button id="drawer-close" class="btn-icon" aria-label="Close menu">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15 5L5 15M5 5l10 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div id="drawer-nav"></div>
+  </div>
+
+  <header class="nav" role="banner">
+    <div class="nav__inner">
+      <button class="nav__hamburger btn-icon" aria-label="Open navigation menu">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <a href="../../index.html" class="nav__brand">
+        <img src="../../assets/images/logo.svg" alt="AI Learning Hub" class="nav__logo-img" width="32" height="32">
+        <span class="nav__brand-name">AI Learning Hub</span>
+      </a>
+      <div class="nav__links">
+        <a href="../../index.html" class="nav__link">Home</a>
+        <a href="../../catalog.html" class="nav__link">Catalog</a>
+        <a href="../../glossary.html" class="nav__link">Glossary</a>
+        <a href="../../resources.html" class="nav__link">Resources</a>
+      </div>
+      <div class="nav__actions">
+        <button class="btn-search" id="search-toggle" aria-label="Open search" title="Search lessons & glossary (Ctrl+K)">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <span>Search</span>
+          <span class="kbd" aria-hidden="true">Ctrl+K</span>
+        </button>
+        <button id="theme-toggle" class="btn-icon" aria-label="Toggle color theme">
+          <svg class="icon-moon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="icon-sun" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M10 2v2M10 16v2M18 10h-2M4 10H2M15.657 4.343l-1.414 1.414M5.757 14.243l-1.414 1.414M15.657 15.657l-1.414-1.414M5.757 5.757L4.343 4.343" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-shell">
+      <aside class="sidebar" aria-label="Lesson navigation"></aside>
+      <div class="main-content">
+        <article class="lesson-article">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../../index.html">Home</a>
+            <span class="breadcrumb__sep" aria-hidden="true">/</span>
+            <a href="../../catalog.html">Catalog</a>
+            <span class="breadcrumb__sep" aria-hidden="true">/</span>
+            <a href="../../catalog.html?domain=ml-fundamentals">ML Fundamentals</a>
+            <span class="breadcrumb__sep" aria-hidden="true">/</span>
+            <span class="breadcrumb__current">Introduction to Machine Learning</span>
+          </nav>
+
+          <div class="lesson-header">
+            <div class="lesson-header__badges">
+              <span class="badge badge--ml">ML Fundamentals</span>
+              <span class="badge badge--beginner">beginner</span>
+            </div>
+            <h1>Introduction to Machine Learning</h1>
+            <div class="lesson-meta">
+              <span class="lesson-meta__item">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v3.5l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                10 min
+              </span>
+              <span class="lesson-meta__item">Lesson 1 of 5</span>
+            </div>
+          </div>
+
+          <h2>What Is Machine Learning?</h2>
+          <p>Machine learning is a subset of artificial intelligence that gives computers the ability to learn from data without being explicitly programmed for every possible outcome. Instead of following rigid hand-crafted rules, ML systems identify patterns in data and use those patterns to make predictions or decisions. This paradigm shift has led to breakthroughs in areas as diverse as medical diagnosis, natural language processing, autonomous driving, and recommendation systems. At its core, ML is about building models that generalize from examples — the model captures the underlying structure of the training data and applies that knowledge to new, unseen inputs.</p>
+
+          <p>Consider the difference between traditional programming and ML. In traditional programming, a developer writes explicit rules: if the temperature is above 30&deg;C, turn on the air conditioner. In ML, you would show the system thousands of examples of temperature readings and AC states, and let the algorithm infer the decision boundary on its own. This data-driven approach is especially powerful when the rules are too complex to articulate by hand, such as recognizing faces in images or understanding spoken language.</p>
+
+          <h2>Core Terminology</h2>
+          <p>Before diving deeper, it helps to establish common vocabulary. A <strong>dataset</strong> is a collection of examples used to train or evaluate a model. Each example is described by <strong>features</strong> — measurable properties like pixel brightness, word frequency, or price. The <strong>labels</strong> are the target values we want the model to predict. The <strong>model</strong> itself is a mathematical function with adjustable parameters that map features to predictions. <strong>Training</strong> is the process of iteratively updating those parameters so that the model's predictions become more accurate. After training, we measure <strong>performance</strong> using metrics like accuracy or mean squared error on data the model has never seen before.</p>
+
+          <div class="diagram">
+            <svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram showing the machine learning workflow from data to deployment">
+              <rect x="20" y="80" width="110" height="60" rx="8" fill="var(--color-bg-surface)" stroke="var(--color-accent)" stroke-width="2"/>
+              <text x="75" y="115" text-anchor="middle" fill="var(--color-text)" font-size="13" font-family="system-ui">Data</text>
+              <text x="10" y="72" fill="var(--color-text-muted)" font-size="11" font-family="system-ui">A.</text>
+
+              <rect x="170" y="80" width="110" height="60" rx="8" fill="var(--color-bg-surface)" stroke="var(--color-accent)" stroke-width="2"/>
+              <text x="225" y="109" text-anchor="middle" fill="var(--color-text)" font-size="13" font-family="system-ui">Preprocess</text>
+              <text x="225" y="126" text-anchor="middle" fill="var(--color-text-muted)" font-size="11" font-family="system-ui">&amp; Split</text>
+              <text x="160" y="72" fill="var(--color-text-muted)" font-size="11" font-family="system-ui">B.</text>
+
+              <rect x="320" y="80" width="110" height="60" rx="8" fill="var(--color-bg-surface)" stroke="var(--color-accent)" stroke-width="2"/>
+              <text x="375" y="109" text-anchor="middle" fill="var(--color-text)" font-size="13" font-family="system-ui">Train</text>
+              <text x="375" y="126" text-anchor="middle" fill="var(--color-text-muted)" font-size="11" font-family="system-ui">Model</text>
+              <text x="310" y="72" fill="var(--color-text-muted)" font-size="11" font-family="system-ui">C.</text>
+
+              <rect x="470" y="80" width="110" height="60" rx="8" fill="var(--color-bg-surface)" stroke="var(--color-accent)" stroke-width="2"/>
+              <text x="525" y="109" text-anchor="middle" fill="var(--color-text)" font-size="13" font-family="system-ui">Evaluate</text>
+              <text x="525" y="126" text-anchor="middle" fill="var(--color-text-muted)" font-size="11" font-family="system-ui">&amp; Deploy</text>
+              <text x="460" y="72" fill="var(--color-text-muted)" font-size="11" font-family="system-ui">D.</text>
+
+              <line x1="130" y1="110" x2="170" y2="110" stroke="var(--color-accent)" stroke-width="2" marker-end="url(#arrow)"/>
+              <line x1="280" y1="110" x2="320" y2="110" stroke="var(--color-accent)" stroke-width="2" marker-end="url(#arrow)"/>
+              <line x1="430" y1="110" x2="470" y2="110" stroke="var(--color-accent)" stroke-width="2" marker-end="url(#arrow)"/>
+
+              <path d="M525 140 L525 170 Q525 180 515 180 L110 180 Q100 180 100 170 L100 140" fill="none" stroke="var(--color-text-muted)" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <text x="312" y="198" text-anchor="middle" fill="var(--color-text-muted)" font-size="11" font-family="system-ui">Iterative improvement (tuning)</text>
+
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M0 0 L10 5 L0 10" fill="var(--color-accent)"/>
+                </marker>
+              </defs>
+            </svg>
+          </div>
+
+          <h2>Categories of Machine Learning</h2>
+          <p>Machine learning is broadly divided into three main paradigms. <strong>Supervised learning</strong> uses labeled data — each training example has a known outcome — to learn a mapping from inputs to outputs. Common tasks include classification (predicting a category) and regression (predicting a continuous value). <strong>Unsupervised learning</strong> works with unlabeled data and seeks to discover hidden structure, such as grouping similar customers into segments or reducing high-dimensional data to a manageable number of features. <strong>Reinforcement learning</strong> sits between the two: an agent learns by interacting with an environment, receiving rewards or penalties for its actions, and refining its strategy over time.</p>
+
+          <p>Each paradigm suits different problem types. If you have historical sales data with known prices and you want to forecast next quarter&rsquo;s revenue, supervised regression is appropriate. If you have customer purchase histories but no predefined categories and you want to find natural clusters, unsupervised clustering techniques like K-Means or DBSCAN would be your tools. Choosing the right paradigm is one of the first and most important decisions in any ML project.</p>
+
+          <h2>Python Setup for ML</h2>
+          <p>Python has become the lingua franca of machine learning thanks to its rich ecosystem of libraries. The three foundational packages are NumPy for numerical computation, Pandas for data manipulation, and Scikit-learn for implementing ML algorithms. Below is a minimal workflow showing how to load data, split it, train a classifier, and evaluate its accuracy.</p>
+
+          <div class="code-block">
+            <div class="code-block__header">
+              <span class="code-block__lang">python</span>
+              <button class="code-block__copy">Copy</button>
+            </div>
+            <pre><code><span class="kw">import</span> <span class="nm">numpy</span> <span class="kw">as</span> <span class="nm">np</span>
+<span class="kw">import</span> <span class="nm">pandas</span> <span class="kw">as</span> <span class="nm">pd</span>
+<span class="kw">from</span> <span class="nm">sklearn.model_selection</span> <span class="kw">import</span> <span class="n">train_test_split</span>
+<span class="kw">from</span> <span class="nm">sklearn.ensemble</span> <span class="kw">import</span> <span class="n">RandomForestClassifier</span>
+<span class="kw">from</span> <span class="nm">sklearn.metrics</span> <span class="kw">import</span> <span class="n">accuracy_score</span>
+
+<span class="cm"># Load dataset</span>
+df = pd.<span class="fn">read_csv</span>(<span class="s">'data.csv'</span>)
+X = df.<span class="fn">drop</span>(<span class="s">'target'</span>, axis=<span class="mi">1</span>)
+y = df[<span class="s">'target'</span>]
+
+<span class="cm"># Split (80% train, 20% test)</span>
+X_train, X_test, y_train, y_test = <span class="fn">train_test_split</span>(
+    X, y, test_size=<span class="mf">0.2</span>, random_state=<span class="mi">42</span>
+)
+
+<span class="cm"># Train model</span>
+model = <span class="n">RandomForestClassifier</span>(n_estimators=<span class="mi">100</span>)
+model.<span class="fn">fit</span>(X_train, y_train)
+
+<span class="cm"># Evaluate</span>
+y_pred = model.<span class="fn">predict</span>(X_test)
+<span class="fn">print</span>(<span class="s">f"Accuracy: {</span><span class="fn">accuracy_score</span>(y_test, y_pred):<span class="mf">.2f</span><span class="s">}"</span>)</code></pre>
+          </div>
+
+          <div class="callout callout--note">
+            <div class="callout__icon">💡</div>
+            <div class="callout__content">
+              <div class="callout__title">Key Insight</div>
+              <div class="callout__body"><p>Setting a <code>random_state</code> ensures your train-test split is reproducible. Without it, you will get different splits each run, making it hard to compare results across experiments.</p></div>
+            </div>
+          </div>
+
+          <h2>When to Use Machine Learning</h2>
+          <p>ML is not always the right answer. It shines when you have large volumes of data, the problem involves complex patterns that are hard to codify as rules, and the cost of an occasional mistake is acceptable. It is a poor fit when you need exact, provably correct answers, when data is scarce or expensive to obtain, or when interpretability is legally required — for instance, in certain credit-scoring or healthcare decisions. Always ask yourself whether a simple heuristic or a well-designed rule-based system would suffice before reaching for a neural network.</p>
+
+          <div class="callout callout--warning">
+            <div class="callout__icon">⚠️</div>
+            <div class="callout__content">
+              <div class="callout__title">Common Pitfall</div>
+              <div class="callout__body"><p>Applying ML to every problem without first understanding the data often leads to models that look good on paper but fail in production. Always start with exploratory data analysis (EDA) to check for missing values, outliers, and class imbalances.</p></div>
+            </div>
+          </div>
+
+          <div style="margin-top:var(--space-10);padding:var(--space-6);background:var(--color-bg-surface);border:1px solid var(--color-border);border-radius:var(--radius-xl);text-align:center;">
+            <button id="mark-complete-btn" class="btn btn--primary" data-lesson-id="intro-to-ml"><span class="btn-label">Mark as Complete</span></button>
+            <p style="margin-top:var(--space-3);font-size:var(--text-sm);color:var(--color-text-muted);">Track your progress across all lessons</p>
+          </div>
+
+          <div style="margin-top:var(--space-8);text-align:center;">
+            <a href="../../quiz.html?quiz=intro-to-ml-quiz" class="btn btn--ghost btn--lg">Test Your Knowledge →</a>
+          </div>
+
+          <nav class="lesson-nav" aria-label="Lesson navigation">
+            <a href="../../catalog.html" class="lesson-nav__btn">
+              <span class="lesson-nav__dir">← Previous</span>
+              <span class="lesson-nav__title">Catalog</span>
+            </a>
+            <a href="../../lessons/ml-fundamentals/supervised-learning.html" class="lesson-nav__btn lesson-nav__btn--next">
+              <span class="lesson-nav__dir">Next →</span>
+              <span class="lesson-nav__title">Supervised Learning</span>
+            </a>
+          </nav>
+        </article>
+      </div>
+      <aside class="toc-rail" id="toc-rail" aria-label="Table of contents">
+        <div class="toc-title">On this page</div>
+        <div id="toc"></div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <img src="../../assets/images/logo.svg" alt="" width="28" height="28">
+        <p>AI Learning Hub — an interactive journey through the complete AI pipeline.</p>
+      </div>
+      <div>
+        <div class="footer__col-title">Learn</div>
+        <div class="footer__links">
+          <a href="../../catalog.html" class="footer__link">Lesson Catalog</a>
+          <a href="../../index.html#pipeline" class="footer__link">AI Pipeline</a>
+          <a href="../../glossary.html" class="footer__link">Glossary</a>
+          <a href="../../resources.html" class="footer__link">Resources</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__col-title">Domains</div>
+        <div class="footer__links">
+          <a href="../../catalog.html?domain=ml-fundamentals" class="footer__link">ML Fundamentals</a>
+          <a href="../../catalog.html?domain=deep-learning" class="footer__link">Deep Learning</a>
+          <a href="../../catalog.html?domain=nlp" class="footer__link">NLP</a>
+          <a href="../../catalog.html?domain=computer-vision" class="footer__link">Computer Vision</a>
+          <a href="../../catalog.html?domain=reinforcement-learning" class="footer__link">Reinforcement Learning</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__col-title">More</div>
+        <div class="footer__links">
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="footer__link">GitHub</a>
+          <a href="#" class="footer__link">Report Issue</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 AI Learning Hub</span>
+      <span>Built for curious minds</span>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="search-modal" role="dialog" aria-label="Search" aria-modal="true">
+    <div class="search-modal__backdrop" id="search-backdrop"></div>
+    <div class="search-modal__box">
+      <div class="search-modal__input-wrap">
+        <svg class="search-modal__icon" width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <input class="search-modal__input" id="search-input" type="search" placeholder="Search lessons, terms..." autocomplete="off" aria-label="Search query">
+        <button class="search-modal__esc" id="search-close" aria-label="Close search">Esc</button>
+      </div>
+      <div class="search-results" id="search-results" role="listbox"></div>
+      <div class="search-footer">
+        <span>↑↓ Navigate</span>
+        <span>↵ Open</span>
+        <span>Esc Close</span>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../../assets/js/main.js"></script>
+</body>
+</html>

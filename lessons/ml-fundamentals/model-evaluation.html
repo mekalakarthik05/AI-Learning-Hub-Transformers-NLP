@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Model Evaluation — AI Learning Hub</title>
+  <meta name="description" content="Learn how to evaluate machine learning models using cross-validation, confusion matrices, ROC curves, and key performance metrics for classification and regression.">
+  <link rel="icon" href="../../assets/images/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/reset.css">
+  <link rel="stylesheet" href="../../assets/css/typography.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/animations.css">
+  <link rel="stylesheet" href="../../assets/css/themes.css">
+  <script>
+  (function(){
+    var s = localStorage.getItem('ai-hub-theme');
+    var m = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme',
+      s ? JSON.parse(s) : (m ? 'dark' : 'light')
+    );
+  })();
+  </script>
+</head>
+<body data-page="lesson" data-lesson="model-evaluation" data-domain="ml-fundamentals">
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <div id="drawer-overlay" class="drawer-overlay" aria-hidden="true"></div>
+  <div id="drawer" class="drawer" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-6);">
+      <span style="font-weight:var(--font-bold);font-size:var(--text-lg);">Menu</span>
+      <button id="drawer-close" class="btn-icon" aria-label="Close menu">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15 5L5 15M5 5l10 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div id="drawer-nav"></div>
+  </div>
+
+  <header class="nav" role="banner">
+    <div class="nav__inner">
+      <button class="nav__hamburger btn-icon" aria-label="Open navigation menu">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <a href="../../index.html" class="nav__brand">
+        <img src="../../assets/images/logo.svg" alt="AI Learning Hub" class="nav__logo-img" width="32" height="32">
+        <span class="nav__brand-name">AI Learning Hub</span>
+      </a>
+      <div class="nav__links">
+        <a href="../../index.html" class="nav__link">Home</a>
+        <a href="../../catalog.html" class="nav__link">Catalog</a>
+        <a href="../../glossary.html" class="nav__link">Glossary</a>
+        <a href="../../resources.html" class="nav__link">Resources</a>
+      </div>
+      <div class="nav__actions">
+        <button class="btn-search" id="search-toggle" aria-label="Open search" title="Search lessons & glossary (Ctrl+K)">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <span>Search</span>
+          <span class="kbd" aria-hidden="true">Ctrl+K</span>
+        </button>
+        <button id="theme-toggle" class="btn-icon" aria-label="Toggle color theme">
+          <svg class="icon-moon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="icon-sun" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M10 2v2M10 16v2M18 10h-2M4 10H2M15.657 4.343l-1.414 1.414M5.757 14.243l-1.414 1.414M15.657 15.657l-1.414-1.414M5.757 5.757L4.343 4.343" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-shell">
+      <aside class="sidebar" aria-label="Lesson navigation"></aside>
+      <div class="main-content">
+        <article class="lesson-article">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../../index.html">Home</a>
+            <span class="breadcrumb__sep" aria-hidden="true">/</span>
+            <a href="../../catalog.html">Catalog</a>
+            <span class="breadcrumb__sep" aria-hidden="true">/</span>
+            <a href="../../catalog.html?domain=ml-fundamentals">ML Fundamentals</a>
+            <span class="breadcrumb__sep" aria-hidden="true">/</span>
+            <span class="breadcrumb__current">Model Evaluation</span>
+          </nav>
+
+          <div class="lesson-header">
+            <div class="lesson-header__badges">
+              <span class="badge badge--ml">ML Fundamentals</span>
+              <span class="badge badge--beginner">beginner</span>
+            </div>
+            <h1>Model Evaluation</h1>
+            <div class="lesson-meta">
+              <span class="lesson-meta__item">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v3.5l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                14 min
+              </span>
+              <span class="lesson-meta__item">Lesson 4 of 5</span>
+            </div>
+          </div>
+
+          <h2>Why Evaluation Matters</h2>
+          <p>Building a machine learning model is only half the battle. Without rigorous evaluation, you have no way of knowing whether your model will perform well on data it has never seen. A model might achieve near-perfect accuracy on the training set but fail catastrophically in production — a phenomenon known as <strong>overfitting</strong>. Proper evaluation techniques give you an honest estimate of your model&rsquo;s generalization ability and help you make informed decisions about model selection, feature engineering, and hyperparameter tuning. Evaluation is not a one-time step at the end of a project; it should guide every iteration of the development cycle.</p>
+
+          <p>The fundamental principle is to keep a portion of the data completely separate from the training process. This held-out <strong>test set</strong> must never be used for making decisions about the model — not for feature selection, not for hyperparameter tuning, not for comparing algorithms. If you use the test set more than once, your evaluation becomes biased and your reported performance will be overly optimistic. This is why data scientists typically split their data into three subsets: training, validation (or development), and test.</p>
+
+          <h2>The Confusion Matrix</h2>
+          <p>The confusion matrix is the foundation of classification evaluation. It is a table that cross-tabulates the actual class labels against the predicted class labels. For binary classification, it has four cells: <strong>true positives (TP)</strong> where the model correctly predicted the positive class, <strong>true negatives (TN)</strong> where it correctly predicted the negative class, <strong>false positives (FP)</strong> where it incorrectly predicted the positive class (a Type I error), and <strong>false negatives (FN)</strong> where it missed a positive example (a Type II error).</p>
+
+          <p>From these four numbers you can derive many useful metrics. <strong>Accuracy</strong> = (TP + TN) / (TP + TN + FP + FN) tells you the overall fraction of correct predictions. <strong>Precision</strong> = TP / (TP + FP) measures how many of the positive predictions were actually correct. <strong>Recall</strong> (also called sensitivity or true positive rate) = TP / (TP + FN) measures how many of the actual positives the model captured. The <strong>F1-score</strong> is the harmonic mean of precision and recall, providing a single number that balances both concerns — especially useful when the classes are imbalanced.</p>
+
+          <div class="diagram">
+            <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Confusion matrix diagram for binary classification">
+              <rect x="190" y="10" width="130" height="35" rx="4" fill="var(--color-bg-surface)" stroke="var(--color-text-muted)" stroke-width="1"/>
+              <text x="255" y="33" text-anchor="middle" fill="var(--color-text-muted)" font-size="12" font-family="system-ui">Predicted</text>
+              <rect x="10" y="55" width="130" height="130" rx="4" fill="none" stroke="var(--color-text-muted)" stroke-width="1"/>
+              <rect x="10" y="55" width="130" height="35" rx="4" fill="var(--color-bg-surface)" stroke="var(--color-text-muted)" stroke-width="1"/>
+              <text x="75" y="77" text-anchor="middle" fill="var(--color-text-muted)" font-size="12" font-family="system-ui">Actual</text>
+
+              <rect x="140" y="90" width="110" height="50" rx="4" fill="var(--color-green)" opacity="0.25" stroke="var(--color-green)" stroke-width="1.5"/>
+              <text x="195" y="120" text-anchor="middle" fill="var(--color-text)" font-size="13" font-family="system-ui">TN</text>
+
+              <rect x="250" y="90" width="110" height="50" rx="4" fill="var(--color-pink)" opacity="0.25" stroke="var(--color-pink)" stroke-width="1.5"/>
+              <text x="305" y="120" text-anchor="middle" fill="var(--color-text)" font-size="13" font-family="system-ui">FP</text>
+
+              <rect x="140" y="140" width="110" height="50" rx="4" fill="var(--color-pink)" opacity="0.25" stroke="var(--color-pink)" stroke-width="1.5"/>
+              <text x="195" y="170" text-anchor="middle" fill="var(--color-text)" font-size="13" font-family="system-ui">FN</text>
+
+              <rect x="250" y="140" width="110" height="50" rx="4" fill="var(--color-green)" opacity="0.25" stroke="var(--color-green)" stroke-width="1.5"/>
+              <text x="305" y="170" text-anchor="middle" fill="var(--color-text)" font-size="13" font-family="system-ui">TP</text>
+
+              <text x="195" y="87" text-anchor="middle" fill="var(--color-text-muted)" font-size="10" font-family="system-ui">Negative</text>
+              <text x="305" y="87" text-anchor="middle" fill="var(--color-text-muted)" font-size="10" font-family="system-ui">Positive</text>
+              <text x="135" y="118" text-anchor="end" fill="var(--color-text-muted)" font-size="10" font-family="system-ui">Negative</text>
+              <text x="135" y="168" text-anchor="end" fill="var(--color-text-muted)" font-size="10" font-family="system-ui">Positive</text>
+            </svg>
+          </div>
+
+          <h2>Cross-Validation</h2>
+          <p>Relying on a single train-test split can be misleading. If the split happens to separate the data in a favorable way, you might overestimate performance; if the split is unlucky, you might underestimate it. <strong>K-fold cross-validation</strong> mitigates this risk by partitioning the data into <em>K</em> folds, training the model on <em>K-1</em> folds and evaluating on the held-out fold, then repeating this process <em>K</em> times so that every data point is used for evaluation exactly once. The final performance estimate is the average of the <em>K</em> runs, and the variability across runs gives you a sense of how stable the estimate is.</p>
+
+          <p>Typical choices for <em>K</em> are 5 or 10. For small datasets, leave-one-out cross-validation (LOOCV) sets <em>K</em> equal to the number of samples, but it is computationally expensive. Stratified cross-validation ensures that each fold preserves the class distribution of the original dataset — this is particularly important when classes are imbalanced. Cross-validation is also essential for hyperparameter tuning: you can use it within a grid search to find parameters that generalize well.</p>
+
+          <div class="code-block">
+            <div class="code-block__header">
+              <span class="code-block__lang">python</span>
+              <button class="code-block__copy">Copy</button>
+            </div>
+            <pre><code><span class="kw">from</span> <span class="nm">sklearn.model_selection</span> <span class="kw">import</span> <span class="n">cross_val_score</span>
+<span class="kw">from</span> <span class="nm">sklearn.ensemble</span> <span class="kw">import</span> <span class="n">RandomForestClassifier</span>
+
+model = <span class="n">RandomForestClassifier</span>(n_estimators=<span class="mi">50</span>)
+scores = <span class="fn">cross_val_score</span>(
+    model, X, y, cv=<span class="mi">5</span>,
+    scoring=<span class="s">'accuracy'</span>
+)
+
+<span class="fn">print</span>(<span class="s">"Fold accuracies:"</span>, scores)
+<span class="fn">print</span>(<span class="s">f"Mean: {scores.<span class="fn">mean</span>():<span class="mf">.3f}</span> ± {scores.<span class="fn">std</span>():<span class="mf">.3f}</span>"</span>)</code></pre>
+          </div>
+
+          <div class="callout callout--note">
+            <div class="callout__icon">💡</div>
+            <div class="callout__content">
+              <div class="callout__title">Key Insight</div>
+              <div class="callout__body"><p>Cross-validation gives you a more honest estimate of model performance, but it does not eliminate the need for a held-out test set. Use cross-validation for model selection and tuning, then evaluate your final model once on the test set to report its expected real-world performance.</p></div>
+            </div>
+          </div>
+
+          <h2>The ROC Curve and AUC</h2>
+          <p>The <strong>Receiver Operating Characteristic (ROC) curve</strong> is a graphical tool for evaluating binary classifiers. It plots the true positive rate (recall) against the false positive rate (FPR) at various decision thresholds. The resulting curve shows the trade-off between sensitivity and specificity: a perfect classifier would have a point at the top-left corner (TPR = 1, FPR = 0), while a random classifier would follow the diagonal line.</p>
+
+          <p>The <strong>Area Under the ROC Curve (AUC-ROC)</strong> collapses this information into a single number between 0 and 1. An AUC of 0.5 means the model is no better than random guessing; 1.0 indicates perfect discrimination. AUC is especially useful because it is threshold-independent — it measures the model&rsquo;s ability to rank positive examples higher than negative ones, regardless of where you set the cutoff. However, AUC can be misleading on highly imbalanced datasets, where precision-recall curves are often preferred.</p>
+
+          <h2>Regression Metrics</h2>
+          <p>For regression problems, the focus shifts from classification rates to prediction errors. <strong>Mean Absolute Error (MAE)</strong> is the average absolute difference between predictions and actual values. It is intuitive and robust to outliers. <strong>Mean Squared Error (MSE)</strong> squares the differences before averaging, which penalizes large errors more heavily — this is useful when large errors are disproportionately costly. <strong>R-squared (R&sup2;)</strong> measures the proportion of variance in the target that the model explains, ranging from 0 (no explanatory power) to 1 (perfect fit).</p>
+
+          <p>Each metric highlights a different aspect of model performance. A model optimized for MSE will prioritize reducing large errors, sometimes at the expense of smaller ones. MAE offers a more balanced view. R&sup2; is useful for comparing models on the same scale, but it can be artificially inflated by adding more features — adjusted R&sup2; accounts for this by penalizing model complexity. Always consider which error type is most impactful for your specific application before choosing a primary metric.</p>
+
+          <div class="callout callout--warning">
+            <div class="callout__icon">⚠️</div>
+            <div class="callout__content">
+              <div class="callout__title">Common Mistake</div>
+              <div class="callout__body"><p>Looking only at accuracy on an imbalanced dataset can hide poor performance on the minority class. Always check precision, recall, and the confusion matrix. In fraud detection, a 99% accuracy model might still miss 90% of fraudulent transactions.</p></div>
+            </div>
+          </div>
+
+          <div style="margin-top:var(--space-10);padding:var(--space-6);background:var(--color-bg-surface);border:1px solid var(--color-border);border-radius:var(--radius-xl);text-align:center;">
+            <button id="mark-complete-btn" class="btn btn--primary" data-lesson-id="model-evaluation"><span class="btn-label">Mark as Complete</span></button>
+            <p style="margin-top:var(--space-3);font-size:var(--text-sm);color:var(--color-text-muted);">Track your progress across all lessons</p>
+          </div>
+
+          <div style="margin-top:var(--space-8);text-align:center;">
+            <a href="../../quiz.html?quiz=model-evaluation-quiz" class="btn btn--ghost btn--lg">Test Your Knowledge →</a>
+          </div>
+
+          <nav class="lesson-nav" aria-label="Lesson navigation">
+            <a href="../../lessons/ml-fundamentals/unsupervised-learning.html" class="lesson-nav__btn">
+              <span class="lesson-nav__dir">← Previous</span>
+              <span class="lesson-nav__title">Unsupervised Learning</span>
+            </a>
+            <a href="../../lessons/ml-fundamentals/bias-variance.html" class="lesson-nav__btn lesson-nav__btn--next">
+              <span class="lesson-nav__dir">Next →</span>
+              <span class="lesson-nav__title">Bias-Variance Tradeoff</span>
+            </a>
+          </nav>
+        </article>
+      </div>
+      <aside class="toc-rail" id="toc-rail" aria-label="Table of contents">
+        <div class="toc-title">On this page</div>
+        <div id="toc"></div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <img src="../../assets/images/logo.svg" alt="" width="28" height="28">
+        <p>AI Learning Hub — an interactive journey through the complete AI pipeline.</p>
+      </div>
+      <div>
+        <div class="footer__col-title">Learn</div>
+        <div class="footer__links">
+          <a href="../../catalog.html" class="footer__link">Lesson Catalog</a>
+          <a href="../../index.html#pipeline" class="footer__link">AI Pipeline</a>
+          <a href="../../glossary.html" class="footer__link">Glossary</a>
+          <a href="../../resources.html" class="footer__link">Resources</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__col-title">Domains</div>
+        <div class="footer__links">
+          <a href="../../catalog.html?domain=ml-fundamentals" class="footer__link">ML Fundamentals</a>
+          <a href="../../catalog.html?domain=deep-learning" class="footer__link">Deep Learning</a>
+          <a href="../../catalog.html?domain=nlp" class="footer__link">NLP</a>
+          <a href="../../catalog.html?domain=computer-vision" class="footer__link">Computer Vision</a>
+          <a href="../../catalog.html?domain=reinforcement-learning" class="footer__link">Reinforcement Learning</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__col-title">More</div>
+        <div class="footer__links">
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="footer__link">GitHub</a>
+          <a href="#" class="footer__link">Report Issue</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 AI Learning Hub</span>
+      <span>Built for curious minds</span>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="search-modal" role="dialog" aria-label="Search" aria-modal="true">
+    <div class="search-modal__backdrop" id="search-backdrop"></div>
+    <div class="search-modal__box">
+      <div class="search-modal__input-wrap">
+        <svg class="search-modal__icon" width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <input class="search-modal__input" id="search-input" type="search" placeholder="Search lessons, terms..." autocomplete="off" aria-label="Search query">
+        <button class="search-modal__esc" id="search-close" aria-label="Close search">Esc</button>
+      </div>
+      <div class="search-results" id="search-results" role="listbox"></div>
+      <div class="search-footer">
+        <span>↑↓ Navigate</span>
+        <span>↵ Open</span>
+        <span>Esc Close</span>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../../assets/js/main.js"></script>
+</body>
+</html>

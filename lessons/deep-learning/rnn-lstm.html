@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RNNs & LSTMs — AI Learning Hub</title>
+  <meta name="description" content="Explore Recurrent Neural Networks and Long Short-Term Memory networks: sequential data, hidden states, vanishing gradients in time, gated memory cells, and real-world applications."/>
+  <script>(function(){var s=localStorage.getItem('ai-hub-theme');var m=window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',s?JSON.parse(s):(m?'dark':'light'));})();</script>
+    <link rel="stylesheet" href="../../assets/css/tokens.css"/>
+  <link rel="stylesheet" href="../../assets/css/reset.css"/>
+  <link rel="stylesheet" href="../../assets/css/typography.css"/>
+  <link rel="stylesheet" href="../../assets/css/layout.css"/>
+  <link rel="stylesheet" href="../../assets/css/components.css"/>
+  <link rel="stylesheet" href="../../assets/css/animations.css"/>
+  <link rel="stylesheet" href="../../assets/css/themes.css"/>
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/logo.svg"/>
+</head>
+<body data-page="lesson" data-domain="deep-learning" data-lesson="rnn-lstm">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <nav class="nav" role="navigation" aria-label="Main navigation"><div class="nav__inner"><a href="../../index.html" class="nav__brand"><img src="../../assets/images/logo.svg" alt="" class="nav__logo-img" width="32" height="32"/><span class="nav__brand-name">AI Learning Hub</span></a><div class="nav__links" role="list"><a href="../../catalog.html" class="nav__link">Catalog</a><a href="../../catalog.html" class="nav__link">Learning Paths</a><a href="../../glossary.html" class="nav__link">Glossary</a><a href="../../resources.html" class="nav__link">Resources</a></div><div class="nav__actions"><button class="btn-search" data-search-open aria-label="Search"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Search…<span class="kbd">Ctrl K</span></button><button class="btn-icon" id="theme-toggle" aria-label="Switch to light mode"><svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button class="nav__hamburger btn-icon" aria-label="Open navigation menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div></div></nav>
+  <div id="drawer-overlay" class="drawer-overlay"></div>
+  <div id="drawer" class="drawer" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;"><a href="../../index.html" class="nav__brand"><img src="../../assets/images/logo.svg" alt="" width="28" height="28"/><span class="nav__brand-name" style="font-size:.9rem;">AI Learning Hub</span></a><button id="drawer-close" class="btn-icon" aria-label="Close menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><nav style="display:flex;flex-direction:column;gap:4px;margin-bottom:24px;"><a href="../../index.html" class="sidebar-link">🏠 Home</a><a href="../../catalog.html" class="sidebar-link">📚 Catalog</a><a href="../../catalog.html" class="sidebar-link">🗺️ Learning Paths</a><a href="../../glossary.html" class="sidebar-link">📝 Glossary</a><a href="../../resources.html" class="sidebar-link">📁 Resources</a></nav><div id="drawer-nav"></div></div>
+  <div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-hidden="true"><div id="search-backdrop" class="search-modal__backdrop"></div><div class="search-modal__box"><div class="search-modal__input-wrap"><svg class="search-modal__icon" width="18" height="18" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input id="search-input" class="search-modal__input" type="search" placeholder="Search…" autocomplete="off" aria-label="Search input" role="combobox" aria-expanded="false" aria-controls="search-results"/><button id="search-close" class="search-modal__esc">Esc</button></div><div id="search-results" class="search-results" role="listbox"></div><div class="search-footer"><span>↑↓ Navigate</span><span>↵ Select</span><span>Esc Close</span></div></div></div>
+
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main-content lesson-article" id="main-content" role="main">
+      <nav class="breadcrumb"><a href="../../index.html">Home</a><span class="breadcrumb__sep">/</span><a href="../../catalog.html?domain=deep-learning">Deep Learning</a><span class="breadcrumb__sep">/</span><span class="breadcrumb__current">RNNs & LSTMs</span></nav>
+      <header class="lesson-header">
+        <div class="lesson-header__badges"><span class="badge badge--dl">Deep Learning</span><span class="badge badge--intermediate">Intermediate</span></div>
+        <h1>RNNs & LSTMs</h1>
+        <div class="lesson-meta"><span class="lesson-meta__item"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v3.5l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 15 min read</span><span>📖 Lesson 4 of 4</span></div>
+      </header>
+
+      <p class="lead">Recurrent Neural Networks (RNNs) are designed to handle sequential data — text, speech, time series, video — where the order and context of elements carry meaning. Unlike feedforward networks that process each input independently, RNNs maintain a hidden state that persists across time steps, giving them a form of memory.</p>
+
+      <h2 id="rnn-fundamentals">RNN Fundamentals: The Hidden State</h2>
+      <p>At each time step t, an RNN takes an input x<sub>t</sub> and combines it with the previous hidden state h<sub>t-1</sub> to produce a new hidden state h<sub>t</sub> and optionally an output y<sub>t</sub>. The recurrence formula is: <strong>h<sub>t</sub> = φ(W<sub>xh</sub>·x<sub>t</sub> + W<sub>hh</sub>·h<sub>t-1</sub> + b<sub>h</sub>)</strong>, where φ is typically tanh or ReLU. The same weight matrices W<sub>xh</sub> and W<sub>hh</sub> are reused at every time step — this parameter sharing is what gives RNNs their ability to handle variable-length sequences.</p>
+      <p>The hidden state h<sub>t</sub> serves as a <strong>summary of the sequence seen so far</strong>. In theory, it can capture long-range dependencies spanning many time steps. In practice, simple RNNs struggle to learn dependencies beyond 10–20 steps due to the vanishing gradient problem in time (also called the "long-term dependency problem"). During backpropagation through time (BPTT), gradients are multiplied by the same recurrent weight matrix at each time step, causing them to vanish or explode exponentially.</p>
+
+      <div class="diagram"><figure class="diagram__inner"><svg viewBox="0 0 680 200" width="100%" xmlns="http://www.w3.org/2000/svg"><defs><marker id="rnn-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0l10 5-10 5Z" fill="#6366F1"/></marker></defs><rect x="30" y="80" width="80" height="40" rx="8" fill="#6366F1" opacity="0.8"/><text x="70" y="106" text-anchor="middle" fill="#fff" font-size="12">x₀</text><path d="M110 100h30" stroke="#6366F1" stroke-width="2" marker-end="url(#rnn-arrow)"/><rect x="140" y="75" width="60" height="50" rx="25" fill="#8B5CF6"/><text x="170" y="106" text-anchor="middle" fill="#fff" font-size="16">A</text><path d="M200 100h30" stroke="#8B5CF6" stroke-width="2" marker-end="url(#rnn-arrow)"/><rect x="230" y="80" width="80" height="40" rx="8" fill="#6366F1" opacity="0.8"/><text x="270" y="106" text-anchor="middle" fill="#fff" font-size="12">x₁</text><path d="M310 100h30" stroke="#6366F1" stroke-width="2" marker-end="url(#rnn-arrow)"/><rect x="340" y="75" width="60" height="50" rx="25" fill="#8B5CF6"/><text x="370" y="106" text-anchor="middle" fill="#fff" font-size="16">A</text><path d="M400 100h30" stroke="#8B5CF6" stroke-width="2" marker-end="url(#rnn-arrow)"/><rect x="430" y="80" width="80" height="40" rx="8" fill="#6366F1" opacity="0.8"/><text x="470" y="106" text-anchor="middle" fill="#fff" font-size="12">x₂</text><path d="M510 100h30" stroke="#6366F1" stroke-width="2" marker-end="url(#rnn-arrow)"/><rect x="540" y="75" width="60" height="50" rx="25" fill="#8B5CF6"/><text x="570" y="106" text-anchor="middle" fill="#fff" font-size="16">A</text><path d="M600 100h30" stroke="#8B5CF6" stroke-width="2" marker-end="url(#rnn-arrow)"/><text x="635" y="106" text-anchor="middle" fill="#6366F1" font-size="18">⋯</text><path d="M170 125v25h400v-25" stroke="#0EA5E9" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/><text x="370" y="165" text-anchor="middle" fill="#0EA5E9" font-size="11">Same cell A applied at every time step (shared weights)</text></svg><figcaption>An unrolled RNN: the same cell processes each time step, passing its hidden state forward. The weights W<sub>xh</sub>, W<sub>hh</sub> are shared across all steps.</figcaption></figure></div>
+
+      <h2 id="bptt">Backpropagation Through Time</h2>
+      <p>Training an RNN requires a specialized version of backpropagation called <strong>Backpropagation Through Time (BPTT)</strong>. The idea is to "unroll" the network for the full sequence length, treating the unrolled version as a very deep feedforward network where each layer corresponds to a time step. Gradients are then computed for each time step and summed to produce the final gradient for each shared weight.</p>
+      <p>BPTT is computationally expensive for long sequences. In practice, <strong>truncated BPTT</strong> is used: the sequence is split into chunks of a fixed length (e.g., 100 time steps), and gradients are only propagated within each chunk. This makes training feasible while still capturing local temporal dependencies. The choice of truncation length is a hyperparameter that trades off long-range memory for computational efficiency.</p>
+
+      <div class="callout callout--warning"><span class="callout__icon">⚠️</span><div class="callout__content"><div class="callout__title">The Vanishing Gradient in Time</div><div class="callout__body">For a simple RNN using tanh, the gradient at time step t contains a factor of (W<sub>hh</sub>)<sup>T-t</sup>. If the largest eigenvalue of W<sub>hh</sub> is less than 1, this term decays to zero exponentially with distance — the vanishing gradient problem. If it is greater than 1, gradients explode. This is why simple RNNs struggle with long sequences and why LSTMs were invented.</div></div></div>
+
+      <h2 id="lstm">LSTM: The Long Short-Term Memory Network</h2>
+      <p>The LSTM (Hochreiter & Schmidhuber, 1997) introduces a <strong>cell state</strong> C<sub>t</sub> that runs straight through the network, with only minor linear interactions controlled by three gates. This allows gradients to flow unchanged over many time steps, solving the vanishing gradient problem:</p>
+      <ul>
+        <li><strong>Forget gate:</strong> f<sub>t</sub> = σ(W<sub>f</sub>·[h<sub>t-1</sub>, x<sub>t</sub>] + b<sub>f</sub>) — decides which information to discard from the cell state.</li>
+        <li><strong>Input gate:</strong> i<sub>t</sub> = σ(W<sub>i</sub>·[h<sub>t-1</sub>, x<sub>t</sub>] + b<sub>i</sub>) — decides which new information to store in the cell state. Candidate values C̃<sub>t</sub> = tanh(W<sub>C</sub>·[h<sub>t-1</sub>, x<sub>t</sub>] + b<sub>C</sub>).</li>
+        <li><strong>Output gate:</strong> o<sub>t</sub> = σ(W<sub>o</sub>·[h<sub>t-1</sub>, x<sub>t</sub>] + b<sub>o</sub>) — controls what parts of the cell state to output as the hidden state.</li>
+      </ul>
+      <p>The cell state is updated by combining the forget gate and input gate: <strong>C<sub>t</sub> = f<sub>t</sub> ⊙ C<sub>t-1</sub> + i<sub>t</sub> ⊙ C̃<sub>t</sub></strong>. The hidden state is then <strong>h<sub>t</sub> = o<sub>t</sub> ⊙ tanh(C<sub>t</sub>)</strong>. This gated architecture allows LSTMs to remember information for thousands of time steps — essential for tasks like language modeling and machine translation.</p>
+
+      <div class="code-block" data-lang="python"><div class="code-block__header"><span class="code-block__lang">python</span><button class="code-block__copy" type="button">Copy</button></div>
+      <pre><code><span class="kw">import</span> torch.nn <span class="kw">as</span> nn
+
+<span class="kw">class</span> <span class="nb">LSTMEncoder</span>(nn.Module):
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="nm">self</span>, vocab_size, embed_dim, hidden_dim, num_layers):
+        <span class="kw">super</span>().<span class="fn">__init__</span>()
+        <span class="nm">self</span>.embedding = nn.Embedding(vocab_size, embed_dim)
+        <span class="nm">self</span>.lstm = nn.LSTM(embed_dim, hidden_dim,
+                            num_layers=num_layers, batch_first=<span class="nb">True</span>)
+
+    <span class="kw">def</span> <span class="fn">forward</span>(<span class="nm">self</span>, x):
+        <span class="cm"># x shape: (batch, seq_len)</span>
+        emb = <span class="nm">self</span>.embedding(x)
+        <span class="cm"># out: (batch, seq_len, hidden_dim)</span>
+        <span class="cm"># (h_n, c_n): final hidden/cell states</span>
+        out, (h_n, c_n) = <span class="nm">self</span>.lstm(emb)
+        <span class="kw">return</span> h_n[-<span class="nb">1</span>]  <span class="cm"># last layer's final hidden state</span></code></pre></div>
+
+      <h2 id="rnn-variants">Variants and Modern Alternatives</h2>
+      <p>The <strong>Gated Recurrent Unit (GRU)</strong>, introduced by Cho et al. (2014), simplifies the LSTM by merging the forget and input gates into a single <strong>update gate</strong> and combining the cell state and hidden state. GRUs have fewer parameters than LSTMs and often perform comparably, making them a popular choice when computational resources are limited.</p>
+      <p><strong>Bidirectional RNNs</strong> process the sequence both forward and backward, concatenating the hidden states from each direction. This gives the model access to future context at every time step — critical for tasks like named entity recognition and text classification where the surrounding words matter as much as the preceding ones.</p>
+      <p><strong>Attention mechanisms</strong> (Bahdanau et al., 2015) revolutionized sequence modeling by allowing the decoder to directly "attend" to any part of the input sequence at each output step, rather than relying on a fixed-size context vector. The <strong>Transformer</strong> architecture (Vaswani et al., 2017) took this to its logical conclusion, eliminating recurrence entirely in favor of self-attention. Transformers have largely supplanted RNNs for NLP tasks due to their superior parallelization and ability to capture arbitrarily long-range dependencies.</p>
+
+      <div class="callout callout--tip"><span class="callout__icon">🚀</span><div class="callout__content"><div class="callout__title">RNNs vs. Transformers</div><div class="callout__body">While Transformers dominate NLP today, RNNs and LSTMs remain relevant for certain applications: on-device inference with strict memory constraints, real-time streaming tasks where infinite context is needed, and settings where the quadratic self-attention cost of Transformers becomes prohibitive. For very long sequences (e.g., 100k+ tokens), linear-complexity RNN variants provide an efficient alternative.</div></div></div>
+
+      <h2 id="applications">Real-World Applications</h2>
+      <p>RNNs and LSTMs power a wide range of sequential tasks. <strong>Language modeling</strong> predicts the next word given the preceding words — the foundation of text generation, autocomplete, and grammar correction. <strong>Machine translation</strong> uses encoder-decoder architectures where an encoder RNN reads the source sentence and a decoder RNN generates the target sentence. <strong>Speech recognition</strong> maps audio spectrograms to text transcripts using bidirectional LSTMs. <strong>Time series forecasting</strong> (stock prices, weather, energy demand) uses LSTMs to capture temporal patterns and seasonality. <strong>Video analysis</strong> processes frame sequences to detect actions, events, and activities over time.</p>
+
+      <h2 id="summary">Summary</h2>
+      <ul>
+        <li>RNNs process sequences by maintaining a hidden state that captures information from previous time steps.</li>
+        <li>Backpropagation Through Time (BPTT) unrolls the network and computes gradients across time — but suffers from vanishing/exploding gradients.</li>
+        <li>LSTMs use gated cell states (forget, input, output gates) to preserve gradients and learn long-range dependencies spanning thousands of steps.</li>
+        <li>GRUs simplify the LSTM architecture with fewer parameters, often achieving comparable performance.</li>
+        <li>Attention mechanisms and Transformers have largely replaced RNNs for NLP, but RNNs remain valuable for streaming, on-device, and very-long-sequence applications.</li>
+      </ul>
+
+      <div style="display:flex;align-items:center;gap:var(--space-4);margin-top:var(--space-10);padding:var(--space-5) var(--space-6);background:var(--color-bg-surface);border:1px solid var(--color-border);border-radius:var(--radius-xl);">
+        <button id="mark-complete-btn" class="btn btn--ghost" aria-pressed="false" type="button"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M5 8l2.5 2.5 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="btn-label">Mark Complete</span></button>
+        <a href="../../quiz.html?quiz=rnn-lstm-quiz" class="btn btn--primary">Test Your Knowledge →</a>
+      </div>
+      <nav class="lesson-nav" aria-label="Lesson navigation">
+        <a href="cnn.html" class="lesson-nav__btn lesson-nav__btn--prev"><span class="lesson-nav__dir"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4l-4 4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Previous</span><span class="lesson-nav__title">Convolutional Neural Networks</span></a>
+        <a href="../../catalog.html?domain=deep-learning" class="lesson-nav__btn lesson-nav__btn--next"><span class="lesson-nav__dir">Next <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lesson-nav__title">All Deep Learning Lessons</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail" id="toc-rail"></aside>
+  </div>
+  <footer class="footer" role="contentinfo"><div class="footer__bottom" style="max-width:var(--page-max);margin:0 auto;padding:var(--space-6) var(--space-8);"><span>© 2026 AI Learning Hub</span><span style="display:flex;gap:16px;"><a href="../../catalog.html" class="footer__link">Catalog</a><a href="../../glossary.html" class="footer__link">Glossary</a></span></div></footer>
+  <script type="module" src="../../assets/js/main.js"></script>
+</body>
+</html>

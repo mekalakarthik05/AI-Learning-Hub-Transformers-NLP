@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Text Processing & Tokenization — AI Learning Hub</title>
+  <meta name="description" content="Learn how raw text is transformed into tokens. Covers sentence segmentation, word tokenization, subword tokenization, and Byte-Pair Encoding (BPE)."/>
+  <script>(function(){var s=localStorage.getItem('ai-hub-theme');var m=window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',s?JSON.parse(s):(m?'dark':'light'));})();</script>
+    <link rel="stylesheet" href="../../assets/css/tokens.css"/>
+  <link rel="stylesheet" href="../../assets/css/reset.css"/>
+  <link rel="stylesheet" href="../../assets/css/typography.css"/>
+  <link rel="stylesheet" href="../../assets/css/layout.css"/>
+  <link rel="stylesheet" href="../../assets/css/components.css"/>
+  <link rel="stylesheet" href="../../assets/css/animations.css"/>
+  <link rel="stylesheet" href="../../assets/css/themes.css"/>
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/logo.svg"/>
+</head>
+<body data-page="lesson" data-domain="nlp" data-lesson="text-processing">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <nav class="nav" role="navigation" aria-label="Main navigation"><div class="nav__inner"><a href="../../index.html" class="nav__brand"><img src="../../assets/images/logo.svg" alt="" class="nav__logo-img" width="32" height="32"/><span class="nav__brand-name">AI Learning Hub</span></a><div class="nav__links" role="list"><a href="../../catalog.html" class="nav__link">Catalog</a><a href="../../catalog.html" class="nav__link">Learning Paths</a><a href="../../glossary.html" class="nav__link">Glossary</a><a href="../../resources.html" class="nav__link">Resources</a></div><div class="nav__actions"><button class="btn-search" data-search-open aria-label="Search"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Search…<span class="kbd">Ctrl K</span></button><button class="btn-icon" id="theme-toggle" aria-label="Switch to light mode"><svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button class="nav__hamburger btn-icon" aria-label="Open navigation menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div></div></nav>
+  <div id="drawer-overlay" class="drawer-overlay"></div>
+  <div id="drawer" class="drawer" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;"><a href="../../index.html" class="nav__brand"><img src="../../assets/images/logo.svg" alt="" width="28" height="28"/><span class="nav__brand-name" style="font-size:.9rem;">AI Learning Hub</span></a><button id="drawer-close" class="btn-icon" aria-label="Close menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><nav style="display:flex;flex-direction:column;gap:4px;margin-bottom:24px;"><a href="../../index.html" class="sidebar-link">🏠 Home</a><a href="../../catalog.html" class="sidebar-link">📚 Catalog</a><a href="../../catalog.html" class="sidebar-link">🗺️ Learning Paths</a><a href="../../glossary.html" class="sidebar-link">📝 Glossary</a><a href="../../resources.html" class="sidebar-link">📁 Resources</a></nav><div id="drawer-nav"></div></div>
+  <div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-hidden="true"><div id="search-backdrop" class="search-modal__backdrop"></div><div class="search-modal__box"><div class="search-modal__input-wrap"><svg class="search-modal__icon" width="18" height="18" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input id="search-input" class="search-modal__input" type="search" placeholder="Search…" autocomplete="off" aria-label="Search input" role="combobox" aria-expanded="false" aria-controls="search-results"/><button id="search-close" class="search-modal__esc">Esc</button></div><div id="search-results" class="search-results" role="listbox"></div><div class="search-footer"><span>↑↓ Navigate</span><span>↵ Select</span><span>Esc Close</span></div></div></div>
+
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main-content lesson-article" id="main-content" role="main">
+      <nav class="breadcrumb"><a href="../../index.html">Home</a><span class="breadcrumb__sep">/</span><a href="../../catalog.html?domain=nlp">NLP</a><span class="breadcrumb__sep">/</span><span class="breadcrumb__current">Text Processing & Tokenization</span></nav>
+      <header class="lesson-header">
+        <div class="lesson-header__badges"><span class="badge badge--nlp">NLP</span><span class="badge badge--intermediate">Intermediate</span></div>
+        <h1>Text Processing & Tokenization</h1>
+        <div class="lesson-meta"><span class="lesson-meta__item"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v3.5l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 14 min read</span><span>📖 Lesson 1 of 4</span></div>
+      </header>
+
+      <p class="lead">Before any natural language processing can begin, raw text must be transformed into a structured representation that machines can work with. This lesson explores how sentences are segmented, how words and subwords become discrete tokens, and how modern tokenizers like Byte-Pair Encoding strike the balance between vocabulary size and expressiveness.</p>
+
+      <h2 id="sentence-input">From Raw Text to Structured Input</h2>
+      <p>Human language enters the NLP pipeline as unstructured text — a sequence of characters that may include punctuation, capitalization, whitespace, and special symbols. The first challenge is to identify meaningful boundaries within this stream. <strong>Sentence segmentation</strong> splits a document into individual sentences, which is harder than it looks: periods appear in abbreviations ("Dr."), numbers ("3.14"), and ellipses ("..."). Rule-based systems rely on heuristics like capitalization after a period, while modern approaches use sequence models trained on annotated corpora.</p>
+      <p>Once sentences are identified, the next step is to normalize the text. Common normalization steps include lowercasing, removing or replacing punctuation, expanding contractions ("don't" → "do not"), and handling Unicode normalization. These steps reduce sparsity and help the model generalize across surface-form variations. However, case information can carry semantic weight — "Apple" the company vs. "apple" the fruit — so many modern pipelines preserve casing and let the model learn the distinction.</p>
+
+      <div class="diagram"><figure class="diagram__inner"><svg viewBox="0 0 720 140" width="100%" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="45" width="130" height="50" rx="8" fill="#818CF8" opacity="0.9"/><text x="85" y="76" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">Raw Text</text><path d="M150 70h30" stroke="#818CF8" stroke-width="2" marker-end="url(#tp-arrow)"/><rect x="180" y="45" width="130" height="50" rx="8" fill="#A78BFA" opacity="0.9"/><text x="245" y="76" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">Normalize</text><path d="M310 70h30" stroke="#A78BFA" stroke-width="2" marker-end="url(#tp-arrow)"/><rect x="340" y="45" width="130" height="50" rx="8" fill="#22D3EE" opacity="0.9"/><text x="405" y="76" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">Segment</text><path d="M470 70h30" stroke="#22D3EE" stroke-width="2" marker-end="url(#tp-arrow)"/><rect x="500" y="45" width="130" height="50" rx="8" fill="#06B6D4" opacity="0.9"/><text x="565" y="76" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">Tokenize</text><defs><marker id="tp-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0l10 5-10 5Z" fill="#818CF8"/></marker></defs></svg><figcaption>The first stages of the NLP pipeline: raw text is normalized, segmented into sentences, and then tokenized into discrete tokens for model ingestion.</figcaption></figure></div>
+
+      <h2 id="tokenization-strategies">Tokenization Strategies</h2>
+      <p>Tokenization is the process of splitting text into smaller units called tokens. These tokens are the atomic inputs to NLP models. The choice of tokenization strategy has a profound impact on model performance, vocabulary size, and the ability to handle rare or unseen words.</p>
+
+      <h3 id="word-tokenization">Word-Level Tokenization</h3>
+      <p>The simplest approach splits text on whitespace and punctuation. Each unique word becomes a token in the vocabulary. Word tokenization is intuitive and aligns well with human language perception. For languages like English, it works reasonably well with a vocabulary of 50,000–100,000 tokens covering most common words. However, it struggles with morphologically rich languages (Turkish, Finnish, German) where compound words create massive vocabularies. It also cannot handle out-of-vocabulary (OOV) words — any word not seen during training becomes an unknown token, losing all semantic information.</p>
+
+      <h3 id="character-tokenization">Character-Level Tokenization</h3>
+      <p>At the opposite extreme, character tokenization treats each character as a token. This completely eliminates the OOV problem — any word can be represented by its characters. Vocabularies are tiny (~100 tokens for English). However, sequences become much longer (a 10-word sentence becomes ~50 characters), making it harder for models to learn long-range dependencies. Character-level models also lack the inductive bias that groups characters into meaningful linguistic units.</p>
+
+      <h3 id="subword-tokenization">Subword Tokenization</h3>
+      <p>Subword tokenization finds a middle ground. Common words remain as single tokens, while rare words are broken into smaller, meaningful subword units. This provides a compact vocabulary while handling OOV words gracefully. The three most popular subword methods are Byte-Pair Encoding (BPE), WordPiece, and Unigram Language Model. All three learn a merge or split strategy from training data.</p>
+
+      <h2 id="bpe">Byte-Pair Encoding (BPE)</h2>
+      <p>BPE is the tokenization algorithm behind GPT, Llama, and many other modern language models. It was originally a data compression technique adapted for NLP by Sennrich et al. (2016). BPE starts with a vocabulary of individual characters (the "base" vocabulary) and iteratively merges the most frequent pair of adjacent symbols.</p>
+
+      <div class="code-block" data-lang="python"><div class="code-block__header"><span class="code-block__lang">python</span><button class="code-block__copy" type="button">Copy</button></div>
+      <pre><code><span class="kw">from</span> collections <span class="kw">import</span> Counter
+
+<span class="kw">def</span> <span class="fn">bpe_learn</span>(corpus, num_merges=<span class="nb">10</span>):
+    <span class="cm"># Start with character-level vocabulary</span>
+    vocab = Counter()
+    <span class="kw">for</span> word <span class="kw">in</span> corpus:
+        tokens = <span class="st">' '</span>.join(<span class="fn">list</span>(word)) + <span class="st">' </_>'</span>
+        vocab[tokens] += <span class="nb">1</span>
+
+    merges = []
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="nb">range</span>(num_merges):
+        pairs = Counter()
+        <span class="kw">for</span> word, freq <span class="kw">in</span> vocab.items():
+            symbols = word.split()
+            <span class="kw">for</span> j <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(symbols) - <span class="nb">1</span>):
+                pairs[(symbols[j], symbols[j+<span class="nb">1</span>])] += freq
+
+        best = pairs.most_common(<span class="nb">1</span>)[<span class="nb">0</span>][<span class="nb">0</span>]
+        merges.append(best)
+        merged = <span class="st">''</span>.join(best)
+        new_vocab = Counter()
+        <span class="kw">for</span> word, freq <span class="kw">in</span> vocab.items():
+            new_word = word.replace(<span class="st">' '</span>.join(best), merged)
+            new_vocab[new_word] = freq
+        vocab = new_vocab
+
+    <span class="kw">return</span> merges</code></pre></div>
+
+      <p>After training, the BPE tokenizer has a learned set of merge rules. At inference time, it applies these rules in order to any input text. For example, under a BPE model trained on English, the word <strong>"tokenization"</strong> might be tokenized as <code>["token", "ization"]</code>, while a rare word like <strong>"tokenizationally"</strong> might decompose into <code>["token", "ization", "ally"]</code>. This hierarchical decomposition allows the model to share statistics across morphologically related words.</p>
+
+      <div class="callout callout--note"><span class="callout__icon">📌</span><div class="callout__content"><div class="callout__title">BPE Vocabulary Size</div><div class="callout__body">Modern language models typically use a BPE vocabulary of 32,000–100,000 tokens. GPT-2 uses 50,257 tokens, GPT-3 uses 50,257, and Llama 2 uses 32,000. The vocabulary size is a hyperparameter that trades off sequence length against model capacity. A larger vocabulary means shorter sequences but a larger embedding matrix.</div></div></div>
+
+      <h2 id="wordpiece-unigram">WordPiece & Unigram</h2>
+      <p>While BPE is frequency-driven, <strong>WordPiece</strong> (used by BERT) merges pairs that maximize the likelihood of the training data under a language model. It uses a greedy, likelihood-based criterion instead of raw frequency. <strong>Unigram Language Model</strong> tokenization (used by T5, XLNet) takes the opposite approach: it starts with a large vocabulary and iteratively removes tokens that hurt likelihood the least. All three methods produce subword tokenizers that balance vocabulary size with the ability to represent any input text.</p>
+
+      <div class="callout callout--tip"><span class="callout__icon">💡</span><div class="callout__content"><div class="callout__title">SentencePiece</div><div class="callout__body">SentencePiece is a popular library that treats the entire input as a raw byte stream, removing the need for language-specific preprocessing. It can operate in BPE or Unigram mode and is the tokenizer backend for models like T5, XLNet, and ALBERT. By working directly on Unicode bytes, it handles any language without modification.</div></div></div>
+
+      <h2 id="practical-tokenization">Practical Tokenization in Python</h2>
+      <p>Modern NLP libraries provide ready-to-use tokenizers. The Hugging Face <code>transformers</code> library offers a unified API for hundreds of pretrained tokenizers:</p>
+
+      <div class="code-block" data-lang="python"><div class="code-block__header"><span class="code-block__lang">python</span><button class="code-block__copy" type="button">Copy</button></div>
+      <pre><code><span class="kw">from</span> transformers <span class="kw">import</span> AutoTokenizer
+
+<span class="cm"># Load a pretrained BERT tokenizer (WordPiece)</span>
+tokenizer = AutoTokenizer.from_pretrained(<span class="st">"bert-base-uncased"</span>)
+
+text = <span class="st">"The AI Learning Hub teaches NLP!"</span>
+tokens = tokenizer.tokenize(text)
+ids = tokenizer.convert_tokens_to_ids(tokens)
+
+<span class="fn">print</span>(<span class="st">"Tokens:"</span>, tokens)
+<span class="fn">print</span>(<span class="st">"IDs:"</span>, ids)
+<span class="fn">print</span>(<span class="st">"Vocabulary size:"</span>, tokenizer.vocab_size)
+
+<span class="cm"># Output:</span>
+<span class="cm"># Tokens: ['the', 'ai', 'learning', 'hub', 'teaches', 'nl', '##p', '!']</span>
+<span class="cm"># IDs: [1996, 9930, 4083, 4754, 3844, 17953, 10682, 999]</span></code></pre></div>
+
+      <p>Notice how <strong>"NLP"</strong> is split into <code>["nl", "##p"]</code> — the <code>##</code> prefix indicates a continuation of a previous subword token. This is a WordPiece convention that helps the decoder reconstruct the original text. BPE-based tokenizers like those for GPT use a different convention (e.g., spaces are marked with "Ġ" in the GPT-2 tokenizer).</p>
+
+      <h2 id="summary">Summary</h2>
+      <ul>
+        <li>Raw text undergoes sentence segmentation, normalization, and tokenization before a model can process it.</li>
+        <li>Word-level tokenization is intuitive but suffers from OOV problems and large vocabularies for morphologically rich languages.</li>
+        <li>Subword tokenization (BPE, WordPiece, Unigram) balances vocabulary size with the ability to represent any input.</li>
+        <li>BPE starts from characters and iteratively merges the most frequent pairs, learning a hierarchy of subword units.</li>
+        <li>SentencePiece and Hugging Face tokenizers make it easy to apply these algorithms in production pipelines.</li>
+      </ul>
+
+      <div style="display:flex;align-items:center;gap:var(--space-4);margin-top:var(--space-10);padding:var(--space-5) var(--space-6);background:var(--color-bg-surface);border:1px solid var(--color-border);border-radius:var(--radius-xl);">
+        <button id="mark-complete-btn" class="btn btn--ghost" aria-pressed="false" type="button"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M5 8l2.5 2.5 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="btn-label">Mark Complete</span></button>
+        <a href="../../quiz.html?quiz=nlp-text-processing-quiz" class="btn btn--primary">Take the Quiz →</a>
+      </div>
+      <nav class="lesson-nav" aria-label="Lesson navigation">
+        <a href="../../catalog.html?domain=nlp" class="lesson-nav__btn lesson-nav__btn--prev"><span class="lesson-nav__dir"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4l-4 4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Previous</span><span class="lesson-nav__title">All NLP Lessons</span></a>
+        <a href="word-embeddings.html" class="lesson-nav__btn lesson-nav__btn--next"><span class="lesson-nav__dir">Next <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lesson-nav__title">Word Embeddings & Vector Representations</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail" id="toc-rail"></aside>
+  </div>
+  <footer class="footer" role="contentinfo"><div class="footer__bottom" style="max-width:var(--page-max);margin:0 auto;padding:var(--space-6) var(--space-8);"><span>© 2026 AI Learning Hub</span><span style="display:flex;gap:16px;"><a href="../../catalog.html" class="footer__link">Catalog</a><a href="../../glossary.html" class="footer__link">Glossary</a></span></div></footer>
+  <script type="module" src="../../assets/js/main.js"></script>
+</body>
+</html>

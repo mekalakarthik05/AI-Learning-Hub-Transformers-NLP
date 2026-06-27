@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Image Fundamentals — AI Learning Hub</title>
+  <meta name="description" content="Learn the fundamentals of digital images: pixel grids, color spaces, filtering, edge detection, and how computers interpret visual data. The foundation for computer vision."/>
+  <script>(function(){var s=localStorage.getItem('ai-hub-theme');var m=window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',s?JSON.parse(s):(m?'dark':'light'));})();</script>
+    <link rel="stylesheet" href="../../assets/css/tokens.css"/>
+  <link rel="stylesheet" href="../../assets/css/reset.css"/>
+  <link rel="stylesheet" href="../../assets/css/typography.css"/>
+  <link rel="stylesheet" href="../../assets/css/layout.css"/>
+  <link rel="stylesheet" href="../../assets/css/components.css"/>
+  <link rel="stylesheet" href="../../assets/css/animations.css"/>
+  <link rel="stylesheet" href="../../assets/css/themes.css"/>
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/logo.svg"/>
+</head>
+<body data-page="lesson" data-domain="computer-vision" data-lesson="image-fundamentals">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <nav class="nav" role="navigation" aria-label="Main navigation"><div class="nav__inner"><a href="../../index.html" class="nav__brand"><img src="../../assets/images/logo.svg" alt="" class="nav__logo-img" width="32" height="32"/><span class="nav__brand-name">AI Learning Hub</span></a><div class="nav__links" role="list"><a href="../../catalog.html" class="nav__link">Catalog</a><a href="../../catalog.html" class="nav__link">Learning Paths</a><a href="../../glossary.html" class="nav__link">Glossary</a><a href="../../resources.html" class="nav__link">Resources</a></div><div class="nav__actions"><button class="btn-search" data-search-open aria-label="Search"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Search…<span class="kbd">Ctrl K</span></button><button class="btn-icon" id="theme-toggle" aria-label="Switch to light mode"><svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button class="nav__hamburger btn-icon" aria-label="Open navigation menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div></div></nav>
+  <div id="drawer-overlay" class="drawer-overlay"></div>
+  <div id="drawer" class="drawer" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;"><a href="../../index.html" class="nav__brand"><img src="../../assets/images/logo.svg" alt="" width="28" height="28"/><span class="nav__brand-name" style="font-size:.9rem;">AI Learning Hub</span></a><button id="drawer-close" class="btn-icon" aria-label="Close menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><nav style="display:flex;flex-direction:column;gap:4px;margin-bottom:24px;"><a href="../../index.html" class="sidebar-link">🏠 Home</a><a href="../../catalog.html" class="sidebar-link">📚 Catalog</a><a href="../../catalog.html" class="sidebar-link">🗺️ Learning Paths</a><a href="../../glossary.html" class="sidebar-link">📝 Glossary</a><a href="../../resources.html" class="sidebar-link">📁 Resources</a></nav><div id="drawer-nav"></div></div>
+  <div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-hidden="true"><div id="search-backdrop" class="search-modal__backdrop"></div><div class="search-modal__box"><div class="search-modal__input-wrap"><svg class="search-modal__icon" width="18" height="18" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input id="search-input" class="search-modal__input" type="search" placeholder="Search…" autocomplete="off" aria-label="Search input" role="combobox" aria-expanded="false" aria-controls="search-results"/><button id="search-close" class="search-modal__esc">Esc</button></div><div id="search-results" class="search-results" role="listbox"></div><div class="search-footer"><span>↑↓ Navigate</span><span>↵ Select</span><span>Esc Close</span></div></div></div>
+
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main-content lesson-article" id="main-content" role="main">
+      <nav class="breadcrumb"><a href="../../index.html">Home</a><span class="breadcrumb__sep">/</span><a href="../../catalog.html?domain=computer-vision">Computer Vision</a><span class="breadcrumb__sep">/</span><span class="breadcrumb__current">Image Fundamentals</span></nav>
+      <header class="lesson-header">
+        <div class="lesson-header__badges"><span class="badge badge--cv">Computer Vision</span><span class="badge badge--intermediate">Intermediate</span></div>
+        <h1>Image Fundamentals</h1>
+        <div class="lesson-meta"><span class="lesson-meta__item"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v3.5l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 14 min read</span><span>📖 Lesson 1 of 3</span></div>
+      </header>
+
+      <p class="lead">Before diving into deep learning for vision, you must understand how computers represent and process images. This lesson covers pixel grids, color spaces, convolution, edge detection, and the fundamental operations that every CV pipeline builds upon.</p>
+
+      <h2 id="digital-image-representation">Digital Image Representation</h2>
+      <p>A digital image is a discrete grid of <strong>pixels</strong> (picture elements). Each pixel stores a numeric value that represents the intensity of light at that spatial location. A grayscale image is a 2D matrix where each entry is typically an 8-bit integer (0–255): 0 is black, 255 is white, and values in between are shades of gray.</p>
+      <p>A color image extends this to three channels — Red, Green, and Blue — forming a 3D tensor of shape (H × W × 3). Each channel is its own 2D matrix, and the final color at a pixel is the combination of intensities across all three channels. Higher bit depths (10-bit, 12-bit, 16-bit) allow finer gradations and are used in medical imaging and RAW photography.</p>
+      <p>The <strong>resolution</strong> of an image (its width and height in pixels) determines how much spatial detail can be captured. A 1920×1080 image contains roughly 2 million pixels (2 megapixels). Increasing resolution captures more detail but also increases storage and computational requirements quadratically.</p>
+
+      <div class="diagram"><figure class="diagram__inner"><svg viewBox="0 0 700 180" width="100%" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="140" height="140" rx="4" fill="#10B981" opacity="0.15" stroke="#10B981" stroke-width="1"/><rect x="12" y="12" width="17" height="17" rx="1" fill="#10B981" opacity="0.3"/><rect x="31" y="12" width="17" height="17" rx="1" fill="#10B981" opacity="0.5"/><rect x="50" y="12" width="17" height="17" rx="1" fill="#10B981" opacity="0.3"/><rect x="12" y="31" width="17" height="17" rx="1" fill="#10B981" opacity="0.5"/><rect x="31" y="31" width="17" height="17" rx="1" fill="#10B981" opacity="0.8"/><rect x="50" y="31" width="17" height="17" rx="1" fill="#10B981" opacity="0.5"/><rect x="12" y="50" width="17" height="17" rx="1" fill="#10B981" opacity="0.3"/><rect x="31" y="50" width="17" height="17" rx="1" fill="#10B981" opacity="0.5"/><rect x="50" y="50" width="17" height="17" rx="1" fill="#10B981" opacity="0.3"/><text x="80" y="90" text-anchor="middle" fill="#10B981" font-size="11" font-weight="600">H × W</text><text x="80" y="120" text-anchor="middle" fill="#64748B" font-size="10">Pixel Grid</text><path d="M150 80h40" stroke="#6366F1" stroke-width="2" marker-end="url(#cv-arrow)"/><rect x="190" y="10" width="60" height="160" rx="6" fill="#6366F1" opacity="0.15" stroke="#6366F1" stroke-width="1"/><rect x="198" y="18" width="44" height="36" rx="3" fill="#EF4444" opacity="0.6"/><text x="220" y="40" text-anchor="middle" fill="#fff" font-size="9">R</text><rect x="198" y="60" width="44" height="36" rx="3" fill="#10B981" opacity="0.6"/><text x="220" y="82" text-anchor="middle" fill="#fff" font-size="9">G</text><rect x="198" y="102" width="44" height="36" rx="3" fill="#6366F1" opacity="0.6"/><text x="220" y="124" text-anchor="middle" fill="#fff" font-size="9">B</text><text x="220" y="152" text-anchor="middle" fill="#64748B" font-size="10">Channels</text><path d="M250 80h40" stroke="#6366F1" stroke-width="2" marker-end="url(#cv-arrow)"/><rect x="290" y="20" width="160" height="130" rx="8" fill="#0F1628" stroke="#10B981" stroke-width="1" opacity="0.9"/><text x="370" y="55" text-anchor="middle" fill="#94A3B8" font-size="10">Each pixel value</text><text x="370" y="75" text-anchor="middle" fill="#94A3B8" font-size="10">represents intensity</text><text x="370" y="95" text-anchor="middle" fill="#94A3B8" font-size="10">0 (dark) – 255 (bright)</text><text x="370" y="125" text-anchor="middle" fill="#10B981" font-size="11" font-weight="600">f(x, y) ∈ [0, 255]</text><path d="M450 85h40" stroke="#6366F1" stroke-width="2" marker-end="url(#cv-arrow)"/><rect x="490" y="25" width="200" height="120" rx="8" fill="#0F1628" stroke="#8B5CF6" stroke-width="1"/><text x="590" y="60" text-anchor="middle" fill="#94A3B8" font-size="10">Image tensor shape:</text><text x="590" y="85" text-anchor="middle" fill="#A78BFA" font-size="13" font-weight="700">(H, W, C)</text><text x="590" y="110" text-anchor="middle" fill="#94A3B8" font-size="10">H = 1920, W = 1080, C = 3</text><defs><marker id="cv-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0l10 5-10 5Z" fill="#6366F1"/></marker></defs></svg><figcaption>A digital image is a 2D grid of pixels, organized into color channels, forming a 3D tensor of shape (Height, Width, Channels).</figcaption></figure></div>
+
+      <h2 id="color-spaces">Color Spaces</h2>
+      <p>The RGB color space is the most common for digital displays, but it is not always the best choice for computer vision tasks. Different color spaces reveal different properties of an image:</p>
+      <ul>
+        <li><strong>RGB</strong> — Red, Green, Blue channels. Correlated, sensitive to lighting changes. Best for display and raw sensor data.</li>
+        <li><strong>Grayscale</strong> — Single intensity channel. Reduces data by 3× while preserving structural information for many tasks.</li>
+        <li><strong>HSV</strong> — Hue, Saturation, Value. Decouples color (hue) from brightness (value). Excellent for object tracking and segmentation under varying illumination.</li>
+        <li><strong>LAB</strong> — Lightness and two color-opponent channels (a, b). Perceptually uniform — Euclidean distance in LAB space correlates with human color perception.</li>
+      </ul>
+      <p>The choice of color space can dramatically affect downstream task performance. For example, skin detection is far more robust in HSV or YCbCr than in raw RGB because skin hue remains stable across different lighting conditions.</p>
+
+      <div class="code-block" data-lang="python"><div class="code-block__header"><span class="code-block__lang">python</span><button class="code-block__copy" type="button">Copy</button></div>
+      <pre><code><span class="kw">import</span> cv2
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+
+<span class="cm"># Load an image and inspect its properties</span>
+img = cv2.imread(<span class="st">'scene.jpg'</span>)
+<span class="fn">print</span>(<span class="st">f"Shape: {img.shape}"</span>)  <span class="cm"># (H, W, C)</span>
+<span class="fn">print</span>(<span class="st">f"Data type: {img.dtype}"</span>)  <span class="cm"># uint8</span>
+
+<span class="cm"># Convert between color spaces</span>
+gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+hsv  = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
+lab  = cv2.cvtColor(img, cv2.COLOR_BGR2LAB)
+
+<span class="cm"># Access a single pixel (row 100, col 200)</span>
+b, g, r = img[<span class="nb">100</span>, <span class="nb">200</span>]</code></pre></div>
+
+      <div class="callout callout--tip"><span class="callout__icon">💡</span><div class="callout__content"><div class="callout__title">OpenCV Channel Order</div><div class="callout__body">OpenCV stores images in BGR (Blue-Green-Red) order, not RGB. This is a historic artifact from early display hardware. Always convert to RGB before displaying with Matplotlib, or use <code>cv2.cvtColor(img, cv2.COLOR_BGR2RGB)</code>.</div></div></div>
+
+      <h2 id="image-filtering-and-convolution">Image Filtering and Convolution</h2>
+      <p>Convolution is the single most important operation in image processing. A <strong>kernel</strong> (or filter) — a small matrix — slides over the image, computing the dot product between the kernel values and the underlying pixel neighborhood at each position. The result is a new, filtered image.</p>
+      <p>Different kernels extract different features:</p>
+      <ul>
+        <li><strong>Blur / Smoothing</strong> — Averaging or Gaussian kernels reduce noise and detail. The Gaussian kernel weights nearby pixels more than distant ones, producing a natural blur.</li>
+        <li><strong>Sharpening</strong> — A kernel that amplifies pixel differences makes edges and fine details more prominent.</li>
+        <li><strong>Edge Detection (Sobel)</strong> — Sobel kernels approximate the gradient of image intensity in the x and y directions. High gradient magnitude indicates an edge.</li>
+      </ul>
+      <p>The convolution operation is the foundation of Convolutional Neural Networks (CNNs). CNNs learn the kernel values from data rather than using hand-crafted ones, allowing them to discover optimal features for a given task.</p>
+
+      <div class="code-block" data-lang="python"><div class="code-block__header"><span class="code-block__lang">python</span><button class="code-block__copy" type="button">Copy</button></div>
+      <pre><code><span class="kw">import</span> cv2
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+
+img = cv2.imread(<span class="st">'scene.jpg'</span>, cv2.IMREAD_GRAYSCALE)
+
+<span class="cm"># Define a sharpening kernel</span>
+kernel_sharpen = np.array([
+    [<span class="nb">0</span>, -<span class="nb">1</span>,  <span class="nb">0</span>],
+    [-<span class="nb">1</span>,  <span class="nb">5</span>, -<span class="nb">1</span>],
+    [<span class="nb">0</span>, -<span class="nb">1</span>,  <span class="nb">0</span>]
+])
+
+<span class="cm"># Apply 2D convolution</span>
+sharpened = cv2.filter2D(img, -<span class="nb">1</span>, kernel_sharpen)
+
+<span class="cm"># Gaussian blur (built-in)</span>
+blurred = cv2.GaussianBlur(img, (<span class="nb">5</span>, <span class="nb">5</span>), sigmaX=<span class="nb">1.5</span>)</code></pre></div>
+
+      <h2 id="edge-detection">Edge Detection</h2>
+      <p>Edges mark boundaries between regions of different intensity. Detecting edges is a critical preprocessing step for segmentation, object detection, and feature extraction. The <strong>Canny edge detector</strong> is the gold standard and operates in four stages:</p>
+      <ol>
+        <li><strong>Noise reduction</strong> — A Gaussian blur smooths the image to suppress spurious gradients caused by noise.</li>
+        <li><strong>Gradient computation</strong> — Sobel operators compute the intensity gradient magnitude and direction at every pixel.</li>
+        <li><strong>Non-maximum suppression</strong> — Only pixels that are local maxima in the gradient direction are kept, producing thin edges.</li>
+        <li><strong>Hysteresis thresholding</strong> — Two thresholds (high and low) classify pixels as strong edges, weak edges, or non-edges. Weak edges connected to strong edges are retained; isolated weak edges are discarded.</li>
+      </ol>
+
+      <div class="code-block" data-lang="python"><div class="code-block__header"><span class="code-block__lang">python</span><button class="code-block__copy" type="button">Copy</button></div>
+      <pre><code><span class="kw">import</span> cv2
+
+img = cv2.imread(<span class="st">'scene.jpg'</span>, cv2.IMREAD_GRAYSCALE)
+
+<span class="cm"># Apply Canny edge detection</span>
+edges = cv2.Canny(img, threshold1=<span class="nb">50</span>, threshold2=<span class="nb">150</span>)
+
+<span class="cm"># Adjust thresholds to control edge sensitivity</span>
+edges_relaxed  = cv2.Canny(img, <span class="nb">30</span>,  <span class="nb">100</span>)
+edges_strict   = cv2.Canny(img, <span class="nb">100</span>, <span class="nb">200</span>)</code></pre></div>
+
+      <div class="callout callout--note"><span class="callout__icon">📌</span><div class="callout__content"><div class="callout__title">Threshold Selection</div><div class="callout__body">The ratio between the high and low Canny thresholds is more important than their absolute values. A common rule of thumb: set the low threshold to half the high threshold (e.g., high: 100, low: 50). Use <code>cv2.createTrackbar()</code> to experiment interactively.</div></div></div>
+
+      <h2 id="image-transformations">Image Transformations</h2>
+      <p>Geometric transformations modify the spatial arrangement of pixels and are essential for data augmentation and camera calibration:</p>
+      <ul>
+        <li><strong>Translation</strong> — Shifting the image by an (x, y) offset using an affine transform matrix.</li>
+        <li><strong>Rotation</strong> — Rotating around a center point by a given angle. Results are typically interpolated (bilinear or nearest-neighbor).</li>
+        <li><strong>Scaling</strong> — Resizing the image. Downsampling reduces resolution (useful for speeding up processing); upsampling increases it (requires interpolation).</li>
+        <li><strong>Affine Transforms</strong> — A 2×3 matrix that maps parallel lines to parallel lines. Used for rotation, translation, scaling, and shearing.</li>
+        <li><strong>Perspective Transforms</strong> — A 3×3 homography matrix that can represent arbitrary viewpoint changes. Used in panoramic stitching and augmented reality.</li>
+      </ul>
+      <p>When resizing images for neural network input, maintaining the aspect ratio is critical — distorting the image changes the shapes of objects and degrades model performance. Common strategies include letterboxing (padding to a square) or center cropping.</p>
+
+      <div class="callout callout--warning"><span class="callout__icon">⚠️</span><div class="callout__content"><div class="callout__title">Interpolation Artifacts</div><div class="callout__body">When downsampling, always apply a low-pass filter (blur) first to avoid aliasing — high-frequency details can create false patterns (Moiré) at lower resolutions. When upsampling, use <code>INTER_CUBIC</code> or <code>INTER_LANCZOS4</code> for the highest quality results.</div></div></div>
+
+      <h2 id="summary">Summary</h2>
+      <ul>
+        <li>Digital images are multi-dimensional arrays of pixels, typically uint8 with values 0–255 per channel.</li>
+        <li>Color spaces like HSV and LAB offer lighting-invariant representations useful for segmentation and tracking.</li>
+        <li>Convolution with kernels is the foundation of filtering — blurring, sharpening, and edge detection all use the same sliding-window operation.</li>
+        <li>The Canny edge detector combines gradient computation, non-maximum suppression, and hysteresis thresholding for clean, thin edges.</li>
+        <li>Geometric transformations modify image geometry and are essential for data augmentation and camera calibration.</li>
+      </ul>
+
+      <div style="display:flex;align-items:center;gap:var(--space-4);margin-top:var(--space-10);padding:var(--space-5) var(--space-6);background:var(--color-bg-surface);border:1px solid var(--color-border);border-radius:var(--radius-xl);">
+        <button id="mark-complete-btn" class="btn btn--ghost" aria-pressed="false" type="button"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M5 8l2.5 2.5 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="btn-label">Mark Complete</span></button>
+        <a href="../../quiz.html?quiz=image-fundamentals-quiz" class="btn btn--primary">Take the Quiz →</a>
+      </div>
+      <nav class="lesson-nav" aria-label="Lesson navigation">
+        <a href="../../catalog.html?domain=computer-vision" class="lesson-nav__btn lesson-nav__btn--prev"><span class="lesson-nav__dir"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4l-4 4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Previous</span><span class="lesson-nav__title">All Computer Vision Lessons</span></a>
+        <a href="object-detection.html" class="lesson-nav__btn lesson-nav__btn--next"><span class="lesson-nav__dir">Next <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lesson-nav__title">Object Detection</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail" id="toc-rail"></aside>
+  </div>
+  <footer class="footer" role="contentinfo"><div class="footer__bottom" style="max-width:var(--page-max);margin:0 auto;padding:var(--space-6) var(--space-8);"><span>© 2026 AI Learning Hub</span><span style="display:flex;gap:16px;"><a href="../../catalog.html" class="footer__link">Catalog</a><a href="../../glossary.html" class="footer__link">Glossary</a></span></div></footer>
+  <script type="module" src="../../assets/js/main.js"></script>
+</body>
+</html>

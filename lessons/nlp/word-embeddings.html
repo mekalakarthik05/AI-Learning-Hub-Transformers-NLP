@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Word Embeddings & Vector Representations — AI Learning Hub</title>
+  <meta name="description" content="Learn how dense vector embeddings capture semantic meaning of words. Covers Word2Vec (CBOW, Skip-Gram), GloVe, and contextualized embeddings."/>
+  <script>(function(){var s=localStorage.getItem('ai-hub-theme');var m=window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',s?JSON.parse(s):(m?'dark':'light'));})();</script>
+    <link rel="stylesheet" href="../../assets/css/tokens.css"/>
+  <link rel="stylesheet" href="../../assets/css/reset.css"/>
+  <link rel="stylesheet" href="../../assets/css/typography.css"/>
+  <link rel="stylesheet" href="../../assets/css/layout.css"/>
+  <link rel="stylesheet" href="../../assets/css/components.css"/>
+  <link rel="stylesheet" href="../../assets/css/animations.css"/>
+  <link rel="stylesheet" href="../../assets/css/themes.css"/>
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/logo.svg"/>
+</head>
+<body data-page="lesson" data-domain="nlp" data-lesson="word-embeddings">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <nav class="nav" role="navigation" aria-label="Main navigation"><div class="nav__inner"><a href="../../index.html" class="nav__brand"><img src="../../assets/images/logo.svg" alt="" class="nav__logo-img" width="32" height="32"/><span class="nav__brand-name">AI Learning Hub</span></a><div class="nav__links" role="list"><a href="../../catalog.html" class="nav__link">Catalog</a><a href="../../catalog.html" class="nav__link">Learning Paths</a><a href="../../glossary.html" class="nav__link">Glossary</a><a href="../../resources.html" class="nav__link">Resources</a></div><div class="nav__actions"><button class="btn-search" data-search-open aria-label="Search"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Search…<span class="kbd">Ctrl K</span></button><button class="btn-icon" id="theme-toggle" aria-label="Switch to light mode"><svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button class="nav__hamburger btn-icon" aria-label="Open navigation menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div></div></nav>
+  <div id="drawer-overlay" class="drawer-overlay"></div>
+  <div id="drawer" class="drawer" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;"><a href="../../index.html" class="nav__brand"><img src="../../assets/images/logo.svg" alt="" width="28" height="28"/><span class="nav__brand-name" style="font-size:.9rem;">AI Learning Hub</span></a><button id="drawer-close" class="btn-icon" aria-label="Close menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><nav style="display:flex;flex-direction:column;gap:4px;margin-bottom:24px;"><a href="../../index.html" class="sidebar-link">🏠 Home</a><a href="../../catalog.html" class="sidebar-link">📚 Catalog</a><a href="../../catalog.html" class="sidebar-link">🗺️ Learning Paths</a><a href="../../glossary.html" class="sidebar-link">📝 Glossary</a><a href="../../resources.html" class="sidebar-link">📁 Resources</a></nav><div id="drawer-nav"></div></div>
+  <div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-hidden="true"><div id="search-backdrop" class="search-modal__backdrop"></div><div class="search-modal__box"><div class="search-modal__input-wrap"><svg class="search-modal__icon" width="18" height="18" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input id="search-input" class="search-modal__input" type="search" placeholder="Search…" autocomplete="off" aria-label="Search input" role="combobox" aria-expanded="false" aria-controls="search-results"/><button id="search-close" class="search-modal__esc">Esc</button></div><div id="search-results" class="search-results" role="listbox"></div><div class="search-footer"><span>↑↓ Navigate</span><span>↵ Select</span><span>Esc Close</span></div></div></div>
+
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main-content lesson-article" id="main-content" role="main">
+      <nav class="breadcrumb"><a href="../../index.html">Home</a><span class="breadcrumb__sep">/</span><a href="../../catalog.html?domain=nlp">NLP</a><span class="breadcrumb__sep">/</span><span class="breadcrumb__current">Word Embeddings & Vector Representations</span></nav>
+      <header class="lesson-header">
+        <div class="lesson-header__badges"><span class="badge badge--nlp">NLP</span><span class="badge badge--intermediate">Intermediate</span></div>
+        <h1>Word Embeddings & Vector Representations</h1>
+        <div class="lesson-meta"><span class="lesson-meta__item"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v3.5l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 16 min read</span><span>📖 Lesson 2 of 4</span></div>
+      </header>
+
+      <p class="lead">Discrete tokens like word IDs or subword indices carry no inherent meaning — they are arbitrary symbols. To capture semantics, we map each token to a dense vector in a continuous embedding space. These embeddings learn that "king", "queen", "prince", and "princess" occupy structured positions where analogies like "king − man + woman ≈ queen" emerge naturally.</p>
+
+      <h2 id="from-discrete-to-continuous">From Discrete Symbols to Continuous Vectors</h2>
+      <p>In a one-hot encoding scheme, each word is represented as a vector of length V (vocabulary size) with a single 1 at the word's index and 0s everywhere else. The dot product of any two one-hot vectors is always 0 — they are orthogonal and carry no notion of similarity. Worse, the embedding dimension grows with the vocabulary, making one-hot encodings impractical for large corpora.</p>
+      <p><strong>Distributed representations</strong> solve both problems. Instead of a sparse binary vector, each word is mapped to a dense, low-dimensional vector (typically 50–768 dimensions) where each dimension captures some latent semantic feature. The key insight is that words with similar meanings should have similar vectors. The distance between embeddings — measured by cosine similarity or Euclidean distance — reflects semantic and syntactic proximity.</p>
+
+      <div class="diagram"><figure class="diagram__inner"><svg viewBox="0 0 700 180" width="100%" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="200" height="160" rx="10" fill="#0F1628" stroke="#6366F1" stroke-width="1" opacity="0.6"/><text x="110" y="35" text-anchor="middle" fill="#818CF8" font-size="12" font-weight="600">One-Hot Encoding</text><text x="40" y="60" fill="#94A3B8" font-size="11">king  → [0 0 0 0 1 0 0 0 0 ...]</text><text x="40" y="80" fill="#94A3B8" font-size="11">queen → [0 0 1 0 0 0 0 0 0 ...]</text><text x="40" y="100" fill="#94A3B8" font-size="11">man   → [0 1 0 0 0 0 0 0 0 ...]</text><text x="40" y="120" fill="#EF4444" font-size="11">cos(king, queen) = 0 ✗</text><text x="40" y="140" fill="#94A3B8" font-size="11">Dimension = V (100k+)</text><line x1="240" y1="90" x2="280" y2="90" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="290" y="10" width="200" height="160" rx="10" fill="#0F1628" stroke="#10B981" stroke-width="1" opacity="0.6"/><text x="390" y="35" text-anchor="middle" fill="#10B981" font-size="12" font-weight="600">Dense Embedding</text><text x="320" y="60" fill="#94A3B8" font-size="11">king  → [0.32, -0.15, 0.87, ...]</text><text x="320" y="80" fill="#94A3B8" font-size="11">queen → [0.28, -0.12, 0.92, ...]</text><text x="320" y="100" fill="#94A3B8" font-size="11">man   → [0.65,  0.23, 0.10, ...]</text><text x="320" y="120" fill="#10B981" font-size="11">cos(king, queen) = 0.84 ✓</text><text x="320" y="140" fill="#94A3B8" font-size="11">Dimension = d (50–768)</text><line x1="520" y1="90" x2="550" y2="90" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="560" y="40" width="120" height="100" rx="8" fill="#0F1628" stroke="#F59E0B" stroke-width="1"/><text x="620" y="72" text-anchor="middle" fill="#F59E0B" font-size="11" font-weight="600">Analogy</text><text x="620" y="95" text-anchor="middle" fill="#F59E0B" font-size="10">king − man</text><text x="620" y="110" text-anchor="middle" fill="#F59E0B" font-size="10">+ woman</text><text x="620" y="125" text-anchor="middle" fill="#F59E0B" font-size="11">≈ queen</text></svg><figcaption>Dense embeddings capture semantic relationships that sparse one-hot encodings cannot express. The classic analogy "king − man + woman ≈ queen" demonstrates this emergent structure.</figcaption></figure></div>
+
+      <h2 id="word2vec">Word2Vec: Prediction-Based Embeddings</h2>
+      <p>Introduced by Mikolov et al. at Google in 2013, Word2Vec revolutionized NLP by producing high-quality embeddings efficiently from large corpora. Two architectures were proposed: Continuous Bag-of-Words (CBOW) and Skip-Gram.</p>
+
+      <h3 id="cbow">Continuous Bag-of-Words (CBOW)</h3>
+      <p>CBOW predicts a target word given its surrounding context words. Given the sentence "The cat __ on the mat", CBOW takes ["the", "cat", "on", "the", "mat"] as input and tries to predict the missing word "sat". The context words are averaged or summed to form a single context vector, which is then projected through a softmax layer over the vocabulary. CBOW is fast and works well for frequent words.</p>
+
+      <h3 id="skip-gram">Skip-Gram</h3>
+      <p>Skip-Gram inverts CBOW: given a target word, it predicts the surrounding context words. For the target "sat", Skip-Gram would try to predict ["the", "cat", "on", "the", "mat"]. Skip-Gram is slower than CBOW but produces better representations for rare words, making it the preferred choice for smaller datasets or when rare words are important.</p>
+
+      <div class="code-block" data-lang="python"><div class="code-block__header"><span class="code-block__lang">python</span><button class="code-block__copy" type="button">Copy</button></div>
+      <pre><code><span class="kw">from</span> gensim.models <span class="kw">import</span> Word2Vec
+
+<span class="cm"># Training data: list of tokenized sentences</span>
+sentences = [
+    [<span class="st">"the"</span>, <span class="st">"cat"</span>, <span class="st">"sat"</span>, <span class="st">"on"</span>, <span class="st">"the"</span>, <span class="st">"mat"</span>],
+    [<span class="st">"the"</span>, <span class="st">"dog"</span>, <span class="st">"plays"</span>, <span class="st">"in"</span>, <span class="st">"the"</span>, <span class="st">"park"</span>],
+    [<span class="st">"i"</span>, <span class="st">"love"</span>, <span class="st">"natural"</span>, <span class="st">"language"</span>, <span class="st">"processing"</span>],
+]
+
+<span class="cm"># Train Skip-Gram model (sg=1) with 100-dimensional vectors</span>
+model = Word2Vec(sentences, vector_size=<span class="nb">100</span>, window=<span class="nb">5</span>,
+                 sg=<span class="nb">1</span>, min_count=<span class="nb">1</span>, workers=<span class="nb">4</span>)
+
+<span class="cm"># Explore the embedding space</span>
+vector = model.wv[<span class="st">"cat"</span>]                 <span class="cm"># 100-dim vector</span>
+similar = model.wv.most_similar(<span class="st">"cat"</span>)   <span class="cm"># nearest neighbors</span>
+analogy = model.wv.most_similar(
+    positive=[<span class="st">"king"</span>, <span class="st">"woman"</span>],
+    negative=[<span class="st">"man"</span>]
+)  <span class="cm"># ~ ["queen"]</span></code></pre></div>
+
+      <div class="callout callout--note"><span class="callout__icon">📐</span><div class="callout__content"><div class="callout__title">Negative Sampling</div><div class="callout__body">Computing the softmax over a vocabulary of 100k+ words is expensive. Word2Vec uses <strong>negative sampling</strong> to approximate the full softmax: instead of updating all word vectors, it updates only the positive example and a small sample of negative (random) examples. This makes training orders of magnitude faster while producing comparable quality.</div></div></div>
+
+      <h2 id="glove">GloVe: Count-Based Embeddings</h2>
+      <p>While Word2Vec uses a prediction-based approach, <strong>GloVe</strong> (Global Vectors, Pennington et al. 2014) takes a count-based approach. GloVe first constructs a word-word co-occurrence matrix that counts how often each word appears in the context of every other word across the entire corpus. It then factorizes this matrix using weighted least squares regression to produce dense vectors.</p>
+      <p>The key insight behind GloVe is that ratios of co-occurrence probabilities encode meaning. For example, the ratio P(ice | solid) / P(steam | solid) is large, while P(ice | gas) / P(steam | gas) is small. GloVe's objective function is designed to capture these ratios in the embedding space. In practice, GloVe embeddings often perform similarly to Word2Vec, with slight advantages on word analogy tasks.</p>
+
+      <div class="callout callout--tip"><span class="callout__icon">⚖️</span><div class="callout__content"><div class="callout__title">Word2Vec vs. GloVe</div><div class="callout__body">Word2Vec is online (processes data sequentially) and scales well to huge corpora but requires careful hyperparameter tuning. GloVe captures global statistics effectively and produces consistent results, but requires storing the entire co-occurrence matrix in memory. Both are <strong>static</strong> embeddings — each word has exactly one vector regardless of context. The word "bank" has the same embedding whether it appears in "river bank" or "savings bank".</div></div></div>
+
+      <h2 id="contextualized-embeddings">Contextualized Embeddings</h2>
+      <p>Static embeddings like Word2Vec and GloVe assign a single vector per word, which cannot handle polysemy (words with multiple meanings). Modern NLP models — starting with ELMo (Peters et al. 2018) and continuing with BERT, GPT, and their successors — produce <strong>contextualized embeddings</strong> where each token's representation depends on its surrounding context.</p>
+      <p>In a contextualized model, the sentence "I went to the <strong>bank</strong> to deposit money" and "I sat on the river <strong>bank</strong>" produce different vectors for "bank", each attending to the relevant context. This has become the standard approach in modern NLP, and the static embeddings described in this lesson are now primarily used as a starting point for understanding the evolution of representation learning.</p>
+
+      <h2 id="embedding-visualization">Visualizing Embeddings</h2>
+      <p>High-dimensional embeddings (50–768 dimensions) are difficult to inspect directly. Dimensionality reduction techniques like PCA and t-SNE project them into 2D or 3D for visualization. When plotted, semantically related words naturally cluster together: programming languages form one cluster, fruits form another, and geometric relationships like countries and their capitals appear as parallel translations in the embedding space.</p>
+
+      <h2 id="summary">Summary</h2>
+      <ul>
+        <li>Word embeddings map discrete tokens to dense continuous vectors in a semantic space.</li>
+        <li>Word2Vec has two architectures: CBOW (predict target from context) and Skip-Gram (predict context from target).</li>
+        <li>GloVe factorizes a word-word co-occurrence matrix to capture global statistical patterns.</li>
+        <li>Static embeddings assign one vector per word, while contextualized embeddings (BERT, GPT) adjust representations based on context.</li>
+        <li>Cosine similarity measures semantic closeness, and embedding arithmetic reveals analogical relationships.</li>
+      </ul>
+
+      <div style="display:flex;align-items:center;gap:var(--space-4);margin-top:var(--space-10);padding:var(--space-5) var(--space-6);background:var(--color-bg-surface);border:1px solid var(--color-border);border-radius:var(--radius-xl);">
+        <button id="mark-complete-btn" class="btn btn--ghost" aria-pressed="false" type="button"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M5 8l2.5 2.5 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="btn-label">Mark Complete</span></button>
+        <a href="../../quiz.html?quiz=nlp-word-embeddings-quiz" class="btn btn--primary">Take the Quiz →</a>
+      </div>
+      <nav class="lesson-nav" aria-label="Lesson navigation">
+        <a href="text-processing.html" class="lesson-nav__btn lesson-nav__btn--prev"><span class="lesson-nav__dir"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4l-4 4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Previous</span><span class="lesson-nav__title">Text Processing & Tokenization</span></a>
+        <a href="transformers.html" class="lesson-nav__btn lesson-nav__btn--next"><span class="lesson-nav__dir">Next <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lesson-nav__title">Transformers & Attention Mechanisms</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail" id="toc-rail"></aside>
+  </div>
+  <footer class="footer" role="contentinfo"><div class="footer__bottom" style="max-width:var(--page-max);margin:0 auto;padding:var(--space-6) var(--space-8);"><span>© 2026 AI Learning Hub</span><span style="display:flex;gap:16px;"><a href="../../catalog.html" class="footer__link">Catalog</a><a href="../../glossary.html" class="footer__link">Glossary</a></span></div></footer>
+  <script type="module" src="../../assets/js/main.js"></script>
+</body>
+</html>

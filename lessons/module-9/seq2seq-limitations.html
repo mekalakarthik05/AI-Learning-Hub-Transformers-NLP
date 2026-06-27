@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#080C14"/>
+  <title>Seq2Seq & The Bottleneck — AI Learning Hub</title>
+  <meta name="description" content="Understand traditional RNN/LSTM encoder-decoder architectures and the bottleneck problem that necessitated the invention of attention."/>
+  <script>(function(){var s=localStorage.getItem('ai-hub-theme');var m=window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',s?JSON.parse(s):(m?'dark':'light'));})();</script>
+  <link rel="stylesheet" href="../../assets/css/tokens.css"/>
+  <link rel="stylesheet" href="../../assets/css/reset.css"/>
+  <link rel="stylesheet" href="../../assets/css/typography.css"/>
+  <link rel="stylesheet" href="../../assets/css/layout.css"/>
+  <link rel="stylesheet" href="../../assets/css/components.css"/>
+  <link rel="stylesheet" href="../../assets/css/animations.css"/>
+  <link rel="stylesheet" href="../../assets/css/themes.css"/>
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/logo.svg"/>
+</head>
+<body data-page="lesson" data-domain="module-9" data-lesson="seq2seq-limitations">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <nav class="nav" role="navigation" aria-label="Main navigation"><div class="nav__inner"><a href="../../index.html" class="nav__brand"><img src="../../assets/images/logo.svg" alt="" width="32" height="32"/><span class="nav__brand-name">AI Learning Hub</span></a><div class="nav__links" role="list"><a href="../../catalog.html" class="nav__link">Catalog</a><a href="../../glossary.html" class="nav__link">Glossary</a><a href="../../resources.html" class="nav__link">Resources</a></div><div class="nav__actions"><button class="btn-search" id="search-toggle" data-search-open aria-label="Search"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Search�<span class="kbd">Ctrl K</span></button><button class="btn-icon" id="theme-toggle" aria-label="Switch to light mode"><svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button class="nav__hamburger btn-icon" aria-label="Open navigation menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div></div></nav>
+  <div id="drawer-overlay" class="drawer-overlay"></div>
+  <div id="drawer" class="drawer" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-6);">
+      <span style="font-weight:var(--font-bold);font-size:var(--text-lg);">Menu</span>
+      <button id="drawer-close" class="btn-icon" aria-label="Close menu">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15 5L5 15M5 5l10 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div id="drawer-nav"></div>
+  </div>
+
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main-content lesson-article" id="main-content" role="main">
+
+      <nav class="breadcrumb">
+        <a href="../../index.html">Home</a><span class="breadcrumb__sep">/</span><a href="../../catalog.html?domain=module-9">Attention & Transformers</a><span class="breadcrumb__sep">/</span><span class="breadcrumb__current">Seq2Seq & The Bottleneck</span>
+      </nav>
+
+      <header class="lesson-header">
+        <div class="lesson-header__badges">
+          <span class="badge" style="background:rgba(99,102,241,0.15);color:#818CF8;">Module 9</span>
+          <span class="badge badge--intermediate">Intermediate</span>
+        </div>
+        <h1>Seq2Seq & The Bottleneck Problem</h1>
+        <div class="lesson-meta"><span class="lesson-meta__item">15 min read</span><span>📖 Lesson 1 of 8</span></div>
+      </header>
+
+      <p class="lead">
+        Before the invention of the Transformer, natural language processing relied heavily on Recurrent Neural Networks (RNNs) and Long Short-Term Memory (LSTM) networks. While effective for short sequences, these models suffered from a critical architectural flaw known as the <em>information bottleneck</em>.
+      </p>
+
+      <h2 id="why-this-exists">Why Does This Exist?</h2>
+      <p>
+        Imagine translating a book. You don't read the whole book, close it, and translate it entirely from memory. You read a sentence, translate a few words, look back, and translate some more. Early AI architectures couldn't "look back"—they were forced to memorize the whole sentence at once. To understand why modern AI works, we must first understand how this older architecture failed.
+      </p>
+
+      <h2 id="seq2seq-architecture">The Seq2Seq Architecture</h2>
+      <p>
+        The standard approach for tasks like Machine Translation or Text Summarization was the <strong>Sequence-to-Sequence (Seq2Seq)</strong> model, introduced by Google in 2014. A Seq2Seq model consists of two connected RNNs:
+      </p>
+      <ul>
+        <li><strong>The Encoder:</strong> Processes the input sentence token by token and compresses it into a single, fixed-length vector called the <em>context vector</em> (or hidden state).</li>
+        <li><strong>The Decoder:</strong> Takes that single context vector and generates the output sentence token by token.</li>
+      </ul>
+
+      <figure class="diagram" style="margin:var(--space-6) 0;">
+        <div class="diagram__inner" style="background:var(--color-bg-alt);padding:var(--space-6);border-radius:var(--radius-lg);text-align:center;">
+          <svg viewBox="0 0 600 200" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="currentColor" /></marker>
+            </defs>
+            <text x="60" y="160" fill="var(--color-text-primary)" text-anchor="middle" font-size="14">I</text>
+            <text x="140" y="160" fill="var(--color-text-primary)" text-anchor="middle" font-size="14">am</text>
+            <text x="220" y="160" fill="var(--color-text-primary)" text-anchor="middle" font-size="14">fine</text>
+            
+            <rect x="30" y="80" width="60" height="40" rx="4" fill="#3B82F6" opacity="0.8"/>
+            <rect x="110" y="80" width="60" height="40" rx="4" fill="#3B82F6" opacity="0.8"/>
+            <rect x="190" y="80" width="60" height="40" rx="4" fill="#3B82F6" opacity="0.8"/>
+            
+            <text x="60" y="105" fill="#fff" text-anchor="middle" font-size="12">RNN</text>
+            <text x="140" y="105" fill="#fff" text-anchor="middle" font-size="12">RNN</text>
+            <text x="220" y="105" fill="#fff" text-anchor="middle" font-size="12">RNN</text>
+            
+            <line x1="60" y1="140" x2="60" y2="125" stroke="var(--color-text-primary)" stroke-width="2" marker-end="url(#arrow)"/>
+            <line x1="140" y1="140" x2="140" y2="125" stroke="var(--color-text-primary)" stroke-width="2" marker-end="url(#arrow)"/>
+            <line x1="220" y1="140" x2="220" y2="125" stroke="var(--color-text-primary)" stroke-width="2" marker-end="url(#arrow)"/>
+            
+            <line x1="95" y1="100" x2="105" y2="100" stroke="var(--color-text-primary)" stroke-width="2" marker-end="url(#arrow)"/>
+            <line x1="175" y1="100" x2="185" y2="100" stroke="var(--color-text-primary)" stroke-width="2" marker-end="url(#arrow)"/>
+            
+            <rect x="280" y="80" width="40" height="40" rx="20" fill="#8B5CF6"/>
+            <text x="300" y="105" fill="#fff" text-anchor="middle" font-size="10">Ctx</text>
+            <line x1="255" y1="100" x2="275" y2="100" stroke="var(--color-text-primary)" stroke-width="2" marker-end="url(#arrow)"/>
+            <line x1="325" y1="100" x2="345" y2="100" stroke="var(--color-text-primary)" stroke-width="2" marker-end="url(#arrow)"/>
+            
+            <rect x="350" y="80" width="60" height="40" rx="4" fill="#10B981" opacity="0.8"/>
+            <rect x="430" y="80" width="60" height="40" rx="4" fill="#10B981" opacity="0.8"/>
+            <rect x="510" y="80" width="60" height="40" rx="4" fill="#10B981" opacity="0.8"/>
+            
+            <text x="380" y="105" fill="#fff" text-anchor="middle" font-size="12">RNN</text>
+            <text x="460" y="105" fill="#fff" text-anchor="middle" font-size="12">RNN</text>
+            <text x="540" y="105" fill="#fff" text-anchor="middle" font-size="12">RNN</text>
+            
+            <line x1="415" y1="100" x2="425" y2="100" stroke="var(--color-text-primary)" stroke-width="2" marker-end="url(#arrow)"/>
+            <line x1="495" y1="100" x2="505" y2="100" stroke="var(--color-text-primary)" stroke-width="2" marker-end="url(#arrow)"/>
+            
+            <line x1="380" y1="75" x2="380" y2="55" stroke="var(--color-text-primary)" stroke-width="2" marker-end="url(#arrow)"/>
+            <line x1="460" y1="75" x2="460" y2="55" stroke="var(--color-text-primary)" stroke-width="2" marker-end="url(#arrow)"/>
+            <line x1="540" y1="75" x2="540" y2="55" stroke="var(--color-text-primary)" stroke-width="2" marker-end="url(#arrow)"/>
+            
+            <text x="380" y="40" fill="var(--color-text-primary)" text-anchor="middle" font-size="14">Je</text>
+            <text x="460" y="40" fill="var(--color-text-primary)" text-anchor="middle" font-size="14">vais</text>
+            <text x="540" y="40" fill="var(--color-text-primary)" text-anchor="middle" font-size="14">bien</text>
+            
+            <text x="140" y="200" fill="#9CA3AF" text-anchor="middle" font-size="12">ENCODER</text>
+            <text x="460" y="200" fill="#9CA3AF" text-anchor="middle" font-size="12">DECODER</text>
+          </svg>
+        </div>
+        <figcaption>Figure 1: Traditional Seq2Seq architecture translating "I am fine" to "Je vais bien". The purple circle represents the bottleneck context vector.</figcaption>
+      </figure>
+
+      <h2 id="the-bottleneck">The Information Bottleneck</h2>
+      <p>
+        The encoder compresses the entire meaning of the source sentence into the <strong>final hidden state</strong> — a single vector of numbers (e.g., 512 dimensions). 
+      </p>
+
+      <div class="callout callout--warning">
+        <span class="callout__icon">⚠️</span>
+        <div class="callout__content">
+          <div class="callout__title">The Problem</div>
+          <div class="callout__body">
+            A single fixed-length vector simply cannot hold the information content of a 50-word sentence as effectively as a 5-word sentence. The model forgets the earlier parts of the sequence by the time it reaches the end.
+          </div>
+        </div>
+      </div>
+
+      <div class="real-world-box">
+        <div class="real-world-box__header">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          Real-World Application
+        </div>
+        <p>Before Transformers, Google Translate relied heavily on LSTM-based Seq2Seq models. If you entered a very long paragraph, the translation accuracy would severely degrade towards the end of the text because the context vector had "forgotten" the beginning.</p>
+      </div>
+
+      <h2 id="comparison">RNNs vs Modern Methods</h2>
+      <div class="comparison-table-wrapper">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Architecture</th>
+              <th>Processing Method</th>
+              <th>Context Bottleneck?</th>
+              <th>Gradient Issues</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Basic RNN</td>
+              <td>Sequential</td>
+              <td>Yes (Severe)</td>
+              <td>Vanishing/Exploding</td>
+            </tr>
+            <tr>
+              <td>LSTM</td>
+              <td>Sequential (with gates)</td>
+              <td>Yes (Moderate)</td>
+              <td>Mitigated</td>
+            </tr>
+            <tr>
+              <td>Transformer</td>
+              <td>Parallel</td>
+              <td>No</td>
+              <td>None</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="interview-box">
+        <div class="interview-box__header">
+          <div class="interview-box__icon">?</div>
+          <div class="interview-box__title">Interview Question</div>
+        </div>
+        <div class="interview-box__q">"What is the fundamental architectural flaw in the standard Seq2Seq model that led to the development of attention mechanisms?"</div>
+        <div class="interview-box__a">
+          The fundamental flaw is the information bottleneck. Traditional Seq2Seq models must compress the entire input sequence into a single, fixed-length context vector. For long sequences, this vector cannot capture all necessary information, leading to poor performance, especially for words that appeared early in the input.
+        </div>
+      </div>
+
+      <div class="recap-box">
+        <div class="recap-box__title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          Quick Recap
+        </div>
+        <ul>
+          <li>Traditional Seq2Seq models consist of an Encoder and a Decoder.</li>
+          <li>They suffer from an information bottleneck due to the fixed-length context vector.</li>
+          <li>They process sequentially, preventing parallelization and causing vanishing gradients.</li>
+          <li>The solution to this bottleneck is the Attention Mechanism.</li>
+        </ul>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:var(--space-4);margin-top:var(--space-10);padding:var(--space-5) var(--space-6);background:var(--color-bg-surface);border:1px solid var(--color-border);border-radius:var(--radius-xl);">
+        <button id="mark-complete-btn" class="btn btn--ghost" aria-pressed="false"><span class="btn-label">Mark Complete</span></button>
+      </div>
+
+      <nav class="lesson-nav">
+        <span></span>
+        <a href="attention-mechanism.html" class="lesson-nav__btn lesson-nav__btn--next"><span class="lesson-nav__dir">Next</span><span class="lesson-nav__title">The Attention Mechanism</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail" id="toc-rail"></aside>
+  </div>
+  <script type="module" src="../../assets/js/main.js"></script>
+  <div class="search-modal" id="search-modal" role="dialog" aria-label="Search" aria-modal="true">
+    <div class="search-modal__backdrop" id="search-backdrop"></div>
+    <div class="search-modal__box">
+      <div class="search-modal__input-wrap">
+        <svg class="search-modal__icon" width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <input class="search-modal__input" id="search-input" type="search" placeholder="Search lessons, terms..." autocomplete="off" aria-label="Search query">
+        <button class="search-modal__esc" id="search-close" aria-label="Close search">Esc</button>
+      </div>
+      <div class="search-results" id="search-results" role="listbox"></div>
+      <div class="search-footer">
+        <span>?? Navigate</span>
+        <span>? Open</span>
+        <span>Esc Close</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

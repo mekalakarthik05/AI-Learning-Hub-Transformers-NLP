@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#080C14"/>
+  <title>Word Embeddings — AI Learning Hub</title>
+  <meta name="description" content="Translating token IDs into dense semantic vectors using Word2Vec and embeddings."/>
+  <script>(function(){var s=localStorage.getItem('ai-hub-theme');var m=window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',s?JSON.parse(s):(m?'dark':'light'));})();</script>
+  <link rel="stylesheet" href="../../assets/css/tokens.css"/>
+  <link rel="stylesheet" href="../../assets/css/reset.css"/>
+  <link rel="stylesheet" href="../../assets/css/typography.css"/>
+  <link rel="stylesheet" href="../../assets/css/layout.css"/>
+  <link rel="stylesheet" href="../../assets/css/components.css"/>
+  <link rel="stylesheet" href="../../assets/css/animations.css"/>
+  <link rel="stylesheet" href="../../assets/css/themes.css"/>
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/logo.svg"/>
+</head>
+<body data-page="lesson" data-domain="module-10" data-lesson="word-embeddings">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <nav class="nav" role="navigation" aria-label="Main navigation"><div class="nav__inner"><a href="../../index.html" class="nav__brand"><img src="../../assets/images/logo.svg" alt="" width="32" height="32"/><span class="nav__brand-name">AI Learning Hub</span></a><div class="nav__links" role="list"><a href="../../catalog.html" class="nav__link">Catalog</a><a href="../../glossary.html" class="nav__link">Glossary</a><a href="../../resources.html" class="nav__link">Resources</a></div><div class="nav__actions"><button class="btn-search" id="search-toggle" data-search-open aria-label="Search"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Search�<span class="kbd">Ctrl K</span></button><button class="btn-icon" id="theme-toggle" aria-label="Switch to light mode"><svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button class="nav__hamburger btn-icon" aria-label="Open navigation menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div></div></nav>
+  <div id="drawer-overlay" class="drawer-overlay"></div>
+  <div id="drawer" class="drawer" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-6);">
+      <span style="font-weight:var(--font-bold);font-size:var(--text-lg);">Menu</span>
+      <button id="drawer-close" class="btn-icon" aria-label="Close menu">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15 5L5 15M5 5l10 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div id="drawer-nav"></div>
+  </div>
+
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main-content lesson-article" id="main-content" role="main">
+
+      <nav class="breadcrumb">
+        <a href="../../index.html">Home</a><span class="breadcrumb__sep">/</span><a href="../../catalog.html?domain=module-10">Natural Language Processing</a><span class="breadcrumb__sep">/</span><span class="breadcrumb__current">Word Embeddings</span>
+      </nav>
+
+      <header class="lesson-header">
+        <div class="lesson-header__badges">
+          <span class="badge" style="background:rgba(16,185,129,0.15);color:#10B981;">Module 10</span>
+          <span class="badge badge--intermediate">Intermediate</span>
+        </div>
+        <h1>Word Embeddings</h1>
+        <div class="lesson-meta"><span class="lesson-meta__item">16 min read</span><span>📖 Lesson 2 of 9</span></div>
+      </header>
+
+      <p class="lead">
+        An integer ID (like `40` for "I") carries no actual meaning. To make the neural network understand the relationships between words, we must project these IDs into a continuous mathematical space using <strong>Word Embeddings</strong>.
+      </p>
+
+      <h2 id="why-this-exists">Why Does This Exist?</h2>
+      <p>
+        In older NLP systems, words were represented using "One-Hot Encoding" (a massive vector of 50,000 zeros and a single '1'). This method was incredibly inefficient and failed to capture relationships. A one-hot encoded "Dog" had mathematically zero correlation with a one-hot encoded "Cat". Word embeddings were invented to map semantically similar words to similar locations in geometric space.
+      </p>
+
+      <h2 id="semantic-space">The Geometric Semantic Space</h2>
+      <p>
+        An embedding maps a word to a dense vector (e.g., an array of 300 floating-point numbers). You can think of this as giving every word a set of 300 specific GPS coordinates in a high-dimensional universe.
+      </p>
+      
+      <figure class="diagram" style="margin:var(--space-6) 0;">
+        <div class="diagram__inner" style="background:var(--color-bg-alt);padding:var(--space-6);border-radius:var(--radius-lg);text-align:center;">
+          <svg viewBox="0 0 400 300" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="currentColor" /></marker>
+            </defs>
+            <line x1="50" y1="250" x2="350" y2="250" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+            <line x1="50" y1="250" x2="50" y2="50" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+            
+            <circle cx="280" cy="80" r="4" fill="#10B981"/>
+            <text x="280" y="70" fill="var(--color-text-primary)" text-anchor="middle" font-size="12">King</text>
+            
+            <circle cx="280" cy="180" r="4" fill="#10B981"/>
+            <text x="280" y="170" fill="var(--color-text-primary)" text-anchor="middle" font-size="12">Man</text>
+            
+            <circle cx="120" cy="80" r="4" fill="#3B82F6"/>
+            <text x="120" y="70" fill="var(--color-text-primary)" text-anchor="middle" font-size="12">Queen</text>
+            
+            <circle cx="120" cy="180" r="4" fill="#3B82F6"/>
+            <text x="120" y="170" fill="var(--color-text-primary)" text-anchor="middle" font-size="12">Woman</text>
+            
+            <line x1="280" y1="170" x2="280" y2="90" stroke="#475569" stroke-width="1" stroke-dasharray="4" marker-end="url(#arrow)"/>
+            <line x1="120" y1="170" x2="120" y2="90" stroke="#475569" stroke-width="1" stroke-dasharray="4" marker-end="url(#arrow)"/>
+            
+            <text x="50" y="30" fill="#9CA3AF" font-size="10">Gender</text>
+            <text x="360" y="255" fill="#9CA3AF" font-size="10">Royalty</text>
+          </svg>
+        </div>
+        <figcaption>Figure 1: Simplified 2D projection of an embedding space showing how relationships (like Man -> King vs Woman -> Queen) form parallel mathematical vectors.</figcaption>
+      </figure>
+
+      <h2 id="word2vec">How are they trained? (Word2Vec)</h2>
+      <p>
+        "You shall know a word by the company it keeps." (J.R. Firth).
+      </p>
+      <p>
+        Models like Word2Vec learn these vectors by trying to predict a missing word based on its surrounding context words. If "cat" and "dog" frequently appear in similar contexts (e.g., "I fed my ___"), the neural network will naturally adjust their GPS coordinates to be close to each other in the mathematical space.
+      </p>
+
+      <div class="real-world-box">
+        <div class="real-world-box__header">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          Real-World Application
+        </div>
+        <p>Spotify uses embeddings not for words, but for songs and users! By training a Word2Vec-style model on user playlists, Spotify creates "Song Embeddings." If you listen to a specific song, their recommendation engine just finds the songs physically closest to it in the 300-dimensional geometric space.</p>
+      </div>
+
+      <div class="interview-box">
+        <div class="interview-box__header">
+          <div class="interview-box__icon">?</div>
+          <div class="interview-box__title">Interview Question</div>
+        </div>
+        <div class="interview-box__q">"What is the mathematical equation famously associated with Word Embeddings that demonstrates their ability to capture semantic meaning?"</div>
+        <div class="interview-box__a">
+          Vector(King) - Vector(Man) + Vector(Woman) ≈ Vector(Queen). This demonstrates that the relationships between words are encoded as directional distance vectors in the embedding space.
+        </div>
+      </div>
+
+      <div class="recap-box">
+        <div class="recap-box__title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          Quick Recap
+        </div>
+        <ul>
+          <li>Embeddings translate integer IDs into dense arrays of floating-point numbers.</li>
+          <li>They map words into a high-dimensional geometric space.</li>
+          <li>Words with similar meanings are positioned physically closer together.</li>
+          <li>The embedding space captures deep semantic and syntactic relationships.</li>
+        </ul>
+      </div>
+
+      <!-- Complete + Next Nav -->
+      <div style="display:flex;align-items:center;gap:var(--space-4);margin-top:var(--space-10);padding:var(--space-5) var(--space-6);background:var(--color-bg-surface);border:1px solid var(--color-border);border-radius:var(--radius-xl);">
+        <button id="mark-complete-btn" class="btn btn--ghost" aria-pressed="false"><span class="btn-label">Mark Complete</span></button>
+      </div>
+
+      <nav class="lesson-nav">
+        <a href="tokenization.html" class="lesson-nav__btn lesson-nav__btn--prev"><span class="lesson-nav__title">Tokenization</span></a>
+        <a href="bert-overview.html" class="lesson-nav__btn lesson-nav__btn--next"><span class="lesson-nav__title">BERT</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail" id="toc-rail"></aside>
+  </div>
+  <script type="module" src="../../assets/js/main.js"></script>
+  <div class="search-modal" id="search-modal" role="dialog" aria-label="Search" aria-modal="true">
+    <div class="search-modal__backdrop" id="search-backdrop"></div>
+    <div class="search-modal__box">
+      <div class="search-modal__input-wrap">
+        <svg class="search-modal__icon" width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <input class="search-modal__input" id="search-input" type="search" placeholder="Search lessons, terms..." autocomplete="off" aria-label="Search query">
+        <button class="search-modal__esc" id="search-close" aria-label="Close search">Esc</button>
+      </div>
+      <div class="search-results" id="search-results" role="listbox"></div>
+      <div class="search-footer">
+        <span>?? Navigate</span>
+        <span>? Open</span>
+        <span>Esc Close</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

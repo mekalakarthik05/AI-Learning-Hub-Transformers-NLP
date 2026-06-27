@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#080C14"/>
+  <title>Multi-Head Attention — AI Learning Hub</title>
+  <meta name="description" content="How multiple attention heads allow the Transformer to jointly attend to information from different representation subspaces."/>
+  <script>(function(){var s=localStorage.getItem('ai-hub-theme');var m=window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',s?JSON.parse(s):(m?'dark':'light'));})();</script>
+  <link rel="stylesheet" href="../../assets/css/tokens.css"/>
+  <link rel="stylesheet" href="../../assets/css/reset.css"/>
+  <link rel="stylesheet" href="../../assets/css/typography.css"/>
+  <link rel="stylesheet" href="../../assets/css/layout.css"/>
+  <link rel="stylesheet" href="../../assets/css/components.css"/>
+  <link rel="stylesheet" href="../../assets/css/animations.css"/>
+  <link rel="stylesheet" href="../../assets/css/themes.css"/>
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/logo.svg"/>
+</head>
+<body data-page="lesson" data-domain="module-9" data-lesson="multi-head-attention">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <nav class="nav" role="navigation" aria-label="Main navigation"><div class="nav__inner"><a href="../../index.html" class="nav__brand"><img src="../../assets/images/logo.svg" alt="" width="32" height="32"/><span class="nav__brand-name">AI Learning Hub</span></a><div class="nav__links" role="list"><a href="../../catalog.html" class="nav__link">Catalog</a><a href="../../glossary.html" class="nav__link">Glossary</a><a href="../../resources.html" class="nav__link">Resources</a></div><div class="nav__actions"><button class="btn-search" id="search-toggle" data-search-open aria-label="Search"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Search�<span class="kbd">Ctrl K</span></button><button class="btn-icon" id="theme-toggle" aria-label="Switch to light mode"><svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button class="nav__hamburger btn-icon" aria-label="Open navigation menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div></div></nav>
+  <div id="drawer-overlay" class="drawer-overlay"></div>
+  <div id="drawer" class="drawer" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-6);">
+      <span style="font-weight:var(--font-bold);font-size:var(--text-lg);">Menu</span>
+      <button id="drawer-close" class="btn-icon" aria-label="Close menu">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15 5L5 15M5 5l10 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div id="drawer-nav"></div>
+  </div>
+
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main-content lesson-article" id="main-content" role="main">
+
+      <nav class="breadcrumb">
+        <a href="../../index.html">Home</a><span class="breadcrumb__sep">/</span><a href="../../catalog.html?domain=module-9">Attention & Transformers</a><span class="breadcrumb__sep">/</span><span class="breadcrumb__current">Multi-Head Attention</span>
+      </nav>
+
+      <header class="lesson-header">
+        <div class="lesson-header__badges">
+          <span class="badge" style="background:rgba(99,102,241,0.15);color:#818CF8;">Module 9</span>
+          <span class="badge badge--advanced">Advanced</span>
+        </div>
+        <h1>Multi-Head Attention</h1>
+        <div class="lesson-meta"><span class="lesson-meta__item">15 min read</span><span>📖 Lesson 4 of 8</span></div>
+      </header>
+
+      <p class="lead">
+        A single attention mechanism focuses heavily on one specific relationship at a time. Multi-Head Attention runs multiple attention calculations in parallel, allowing the model to simultaneously focus on different linguistic aspects of the sentence.
+      </p>
+
+      <h2 id="why-this-exists">Why Does This Exist?</h2>
+      <p>
+        Language is highly nuanced. Consider the sentence: <em>"The bank of the river."</em> To understand "bank", you need to look at both the grammatical structure (it's a noun phrase) and the semantic context ("river"). A single attention mechanism struggles to do both simultaneously. By splitting attention into multiple "heads", one head can learn to track grammar while another tracks meaning.
+      </p>
+
+      <h2 id="multiple-subspaces">Different Representation Subspaces</h2>
+      <p>
+        Instead of performing a single attention function with vectors of dimension `d_model` (e.g., 512), the vectors are linearly projected `h` times (e.g., 8 heads) into smaller subspaces of dimension `d_model / h` (e.g., 64).
+      </p>
+      
+      <div class="callout callout--note">
+        <span class="callout__icon">🧐</span>
+        <div class="callout__content">
+          <div class="callout__title">Example</div>
+          <div class="callout__body">
+            In an 8-head model reading "The cat sat on the mat":<br/><br/>
+            • <strong>Head 1</strong> might learn to look at the previous word (syntax).<br/>
+            • <strong>Head 2</strong> might learn to look for verbs related to nouns (semantics).<br/>
+            • <strong>Head 3</strong> might learn to look at positional distance.
+          </div>
+        </div>
+      </div>
+
+      <h2 id="concatenation">Concatenation and Final Projection</h2>
+      <p>
+        Each of the 8 heads calculates its own context vector in parallel. These 8 smaller vectors are then <strong>concatenated</strong> back together into a single 512-dimensional vector. 
+      </p>
+      <p>
+        Finally, this concatenated vector is passed through a linear layer (multiplying by a weight matrix W<sup>O</sup>) to mix the information from all the different heads together before passing it to the next layer of the network.
+      </p>
+
+      <div class="real-world-box">
+        <div class="real-world-box__header">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          Real-World Application
+        </div>
+        <p>In large models like GPT-4, which may have 96 or more attention heads per layer, researchers have mapped specific heads to highly specialized tasks. For instance, some heads specifically track pronoun resolution ("he" -> "Bob"), while others act entirely as "induction heads" that learn to repeat patterns found earlier in the text.</p>
+      </div>
+
+      <div class="interview-box">
+        <div class="interview-box__header">
+          <div class="interview-box__icon">?</div>
+          <div class="interview-box__title">Interview Question</div>
+        </div>
+        <div class="interview-box__q">"What is the computational cost of Multi-Head Attention compared to Single-Head Attention?"</div>
+        <div class="interview-box__a">
+          The computational cost is roughly the same. Because the dimension of each head is reduced (d_k = d_model / h), the total amount of computation across all heads is equivalent to performing single-head attention with the full dimensionality. However, the multi-head approach provides significantly more representational power.
+        </div>
+      </div>
+
+      <div class="recap-box">
+        <div class="recap-box__title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          Quick Recap
+        </div>
+        <ul>
+          <li>Multi-Head Attention projects Q, K, and V into smaller dimensions multiple times.</li>
+          <li>Each "head" independently calculates attention in parallel.</li>
+          <li>This allows the model to capture different types of relationships (e.g., syntax vs. semantics).</li>
+          <li>The outputs of all heads are concatenated and projected back to the original dimension.</li>
+        </ul>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:var(--space-4);margin-top:var(--space-10);padding:var(--space-5) var(--space-6);background:var(--color-bg-surface);border:1px solid var(--color-border);border-radius:var(--radius-xl);">
+        <button id="mark-complete-btn" class="btn btn--ghost" aria-pressed="false"><span class="btn-label">Mark Complete</span></button>
+      </div>
+
+      <nav class="lesson-nav">
+        <a href="scaled-dot-product.html" class="lesson-nav__btn lesson-nav__btn--prev"><span class="lesson-nav__dir">Previous</span><span class="lesson-nav__title">Scaled Dot-Product</span></a>
+        <a href="positional-encoding.html" class="lesson-nav__btn lesson-nav__btn--next"><span class="lesson-nav__dir">Next</span><span class="lesson-nav__title">Positional Encoding</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail" id="toc-rail"></aside>
+  </div>
+  <script type="module" src="../../assets/js/main.js"></script>
+  <div class="search-modal" id="search-modal" role="dialog" aria-label="Search" aria-modal="true">
+    <div class="search-modal__backdrop" id="search-backdrop"></div>
+    <div class="search-modal__box">
+      <div class="search-modal__input-wrap">
+        <svg class="search-modal__icon" width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <input class="search-modal__input" id="search-input" type="search" placeholder="Search lessons, terms..." autocomplete="off" aria-label="Search query">
+        <button class="search-modal__esc" id="search-close" aria-label="Close search">Esc</button>
+      </div>
+      <div class="search-results" id="search-results" role="listbox"></div>
+      <div class="search-footer">
+        <span>?? Navigate</span>
+        <span>? Open</span>
+        <span>Esc Close</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

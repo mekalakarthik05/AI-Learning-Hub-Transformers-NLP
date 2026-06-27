@@ -1,0 +1,214 @@
+{
+  "terms": [
+    {
+      "term": "Attention Mechanism",
+      "first_letter": "A",
+      "domain": "Attention",
+      "definition": "A technique that allows a neural network to focus on specific parts of the input sequence when producing a specific part of the output sequence, rather than relying on a fixed-length context vector.",
+      "related": ["Self-Attention", "Transformer", "Seq2Seq"]
+    },
+    {
+      "term": "Autoregressive Model",
+      "first_letter": "A",
+      "domain": "NLP",
+      "definition": "A model that predicts future values based on past values. In NLP, autoregressive language models (like GPT) generate text one token at a time, predicting the next token based on all previously generated tokens.",
+      "related": ["GPT", "Decoder", "Language Modeling"]
+    },
+    {
+      "term": "BERT",
+      "first_letter": "B",
+      "domain": "NLP",
+      "definition": "Bidirectional Encoder Representations from Transformers. An encoder-only architecture trained using Masked Language Modeling (MLM) and Next Sentence Prediction (NSP) to learn deep contextualized representations.",
+      "related": ["Transformer", "Encoder", "Masked Language Modeling"]
+    },
+    {
+      "term": "Byte-Pair Encoding (BPE)",
+      "first_letter": "B",
+      "domain": "NLP",
+      "definition": "A subword tokenization algorithm that iteratively merges the most frequent pairs of characters or character sequences. It balances the flexibility of character-level models with the efficiency of word-level models.",
+      "related": ["Tokenization", "Subword", "Vocabulary"]
+    },
+    {
+      "term": "Cross-Attention",
+      "first_letter": "C",
+      "domain": "Attention",
+      "definition": "An attention mechanism where the Queries come from one sequence (e.g., the decoder state) while the Keys and Values come from a different sequence (e.g., the encoder output).",
+      "related": ["Encoder-Decoder", "Attention Mechanism"]
+    },
+    {
+      "term": "Decoder",
+      "first_letter": "D",
+      "domain": "Architecture",
+      "definition": "In a Transformer, the block responsible for generating the output sequence. It uses masked self-attention to prevent looking into the future and cross-attention to incorporate information from the encoder.",
+      "related": ["Encoder", "Transformer", "GPT"]
+    },
+    {
+      "term": "Encoder",
+      "first_letter": "E",
+      "domain": "Architecture",
+      "definition": "In a Transformer, the block responsible for processing the input sequence into rich, contextualized representations using unmasked self-attention.",
+      "related": ["Decoder", "Transformer", "BERT"]
+    },
+    {
+      "term": "Embedding",
+      "first_letter": "E",
+      "domain": "NLP",
+      "definition": "A dense, low-dimensional vector representation of a discrete token (like a word). Embeddings capture semantic relationships, placing words with similar meanings close together in the vector space.",
+      "related": ["Word2Vec", "GloVe", "Vector Space"]
+    },
+    {
+      "term": "Fine-Tuning",
+      "first_letter": "F",
+      "domain": "Training",
+      "definition": "The process of taking a model that has been pre-trained on a large dataset and training it further on a smaller, task-specific dataset to adapt its knowledge to the new task.",
+      "related": ["Pre-training", "Transfer Learning"]
+    },
+    {
+      "term": "GPT",
+      "first_letter": "G",
+      "domain": "NLP",
+      "definition": "Generative Pre-trained Transformer. A series of decoder-only, autoregressive language models developed by OpenAI, highly effective at text generation and few-shot learning.",
+      "related": ["Transformer", "Decoder", "Autoregressive Model"]
+    },
+    {
+      "term": "Key Vector (K)",
+      "first_letter": "K",
+      "domain": "Attention",
+      "definition": "In attention mechanisms, a learned representation of an input token that is matched against a Query to determine the attention weight (compatibility score).",
+      "related": ["Query Vector", "Value Vector", "Scaled Dot-Product Attention"]
+    },
+    {
+      "term": "Large Language Model (LLM)",
+      "first_letter": "L",
+      "domain": "NLP",
+      "definition": "A massive neural network (typically a Transformer) trained on vast amounts of text data, capable of generating human-like text, translating languages, writing code, and performing complex reasoning.",
+      "related": ["GPT", "Prompt Engineering", "Parameters"]
+    },
+    {
+      "term": "Masked Language Modeling (MLM)",
+      "first_letter": "M",
+      "domain": "Training",
+      "definition": "A pre-training objective where a percentage of input tokens are randomly hidden (masked), and the model must predict the original tokens based on their bidirectional context. Used heavily by BERT.",
+      "related": ["BERT", "Pre-training"]
+    },
+    {
+      "term": "Masked Self-Attention",
+      "first_letter": "M",
+      "domain": "Attention",
+      "definition": "A variant of self-attention used in decoders where positions can only attend to positions before and including themselves. It prevents the model from 'cheating' by looking at future tokens during generation.",
+      "related": ["Decoder", "Autoregressive Model"]
+    },
+    {
+      "term": "Multi-Head Attention",
+      "first_letter": "M",
+      "domain": "Attention",
+      "definition": "An architectural feature of Transformers where attention is computed multiple times in parallel (using different learned projections). This allows the model to jointly attend to information from different representation subspaces.",
+      "related": ["Scaled Dot-Product Attention", "Transformer"]
+    },
+    {
+      "term": "Named Entity Recognition (NER)",
+      "first_letter": "N",
+      "domain": "NLP Task",
+      "definition": "An NLP task involving the extraction and classification of proper nouns (entities) in text into predefined categories such as Person, Organization, Location, or Date.",
+      "related": ["Information Extraction", "Text Classification"]
+    },
+    {
+      "term": "Positional Encoding",
+      "first_letter": "P",
+      "domain": "Architecture",
+      "definition": "Since Transformers process all tokens in parallel and lack recurrence, positional encodings (often using sine and cosine functions) are added to input embeddings to inject information about the relative or absolute position of tokens.",
+      "related": ["Transformer", "Embedding"]
+    },
+    {
+      "term": "Prompt Engineering",
+      "first_letter": "P",
+      "domain": "NLP",
+      "definition": "The practice of carefully designing the input text (the prompt) given to a Large Language Model to elicit a specific, accurate, or desired output.",
+      "related": ["LLM", "Zero-Shot Learning"]
+    },
+    {
+      "term": "Query Vector (Q)",
+      "first_letter": "Q",
+      "domain": "Attention",
+      "definition": "In attention mechanisms, a learned representation of the token currently being processed. It is used to query the Keys of other tokens to determine how much attention to pay them.",
+      "related": ["Key Vector", "Value Vector", "Scaled Dot-Product Attention"]
+    },
+    {
+      "term": "RLHF",
+      "first_letter": "R",
+      "domain": "Training",
+      "definition": "Reinforcement Learning from Human Feedback. A technique used to align LLMs with human preferences by training a reward model on human rankings and optimizing the LLM using reinforcement learning (like PPO).",
+      "related": ["LLM", "Alignment"]
+    },
+    {
+      "term": "ROUGE",
+      "first_letter": "R",
+      "domain": "Evaluation",
+      "definition": "Recall-Oriented Understudy for Gisting Evaluation. A set of metrics used for evaluating automatic summarization and translation models by comparing overlaps (n-grams) between the model output and reference summaries.",
+      "related": ["Text Summarization", "BLEU"]
+    },
+    {
+      "term": "Scaled Dot-Product Attention",
+      "first_letter": "S",
+      "domain": "Attention",
+      "definition": "The specific attention function used in Transformers. It computes dot products of Queries and Keys, scales them down by the square root of the dimension (to prevent vanishing gradients in softmax), applies softmax, and multiplies by Values.",
+      "related": ["Query Vector", "Softmax", "Multi-Head Attention"]
+    },
+    {
+      "term": "Self-Attention",
+      "first_letter": "S",
+      "domain": "Attention",
+      "definition": "An attention mechanism where the Queries, Keys, and Values all come from the same sequence. It allows every token in a sequence to look at every other token to compute its contextual representation.",
+      "related": ["Transformer", "Cross-Attention"]
+    },
+    {
+      "term": "Sentiment Analysis",
+      "first_letter": "S",
+      "domain": "NLP Task",
+      "definition": "An NLP task involving the classification of text based on its subjective emotion or polarity (e.g., Positive, Negative, Neutral).",
+      "related": ["Text Classification"]
+    },
+    {
+      "term": "Softmax",
+      "first_letter": "S",
+      "domain": "Math",
+      "definition": "A mathematical function that normalizes a vector of real numbers into a probability distribution (values between 0 and 1 that sum to 1). Heavily used in attention to compute attention weights.",
+      "related": ["Scaled Dot-Product Attention", "Attention Mechanism"]
+    },
+    {
+      "term": "Text Summarization",
+      "first_letter": "T",
+      "domain": "NLP Task",
+      "definition": "The NLP task of producing a concise and fluent summary of a longer text. Can be extractive (copying key sentences) or abstractive (generating new sentences).",
+      "related": ["ROUGE", "Seq2Seq"]
+    },
+    {
+      "term": "Tokenization",
+      "first_letter": "T",
+      "domain": "NLP",
+      "definition": "The process of breaking raw text down into smaller chunks (tokens) such as words, subwords, or characters, which can then be converted into numerical IDs for the model.",
+      "related": ["BPE", "Vocabulary"]
+    },
+    {
+      "term": "Transformer",
+      "first_letter": "T",
+      "domain": "Architecture",
+      "definition": "A neural network architecture introduced in 2017 that relies entirely on self-attention mechanisms, dispensing with recurrence and convolutions. The foundation of modern LLMs.",
+      "related": ["Self-Attention", "Multi-Head Attention", "BERT", "GPT"]
+    },
+    {
+      "term": "Value Vector (V)",
+      "first_letter": "V",
+      "domain": "Attention",
+      "definition": "In attention mechanisms, a learned representation of the actual content of a token. The final output for a token is a weighted sum of the Value vectors of all tokens, weighted by the attention scores.",
+      "related": ["Query Vector", "Key Vector", "Scaled Dot-Product Attention"]
+    },
+    {
+      "term": "Zero-Shot Learning",
+      "first_letter": "Z",
+      "domain": "NLP",
+      "definition": "The ability of a model to perform a task it was not explicitly trained for, simply by being provided a prompt describing the task. A hallmark capability of modern Large Language Models.",
+      "related": ["LLM", "Prompt Engineering"]
+    }
+  ]
+}

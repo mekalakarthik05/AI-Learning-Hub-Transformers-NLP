@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#080C14"/>
+  <title>AI Learning Hub — The NLP Pipeline</title>
+  <meta name="description" content="Discover how modern AI transforms a sentence into an intelligent response. Explore the full Transformer and NLP pipeline."/>
+  <script>(function(){var s=localStorage.getItem('ai-hub-theme');var m=window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',s?JSON.parse(s):(m?'dark':'light'));})();</script>
+  <link rel="stylesheet" href="assets/css/tokens.css"/>
+  <link rel="stylesheet" href="assets/css/reset.css"/>
+  <link rel="stylesheet" href="assets/css/typography.css"/>
+  <link rel="stylesheet" href="assets/css/layout.css"/>
+  <link rel="stylesheet" href="assets/css/components.css"/>
+  <link rel="stylesheet" href="assets/css/animations.css"/>
+  <link rel="stylesheet" href="assets/css/themes.css"/>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg"/>
+  <style>
+    /* Homepage Pipeline Styles */
+    .pipeline-hero { padding: var(--space-16) var(--space-8); text-align:center; max-width: 900px; margin: 0 auto; }
+    .pipeline-hero h1 { font-size: var(--text-5xl); letter-spacing: -0.04em; margin-bottom: var(--space-4); line-height: 1.1; }
+    .pipeline-hero p { font-size: var(--text-xl); color: var(--color-text-secondary); margin-bottom: var(--space-12); max-width: 600px; margin-left: auto; margin-right: auto; }
+    
+    .pipeline-container { display: flex; flex-direction: column; align-items: center; gap: var(--space-8); padding-bottom: var(--space-20); position: relative; }
+    
+    .pipeline-row { display: flex; gap: var(--space-6); align-items: center; position: relative; z-index: 2; flex-wrap: wrap; justify-content: center; }
+    
+    .pipeline-node { 
+      background: var(--color-bg-surface); border: 1px solid var(--color-border); 
+      border-radius: var(--radius-xl); padding: var(--space-5); width: 220px; 
+      text-align: left; text-decoration: none; transition: all var(--transition-fast);
+      position: relative; overflow: hidden;
+    }
+    .pipeline-node:hover { border-color: var(--color-brand-400); transform: translateY(-4px); box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.15); }
+    .pipeline-node::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0) 100%); pointer-events: none; }
+    
+    .node-header { display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-2); }
+    .node-title { font-weight: var(--font-bold); color: var(--color-text-primary); font-size: var(--text-base); }
+    .node-desc { font-size: var(--text-xs); color: var(--color-text-secondary); font-family: var(--font-mono); background: var(--color-bg-alt); padding: 4px 8px; border-radius: 4px; display: inline-block; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .node-badge { position: absolute; top: 12px; right: 12px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; padding: 2px 6px; border-radius: 100px; }
+    .node-badge.mod-10 { background: rgba(16, 185, 129, 0.1); color: #10B981; }
+    .node-badge.mod-9 { background: rgba(99, 102, 241, 0.1); color: #818CF8; }
+
+    /* The glowing connection lines (simplified for responsiveness via flex) */
+    .connector-down { width: 2px; height: 32px; background: var(--color-border); position: relative; }
+    .connector-down::after { content: ''; position: absolute; top: 0; left: -1px; width: 4px; height: 100%; background: var(--color-brand-400); opacity: 0; animation: flowDown 3s infinite ease-in-out; }
+    
+    .connector-right { width: 24px; height: 2px; background: var(--color-border); position: relative; display: none; }
+    @media (min-width: 768px) { .connector-right { display: block; } }
+
+    @keyframes flowDown { 0% { opacity: 0; transform: scaleY(0); transform-origin: top; } 50% { opacity: 1; transform: scaleY(1); transform-origin: top; } 50.1% { transform-origin: bottom; } 100% { opacity: 0; transform: scaleY(0); transform-origin: bottom; } }
+
+    /* NLP Tasks Grid (Bottom) */
+    .tasks-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-4); max-width: 600px; width: 100%; padding: 0 var(--space-4); }
+    @media (min-width: 640px) { .tasks-grid { grid-template-columns: repeat(4, 1fr); } }
+    
+    .task-card { background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-3); text-align: center; text-decoration: none; transition: all 0.2s; }
+    .task-card:hover { background: var(--color-bg-hover); border-color: #10B981; }
+    .task-card span { display: block; font-size: var(--text-sm); font-weight: 500; color: var(--color-text-primary); margin-top: 8px; }
+    .task-card svg { color: #10B981; }
+  </style>
+</head>
+<body data-page="home">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__brand">
+        <img src="assets/images/logo.svg" alt="" class="nav__logo-img" width="32" height="32"/>
+        <span class="nav__brand-name">AI Learning Hub</span>
+      </a>
+      <div class="nav__links" role="list">
+        <a href="index.html"    class="nav__link is-active" role="listitem" aria-current="page">Home</a>
+        <a href="catalog.html"  class="nav__link" role="listitem">Catalog</a>
+        <a href="glossary.html" class="nav__link" role="listitem">Glossary</a>
+        <a href="resources.html"class="nav__link" role="listitem">Resources</a>
+      </div>
+      <div class="nav__actions">
+        <button class="btn-search" id="search-toggle" data-search-open aria-label="Search">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Search…<span class="kbd">Ctrl K</span>
+        </button>
+        <button class="btn-icon" id="theme-toggle" aria-label="Switch to light mode">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <button class="nav__hamburger btn-icon" aria-label="Open navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div id="drawer-overlay" class="drawer-overlay"></div>
+  <div id="drawer" class="drawer" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;">
+      <a href="index.html" class="nav__brand"><img src="assets/images/logo.svg" alt="" width="28" height="28"/><span class="nav__brand-name" style="font-size:.9rem;">AI Learning Hub</span></a>
+      <button id="drawer-close" class="btn-icon" aria-label="Close menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    </div>
+    <div id="drawer-nav"></div>
+  </div>
+
+  <div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div id="search-backdrop" class="search-modal__backdrop"></div>
+    <div class="search-modal__box">
+      <div class="search-modal__input-wrap">
+        <svg class="search-modal__icon" width="18" height="18" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <input id="search-input" class="search-modal__input" type="search" placeholder="Search modules, terms, resources…" autocomplete="off" role="combobox"/>
+        <button id="search-close" class="search-modal__esc">Esc</button>
+      </div>
+      <div id="search-results" class="search-results" role="listbox"></div>
+      <div class="search-footer"><span>↑↓ Navigate</span><span>↵ Select</span><span>Esc Close</span></div>
+    </div>
+  </div>
+
+  <main id="main-content" role="main">
+    <section class="pipeline-hero">
+      <div class="badge badge--ml" style="margin-bottom:var(--space-4);">Modules 9 & 10</div>
+      <h1>How does modern AI understand text?</h1>
+      <p>Follow a sentence's journey through the NLP pipeline — from raw text to word embeddings, through the Transformer architecture, and out as intelligent downstream tasks.</p>
+    </section>
+
+    <div class="pipeline-container">
+      
+      <!-- Stage 1: Raw Text & Tokenization -->
+      <div class="pipeline-row">
+        <a href="lessons/module-10/tokenization.html" class="pipeline-node">
+          <span class="node-badge mod-10">NLP</span>
+          <div class="node-header">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h7"/></svg>
+            <span class="node-title">Raw Text</span>
+          </div>
+          <span class="node-desc">"I loved it!"</span>
+        </a>
+        <div class="connector-right"></div>
+        <a href="lessons/module-10/tokenization.html" class="pipeline-node">
+          <span class="node-badge mod-10">NLP</span>
+          <div class="node-header">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            <span class="node-title">Tokenization</span>
+          </div>
+          <span class="node-desc">["I", "loved", "it", "!"]</span>
+        </a>
+        <div class="connector-right"></div>
+        <a href="lessons/module-10/word-embeddings.html" class="pipeline-node">
+          <span class="node-badge mod-10">NLP</span>
+          <div class="node-header">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <span class="node-title">Embeddings</span>
+          </div>
+          <span class="node-desc">[0.21, -0.84, 0.43...]</span>
+        </a>
+      </div>
+
+      <div class="connector-down"></div>
+
+      <!-- Stage 2: Attention & Transformers -->
+      <div class="pipeline-row" style="flex-direction:row-reverse;">
+        <a href="lessons/module-9/positional-encoding.html" class="pipeline-node">
+          <span class="node-badge mod-9">Attention</span>
+          <div class="node-header">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            <span class="node-title">Positional Encoding</span>
+          </div>
+          <span class="node-desc">sin(pos / 10000^(2i/d))</span>
+        </a>
+        <div class="connector-right" style="transform:rotate(180deg);"></div>
+        <a href="lessons/module-9/attention-mechanism.html" class="pipeline-node">
+          <span class="node-badge mod-9">Attention</span>
+          <div class="node-header">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="21.17" y1="8" x2="12" y2="8"/><line x1="3.95" y1="6.06" x2="8.54" y2="14"/></svg>
+            <span class="node-title">Self-Attention</span>
+          </div>
+          <span class="node-desc">softmax(Q·Kᵀ/√d)·V</span>
+        </a>
+        <div class="connector-right" style="transform:rotate(180deg);"></div>
+        <a href="lessons/module-9/multi-head-attention.html" class="pipeline-node">
+          <span class="node-badge mod-9">Attention</span>
+          <div class="node-header">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span class="node-title">Multi-Head</span>
+          </div>
+          <span class="node-desc">Concat(head₁, ..., headₕ)W</span>
+        </a>
+      </div>
+
+      <div class="connector-down"></div>
+
+      <!-- Stage 3: The Architecture -->
+      <div class="pipeline-row">
+        <a href="lessons/module-9/encoder-architecture.html" class="pipeline-node">
+          <span class="node-badge mod-9">Attention</span>
+          <div class="node-header">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            <span class="node-title">Encoder/Decoder</span>
+          </div>
+          <span class="node-desc">LayerNorm(x + Sublayer(x))</span>
+        </a>
+        <div class="connector-right"></div>
+        <a href="lessons/module-9/transformer-full.html" class="pipeline-node">
+          <span class="node-badge mod-9">Attention</span>
+          <div class="node-header">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+            <span class="node-title">Full Transformer</span>
+          </div>
+          <span class="node-desc">Seq2Seq with Attention</span>
+        </a>
+      </div>
+
+      <div class="connector-down" style="height:64px;"></div>
+
+      <!-- Stage 4: NLP Tasks -->
+      <h3 style="margin-bottom:var(--space-2);color:var(--color-text-primary);">Downstream NLP Tasks</h3>
+      <div class="tasks-grid">
+        <a href="lessons/module-10/text-classification.html" class="task-card">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          <span>Classification</span>
+        </a>
+        <a href="lessons/module-10/sentiment-analysis.html" class="task-card">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+          <span>Sentiment</span>
+        </a>
+        <a href="lessons/module-10/named-entity-recognition.html" class="task-card">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>NER</span>
+        </a>
+        <a href="lessons/module-10/text-summarization.html" class="task-card">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="21" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="14" y1="18" x2="3" y2="18"/></svg>
+          <span>Summarization</span>
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="footer__bottom" style="max-width:var(--page-max);margin:0 auto;padding:var(--space-6) var(--space-8);">
+      <span>© 2026 AI Learning Hub</span>
+      <span style="display:flex;gap:16px;">
+        <a href="catalog.html" class="footer__link">Browse Curriculum</a>
+      </span>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

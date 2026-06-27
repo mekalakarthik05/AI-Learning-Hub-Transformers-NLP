@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bias-Variance Tradeoff — AI Learning Hub</title>
+  <meta name="description" content="Understand the bias-variance tradeoff, how it relates to underfitting and overfitting, and practical strategies for finding the optimal model complexity.">
+  <link rel="icon" href="../../assets/images/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/reset.css">
+  <link rel="stylesheet" href="../../assets/css/typography.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/animations.css">
+  <link rel="stylesheet" href="../../assets/css/themes.css">
+  <script>
+  (function(){
+    var s = localStorage.getItem('ai-hub-theme');
+    var m = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme',
+      s ? JSON.parse(s) : (m ? 'dark' : 'light')
+    );
+  })();
+  </script>
+</head>
+<body data-page="lesson" data-lesson="bias-variance" data-domain="ml-fundamentals">
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <div id="drawer-overlay" class="drawer-overlay" aria-hidden="true"></div>
+  <div id="drawer" class="drawer" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-6);">
+      <span style="font-weight:var(--font-bold);font-size:var(--text-lg);">Menu</span>
+      <button id="drawer-close" class="btn-icon" aria-label="Close menu">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15 5L5 15M5 5l10 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div id="drawer-nav"></div>
+  </div>
+
+  <header class="nav" role="banner">
+    <div class="nav__inner">
+      <button class="nav__hamburger btn-icon" aria-label="Open navigation menu">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <a href="../../index.html" class="nav__brand">
+        <img src="../../assets/images/logo.svg" alt="AI Learning Hub" class="nav__logo-img" width="32" height="32">
+        <span class="nav__brand-name">AI Learning Hub</span>
+      </a>
+      <div class="nav__links">
+        <a href="../../index.html" class="nav__link">Home</a>
+        <a href="../../catalog.html" class="nav__link">Catalog</a>
+        <a href="../../glossary.html" class="nav__link">Glossary</a>
+        <a href="../../resources.html" class="nav__link">Resources</a>
+      </div>
+      <div class="nav__actions">
+        <button class="btn-search" id="search-toggle" aria-label="Open search" title="Search lessons & glossary (Ctrl+K)">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <span>Search</span>
+          <span class="kbd" aria-hidden="true">Ctrl+K</span>
+        </button>
+        <button id="theme-toggle" class="btn-icon" aria-label="Toggle color theme">
+          <svg class="icon-moon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="icon-sun" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M10 2v2M10 16v2M18 10h-2M4 10H2M15.657 4.343l-1.414 1.414M5.757 14.243l-1.414 1.414M15.657 15.657l-1.414-1.414M5.757 5.757L4.343 4.343" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-shell">
+      <aside class="sidebar" aria-label="Lesson navigation"></aside>
+      <div class="main-content">
+        <article class="lesson-article">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../../index.html">Home</a>
+            <span class="breadcrumb__sep" aria-hidden="true">/</span>
+            <a href="../../catalog.html">Catalog</a>
+            <span class="breadcrumb__sep" aria-hidden="true">/</span>
+            <a href="../../catalog.html?domain=ml-fundamentals">ML Fundamentals</a>
+            <span class="breadcrumb__sep" aria-hidden="true">/</span>
+            <span class="breadcrumb__current">Bias-Variance Tradeoff</span>
+          </nav>
+
+          <div class="lesson-header">
+            <div class="lesson-header__badges">
+              <span class="badge badge--ml">ML Fundamentals</span>
+              <span class="badge badge--beginner">beginner</span>
+            </div>
+            <h1>Bias-Variance Tradeoff</h1>
+            <div class="lesson-meta">
+              <span class="lesson-meta__item">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v3.5l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                13 min
+              </span>
+              <span class="lesson-meta__item">Lesson 5 of 5</span>
+            </div>
+          </div>
+
+          <h2>The Fundamental Decomposition</h2>
+          <p>The bias-variance tradeoff is one of the most important concepts in machine learning. It explains why a model that is too simple will fail to capture the patterns in the data (underfitting), while a model that is too complex will memorize noise instead of the signal (overfitting). At its heart is a mathematical decomposition: the expected prediction error of a model can be expressed as the sum of three terms: <strong>bias</strong>, <strong>variance</strong>, and irreducible error (noise).</p>
+
+          <p><strong>Bias</strong> measures how far the model&rsquo;s average prediction deviates from the true value, averaged over different training datasets. High bias means the model makes strong assumptions about the data — a linear model fitted to a quadratic relationship will have high bias. <strong>Variance</strong> measures how much the model&rsquo;s predictions change when trained on different datasets. High variance means the model is sensitive to the idiosyncrasies of the particular training set — a deep decision tree that changes dramatically with small data perturbations has high variance. The irreducible error is the noise inherent in the data itself that no model can eliminate.</p>
+
+          <div class="diagram">
+            <svg viewBox="0 0 600 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram showing the bias-variance tradeoff curve">
+              <text x="300" y="25" text-anchor="middle" fill="var(--color-text)" font-size="14" font-weight="bold" font-family="system-ui">Bias-Variance Tradeoff</text>
+
+              <line x1="60" y1="200" x2="560" y2="200" stroke="var(--color-text-muted)" stroke-width="1.5"/>
+              <text x="300" y="220" text-anchor="middle" fill="var(--color-text-muted)" font-size="12" font-family="system-ui">Model Complexity →</text>
+
+              <line x1="60" y1="40" x2="60" y2="200" stroke="var(--color-text-muted)" stroke-width="1.5"/>
+              <text x="40" y="120" text-anchor="middle" fill="var(--color-text-muted)" font-size="12" font-family="system-ui" transform="rotate(-90, 40, 120)">Error →</text>
+
+              <path d="M80 70 Q200 80 300 110 Q400 140 540 190" fill="none" stroke="var(--color-pink)" stroke-width="2.5"/>
+              <text x="540" y="185" fill="var(--color-pink)" font-size="12" font-family="system-ui">Variance</text>
+
+              <path d="M540 70 Q400 80 300 110 Q200 140 80 190" fill="none" stroke="var(--color-accent)" stroke-width="2.5"/>
+              <text x="80" y="205" fill="var(--color-accent)" font-size="12" font-family="system-ui">Bias</text>
+
+              <path d="M80 105 Q150 93 200 95 Q280 100 320 108 Q400 125 540 155" fill="none" stroke="var(--color-green)" stroke-width="2.5" stroke-dasharray="5 3"/>
+              <text x="540" y="150" fill="var(--color-green)" font-size="12" font-family="system-ui">Total Error</text>
+
+              <line x1="300" y1="40" x2="300" y2="200" stroke="var(--color-text-muted)" stroke-width="1" stroke-dasharray="3 3"/>
+              <text x="310" y="50" fill="var(--color-text)" font-size="11" font-family="system-ui">Optimal</text>
+            </svg>
+          </div>
+
+          <h2>Underfitting and Overfitting</h2>
+          <p>When a model has high bias, it is said to <strong>underfit</strong> the data. An underfit model performs poorly on both the training set and the test set because it simply does not have enough capacity to represent the underlying pattern. Symptoms include a training loss that is still high after convergence and a validation curve that mirrors the training curve at roughly the same level.</p>
+
+          <p>When a model has high variance, it <strong>overfits</strong>. An overfit model achieves very low training error but high test error because it has memorized the training data, including noise and outliers. Symptoms include a large gap between training and validation performance — the training metric keeps improving while the validation metric plateaus or degrades. Overfitting is especially common when the number of features is large relative to the number of training examples, or when the model is unnecessarily complex for the task at hand.</p>
+
+          <h2>Diagnosing the Tradeoff</h2>
+          <p>Learning curves are the best tool for diagnosing bias and variance problems. A learning curve plots training and validation performance as a function of training set size. If both curves converge to a low error, the model is well-fitted. If they converge to a high error, the model is underfitting (high bias). If there is a large gap between the two curves that persists as the dataset grows, the model is overfitting (high variance) — adding more data will likely help.</p>
+
+          <p>Another diagnostic approach is to compare performance across different model complexities. For example, you can train a series of polynomial regression models with increasing degree (1, 2, 3, ...) and plot their training and validation errors. The point where the validation error is minimized represents the sweet spot that balances bias and variance. This analysis directly informs which class of models to explore further and whether you should invest in collecting more data, engineering better features, or simplifying the model.</p>
+
+          <div class="code-block">
+            <div class="code-block__header">
+              <span class="code-block__lang">python</span>
+              <button class="code-block__copy">Copy</button>
+            </div>
+            <pre><code><span class="kw">import</span> <span class="nm">numpy</span> <span class="kw">as</span> <span class="nm">np</span>
+<span class="kw">import</span> <span class="nm">matplotlib.pyplot</span> <span class="kw">as</span> <span class="nm">plt</span>
+<span class="kw">from</span> <span class="nm">sklearn.model_selection</span> <span class="kw">import</span> <span class="n">learning_curve</span>
+
+train_sizes, train_scores, val_scores = <span class="fn">learning_curve</span>(
+    model, X, y, cv=<span class="mi">5</span>,
+    train_sizes=np.<span class="fn">linspace</span>(<span class="mf">0.1</span>, <span class="mf">1.0</span>, <span class="mi">10</span>),
+    scoring=<span class="s">'neg_mean_squared_error'</span>
+)
+
+train_mean = -np.<span class="fn">mean</span>(train_scores, axis=<span class="mi">1</span>)
+val_mean = -np.<span class="fn">mean</span>(val_scores, axis=<span class="mi">1</span>)
+
+plt.<span class="fn">plot</span>(train_sizes, train_mean, label=<span class="s">'Training'</span>)
+plt.<span class="fn">plot</span>(train_sizes, val_mean, label=<span class="s">'Validation'</span>)
+plt.<span class="fn">legend</span>()</code></pre>
+          </div>
+
+          <div class="callout callout--note">
+            <div class="callout__icon">💡</div>
+            <div class="callout__content">
+              <div class="callout__title">Key Insight</div>
+              <div class="callout__body"><p>When you see high bias, try adding more relevant features, using a more complex model, or reducing regularization. When you see high variance, try adding more training data, reducing the number of features, or increasing regularization.</p></div>
+            </div>
+          </div>
+
+          <h2>Practical Strategies</h2>
+          <p>Several concrete strategies exist for navigating the bias-variance tradeoff. <strong>Regularization</strong> directly penalizes model complexity, shifting the balance from variance toward bias. The strength of regularization (controlled by hyperparameters like <em>C</em> in SVM or <em>&alpha;</em> in Ridge/Lasso) gives you a continuous dial to tune the tradeoff. <strong>Ensemble methods</strong> like bagging (e.g., Random Forests) reduce variance by averaging many high-variance models; boosting (e.g., XGBoost) reduces both bias and variance by sequentially correcting errors. <strong>Feature selection</strong> reduces dimensionality and can dramatically lower variance at the cost of a small increase in bias if important features are removed.</p>
+
+          <p><strong>Early stopping</strong> is particularly effective for iterative algorithms like gradient boosting or neural networks. By monitoring validation performance and stopping training the moment it starts to degrade, you prevent the model from spending too many iterations fitting noise. Along with dropout (for neural networks) and pruning (for decision trees), these techniques give practitioners fine-grained control over where their model falls on the bias-variance spectrum. Mastering the tradeoff is one of the key skills that separates a novice from an experienced machine learning practitioner.</p>
+
+          <div class="callout callout--warning">
+            <div class="callout__icon">⚠️</div>
+            <div class="callout__content">
+              <div class="callout__title">Common Pitfall</div>
+              <div class="callout__body"><p>Do not tweak the model based on test set performance. Each time you evaluate on the test set and adjust your model, you are leaking information from the test set into the training process, which invalidates your performance estimates. Use a separate validation set or cross-validation for tuning.</p></div>
+            </div>
+          </div>
+
+          <div style="margin-top:var(--space-10);padding:var(--space-6);background:var(--color-bg-surface);border:1px solid var(--color-border);border-radius:var(--radius-xl);text-align:center;">
+            <button id="mark-complete-btn" class="btn btn--primary" data-lesson-id="bias-variance"><span class="btn-label">Mark as Complete</span></button>
+            <p style="margin-top:var(--space-3);font-size:var(--text-sm);color:var(--color-text-muted);">Track your progress across all lessons</p>
+          </div>
+
+          <div style="margin-top:var(--space-8);text-align:center;">
+            <a href="../../quiz.html?quiz=bias-variance-quiz" class="btn btn--ghost btn--lg">Test Your Knowledge →</a>
+          </div>
+
+          <nav class="lesson-nav" aria-label="Lesson navigation">
+            <a href="../../lessons/ml-fundamentals/model-evaluation.html" class="lesson-nav__btn">
+              <span class="lesson-nav__dir">← Previous</span>
+              <span class="lesson-nav__title">Model Evaluation</span>
+            </a>
+            <a href="../../catalog.html" class="lesson-nav__btn lesson-nav__btn--next">
+              <span class="lesson-nav__dir">Next →</span>
+              <span class="lesson-nav__title">Catalog</span>
+            </a>
+          </nav>
+        </article>
+      </div>
+      <aside class="toc-rail" id="toc-rail" aria-label="Table of contents">
+        <div class="toc-title">On this page</div>
+        <div id="toc"></div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <img src="../../assets/images/logo.svg" alt="" width="28" height="28">
+        <p>AI Learning Hub — an interactive journey through the complete AI pipeline.</p>
+      </div>
+      <div>
+        <div class="footer__col-title">Learn</div>
+        <div class="footer__links">
+          <a href="../../catalog.html" class="footer__link">Lesson Catalog</a>
+          <a href="../../index.html#pipeline" class="footer__link">AI Pipeline</a>
+          <a href="../../glossary.html" class="footer__link">Glossary</a>
+          <a href="../../resources.html" class="footer__link">Resources</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__col-title">Domains</div>
+        <div class="footer__links">
+          <a href="../../catalog.html?domain=ml-fundamentals" class="footer__link">ML Fundamentals</a>
+          <a href="../../catalog.html?domain=deep-learning" class="footer__link">Deep Learning</a>
+          <a href="../../catalog.html?domain=nlp" class="footer__link">NLP</a>
+          <a href="../../catalog.html?domain=computer-vision" class="footer__link">Computer Vision</a>
+          <a href="../../catalog.html?domain=reinforcement-learning" class="footer__link">Reinforcement Learning</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__col-title">More</div>
+        <div class="footer__links">
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="footer__link">GitHub</a>
+          <a href="#" class="footer__link">Report Issue</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 AI Learning Hub</span>
+      <span>Built for curious minds</span>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="search-modal" role="dialog" aria-label="Search" aria-modal="true">
+    <div class="search-modal__backdrop" id="search-backdrop"></div>
+    <div class="search-modal__box">
+      <div class="search-modal__input-wrap">
+        <svg class="search-modal__icon" width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <input class="search-modal__input" id="search-input" type="search" placeholder="Search lessons, terms..." autocomplete="off" aria-label="Search query">
+        <button class="search-modal__esc" id="search-close" aria-label="Close search">Esc</button>
+      </div>
+      <div class="search-results" id="search-results" role="listbox"></div>
+      <div class="search-footer">
+        <span>↑↓ Navigate</span>
+        <span>↵ Open</span>
+        <span>Esc Close</span>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../../assets/js/main.js"></script>
+</body>
+</html>

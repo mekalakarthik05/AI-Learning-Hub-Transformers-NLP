@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Q-Learning & Deep Q-Networks — AI Learning Hub</title>
+  <meta name="description" content="Master Q-learning and Deep Q-Networks (DQN): temporal difference learning, the Q-update rule, experience replay, target networks, and solving Atari games with deep RL."/>
+  <script>(function(){var s=localStorage.getItem('ai-hub-theme');var m=window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',s?JSON.parse(s):(m?'dark':'light'));})();</script>
+    <link rel="stylesheet" href="../../assets/css/tokens.css"/>
+  <link rel="stylesheet" href="../../assets/css/reset.css"/>
+  <link rel="stylesheet" href="../../assets/css/typography.css"/>
+  <link rel="stylesheet" href="../../assets/css/layout.css"/>
+  <link rel="stylesheet" href="../../assets/css/components.css"/>
+  <link rel="stylesheet" href="../../assets/css/animations.css"/>
+  <link rel="stylesheet" href="../../assets/css/themes.css"/>
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/logo.svg"/>
+</head>
+<body data-page="lesson" data-domain="reinforcement-learning" data-lesson="q-learning">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <nav class="nav" role="navigation" aria-label="Main navigation"><div class="nav__inner"><a href="../../index.html" class="nav__brand"><img src="../../assets/images/logo.svg" alt="" class="nav__logo-img" width="32" height="32"/><span class="nav__brand-name">AI Learning Hub</span></a><div class="nav__links" role="list"><a href="../../catalog.html" class="nav__link">Catalog</a><a href="../../catalog.html" class="nav__link">Learning Paths</a><a href="../../glossary.html" class="nav__link">Glossary</a><a href="../../resources.html" class="nav__link">Resources</a></div><div class="nav__actions"><button class="btn-search" data-search-open aria-label="Search"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Search…<span class="kbd">Ctrl K</span></button><button class="btn-icon" id="theme-toggle" aria-label="Switch to light mode"><svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button class="nav__hamburger btn-icon" aria-label="Open navigation menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div></div></nav>
+  <div id="drawer-overlay" class="drawer-overlay"></div>
+  <div id="drawer" class="drawer" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;"><a href="../../index.html" class="nav__brand"><img src="../../assets/images/logo.svg" alt="" width="28" height="28"/><span class="nav__brand-name" style="font-size:.9rem;">AI Learning Hub</span></a><button id="drawer-close" class="btn-icon" aria-label="Close menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><nav style="display:flex;flex-direction:column;gap:4px;margin-bottom:24px;"><a href="../../index.html" class="sidebar-link">🏠 Home</a><a href="../../catalog.html" class="sidebar-link">📚 Catalog</a><a href="../../catalog.html" class="sidebar-link">🗺️ Learning Paths</a><a href="../../glossary.html" class="sidebar-link">📝 Glossary</a><a href="../../resources.html" class="sidebar-link">📁 Resources</a></nav><div id="drawer-nav"></div></div>
+  <div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-hidden="true"><div id="search-backdrop" class="search-modal__backdrop"></div><div class="search-modal__box"><div class="search-modal__input-wrap"><svg class="search-modal__icon" width="18" height="18" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input id="search-input" class="search-modal__input" type="search" placeholder="Search…" autocomplete="off" aria-label="Search input" role="combobox" aria-expanded="false" aria-controls="search-results"/><button id="search-close" class="search-modal__esc">Esc</button></div><div id="search-results" class="search-results" role="listbox"></div><div class="search-footer"><span>↑↓ Navigate</span><span>↵ Select</span><span>Esc Close</span></div></div></div>
+
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main-content lesson-article" id="main-content" role="main">
+      <nav class="breadcrumb"><a href="../../index.html">Home</a><span class="breadcrumb__sep">/</span><a href="../../catalog.html?domain=reinforcement-learning">Reinforcement Learning</a><span class="breadcrumb__sep">/</span><span class="breadcrumb__current">Q-Learning & Deep Q-Networks</span></nav>
+      <header class="lesson-header">
+        <div class="lesson-header__badges"><span class="badge badge--rl">Reinforcement Learning</span><span class="badge badge--advanced">Advanced</span></div>
+        <h1>Q-Learning & Deep Q-Networks</h1>
+        <div class="lesson-meta"><span class="lesson-meta__item"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v3.5l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 18 min read</span><span>📖 Lesson 2 of 3</span></div>
+      </header>
+
+      <p class="lead">Q-learning is one of the most influential algorithms in reinforcement learning — it was the first RL method to achieve human-level performance on Atari games using deep neural networks. This lesson covers tabular Q-learning, the DQN architecture, and the key innovations that made deep RL work.</p>
+
+      <h2 id="tabular-q-learning">Tabular Q-Learning</h2>
+      <p>Q-learning is a <strong>model-free</strong>, <strong>off-policy</strong> algorithm that learns the optimal action-value function Q* directly from experience, without requiring a model of the environment's dynamics. In the tabular setting — where the state and action spaces are small enough to store Q-values in a table — the update rule is:</p>
+      <p><strong>Q(s, a) ← Q(s, a) + α [r + γ max<sub>a′</sub> Q(s′, a′) - Q(s, a)]</strong></p>
+      <p>The term in brackets is the <strong>Temporal Difference (TD) error</strong> — the difference between the current estimate and the updated target r + γ max Q(s′, a′). The learning rate α controls how quickly new information replaces old estimates. Critically, Q-learning uses the <em>max</em> over the next state's actions, making it off-policy: it learns the optimal Q-function regardless of the policy being followed during exploration.</p>
+
+      <div class="code-block" data-lang="python"><div class="code-block__header"><span class="code-block__lang">python</span><button class="code-block__copy" type="button">Copy</button></div>
+      <pre><code><span class="kw">import</span> numpy <span class="kw">as</span> np
+
+<span class="kw">class</span> <span class="fn">TabularQLearning</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="nm">self</span>, n_states, n_actions, alpha=<span class="nb">0.1</span>, gamma=<span class="nb">0.99</span>, eps=<span class="nb">0.1</span>):
+        <span class="nm">self</span>.Q = np.zeros((n_states, n_actions))
+        <span class="nm">self</span>.alpha = alpha
+        <span class="nm">self</span>.gamma = gamma
+        <span class="nm">self</span>.eps = eps
+
+    <span class="kw">def</span> <span class="fn">act</span>(<span class="nm">self</span>, state):
+        <span class="kw">if</span> np.random.random() &lt; <span class="nm">self</span>.eps:
+            <span class="kw">return</span> np.random.randint(<span class="nm">self</span>.Q.shape[<span class="nb">1</span>])
+        <span class="kw">return</span> np.argmax(<span class="nm">self</span>.Q[state])
+
+    <span class="kw">def</span> <span class="fn">update</span>(<span class="nm">self</span>, s, a, r, s_next, done):
+        target = r
+        <span class="kw">if</span> <span class="kw">not</span> done:
+            target += <span class="nm">self</span>.gamma * np.max(<span class="nm">self</span>.Q[s_next])
+        td_error = target - <span class="nm">self</span>.Q[s, a]
+        <span class="nm">self</span>.Q[s, a] += <span class="nm">self</span>.alpha * td_error</code></pre></div>
+
+      <h2 id="from-tables-to-networks">From Tables to Networks</h2>
+      <p>Tabular Q-learning breaks down when the state space is large or continuous — for example, a 640×480 RGB image contains 256<sup>(640×480×3)</sup> possible states, an astronomically large number. The solution: use a <strong>function approximator</strong> — specifically, a neural network — to represent the Q-function.</p>
+      <p><strong>Deep Q-Networks (DQN)</strong> were introduced by Mnih et al. (2013, 2015) and demonstrated that a convolutional neural network could learn to play Atari 2600 games directly from raw pixel input. The network takes the last four game frames as input (stacked as a 4-channel image) and outputs Q-values for each possible joystick action.</p>
+
+      <div class="diagram"><figure class="diagram__inner"><svg viewBox="0 0 700 180" width="100%" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="55" width="80" height="70" rx="6" fill="#F59E0B" opacity="0.8"/><text x="50" y="96" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">State</text><text x="50" y="112" text-anchor="middle" fill="#fff" font-size="9">4 frames</text><path d="M90 90h25" stroke="#6366F1" stroke-width="2" marker-end="url(#ql-arrow)"/><rect x="115" y="20" width="120" height="140" rx="8" fill="#6366F1" opacity="0.85"/><text x="175" y="60" text-anchor="middle" fill="#fff" font-size="10" font-weight="600">Conv Layers</text><text x="175" y="78" text-anchor="middle" fill="#fff" font-size="9">Conv + ReLU</text><text x="175" y="94" text-anchor="middle" fill="#fff" font-size="9">Conv + ReLU</text><text x="175" y="110" text-anchor="middle" fill="#fff" font-size="9">Conv + ReLU</text><text x="175" y="132" text-anchor="middle" fill="#fff" font-size="9">Flatten</text><path d="M235 90h25" stroke="#8B5CF6" stroke-width="2" marker-end="url(#ql-arrow)"/><rect x="260" y="35" width="100" height="110" rx="8" fill="#8B5CF6" opacity="0.85"/><text x="310" y="75" text-anchor="middle" fill="#fff" font-size="10" font-weight="600">Dense</text><text x="310" y="95" text-anchor="middle" fill="#fff" font-size="9">512 units</text><text x="310" y="115" text-anchor="middle" fill="#fff" font-size="9">ReLU</text><path d="M360 90h25" stroke="#10B981" stroke-width="2" marker-end="url(#ql-arrow)"/><rect x="385" y="45" width="160" height="90" rx="8" fill="#10B981" opacity="0.85"/><text x="465" y="78" text-anchor="middle" fill="#fff" font-size="10" font-weight="600">Output Layer</text><text x="465" y="100" text-anchor="middle" fill="#fff" font-size="9">Q(s, a₁) Q(s, a₂) … Q(s, aₙ)</text><path d="M545 90h25" stroke="#EF4444" stroke-width="2" marker-end="url(#ql-arrow)"/><rect x="570" y="45" width="120" height="90" rx="8" fill="#EF4444" opacity="0.8"/><text x="630" y="82" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">argmax</text><text x="630" y="102" text-anchor="middle" fill="#fff" font-size="10">Best Action</text><defs><marker id="ql-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0l10 5-10 5Z" fill="#6366F1"/></marker></defs></svg><figcaption>DQN architecture: stacked frames pass through convolutional layers, a dense hidden layer, and a linear output layer producing one Q-value per action.</figcaption></figure></div>
+
+      <h2 id="experience-replay">Experience Replay</h2>
+      <p>Naively training a neural network on streaming RL experience fails for two reasons. First, consecutive experiences are <strong>highly correlated</strong> — each transition depends on the previous one, violating the i.i.d. assumption that stochastic gradient descent requires. Second, the data distribution shifts as the policy changes, causing catastrophic forgetting.</p>
+      <p><strong>Experience replay</strong> solves both problems by storing past transitions (s, a, r, s′, done) in a circular buffer called the <strong>replay buffer</strong>. During training, mini-batches are sampled uniformly at random from this buffer, decorrelating the training data and allowing the network to learn from a more stationary distribution. Typical replay buffer sizes are 100,000 to 1,000,000 transitions.</p>
+
+      <div class="code-block" data-lang="python"><div class="code-block__header"><span class="code-block__lang">python</span><button class="code-block__copy" type="button">Copy</button></div>
+      <pre><code><span class="kw">from</span> collections <span class="kw">import</span> deque
+<span class="kw">import</span> random
+
+<span class="kw">class</span> <span class="fn">ReplayBuffer</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="nm">self</span>, capacity=<span class="nb">100000</span>):
+        <span class="nm">self</span>.buffer = deque(maxlen=capacity)
+
+    <span class="kw">def</span> <span class="fn">add</span>(<span class="nm">self</span>, s, a, r, s_next, done):
+        <span class="nm">self</span>.buffer.append((s, a, r, s_next, done))
+
+    <span class="kw">def</span> <span class="fn">sample</span>(<span class="nm">self</span>, batch_size=<span class="nb">32</span>):
+        batch = random.sample(<span class="nm">self</span>.buffer, batch_size)
+        <span class="kw">return</span> [np.stack(x) <span class="kw">for</span> x <span class="kw">in</span> <span class="fn">zip</span>(*batch)]</code></pre></div>
+
+      <h2 id="target-networks">Target Networks</h2>
+      <p>In standard Q-learning, the update target uses the same network parameters θ to compute both the current Q-value and the next-state Q-value: <strong>y = r + γ max<sub>a′</sub> Q(s′, a′; θ)</strong>. This creates a moving target problem — the target shifts as θ updates, leading to harmful feedback loops and training instability.</p>
+      <p>DQN addresses this with a <strong>target network</strong> — a separate copy of the Q-network (with parameters θ<sup>-</sup>) that is used exclusively for computing targets. The target network's parameters are frozen for a fixed number of steps (e.g., every 10,000 steps) and then updated by copying θ → θ<sup>-</sup>. This stabilizes training by fixing the target for longer periods, and the loss function becomes:</p>
+      <p><strong>L(θ) = E[(r + γ max<sub>a′</sub> Q(s′, a′; θ<sup>-</sup>) - Q(s, a; θ))²]</strong></p>
+
+      <div class="callout callout--note"><span class="callout__icon">📐</span><div class="callout__content"><div class="callout__title">Double DQN</div><div class="callout__body">Standard DQN tends to overestimate Q-values because the max operator uses the same values for both selection and evaluation. Double DQN decouples these: use the online network to select the action, but the target network to evaluate it: y = r + γ Q(s′, argmax Q(s′, a; θ); θ<sup>-</sup>). This reduces overestimation bias and often improves performance.</div></div></div>
+
+      <h2 id="dqn-variants">DQN Variants and Improvements</h2>
+      <p>Several extensions to the original DQN have pushed performance further:</p>
+      <ul>
+        <li><strong>Double DQN</strong> — Reduces Q-value overestimation bias by decoupling action selection from action evaluation.</li>
+        <li><strong>Dueling DQN</strong> — Splits the Q-function into two streams: a state-value V(s) and an action advantage A(s, a). Q(s, a) = V(s) + A(s, a) - mean<sub>a</sub> A(s, a). This helps the network learn which states are valuable independently of the specific action.</li>
+        <li><strong>Prioritized Experience Replay</strong> — Instead of uniform sampling, prioritizes transitions with larger TD errors. More surprising or informative experiences are replayed more frequently, accelerating learning.</li>
+        <li><strong>Rainbow DQN</strong> — Combines all major DQN improvements (Double, Dueling, Prioritized Replay, Multi-step returns, Distributional RL, Noisy Nets) into a single architecture, achieving state-of-the-art results on Atari.</li>
+      </ul>
+
+      <div class="code-block" data-lang="python"><div class="code-block__header"><span class="code-block__lang">python</span><button class="code-block__copy" type="button">Copy</button></div>
+      <pre><code><span class="kw">import</span> torch
+<span class="kw">import</span> torch.nn <span class="kw">as</span> nn
+
+<span class="kw">class</span> <span class="fn">DuelingDQN</span>(nn.Module):
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="nm">self</span>, n_obs, n_actions):
+        <span class="nb">super</span>().<span class="fn">__init__</span>()
+        <span class="nm">self</span>.feature = nn.Sequential(
+            nn.Linear(n_obs, <span class="nb">128</span>), nn.ReLU(),
+        )
+        <span class="nm">self</span>.value_stream = nn.Linear(<span class="nb">128</span>, <span class="nb">1</span>)
+        <span class="nm">self</span>.adv_stream = nn.Linear(<span class="nb">128</span>, n_actions)
+
+    <span class="kw">def</span> <span class="fn">forward</span>(<span class="nm">self</span>, x):
+        features = <span class="nm">self</span>.feature(x)
+        V = <span class="nm">self</span>.value_stream(features)
+        A = <span class="nm">self</span>.adv_stream(features)
+        <span class="kw">return</span> V + A - A.mean(dim=-<span class="nb">1</span>, keepdim=<span class="nb">True</span>)</code></pre></div>
+
+      <div class="callout callout--tip"><span class="callout__icon">💡</span><div class="callout__content"><div class="callout__title">From Atari to Real-World</div><div class="callout__body">While DQN was developed for games, the same principles power real-world applications: robotic manipulation (training from camera images), recommendation systems (sequential suggestions), clinical trials (dosing schedules), and autonomous driving (decision-making at intersections). The key adaptations are typically continuous action spaces and partial observability.</div></div></div>
+
+      <h2 id="summary">Summary</h2>
+      <ul>
+        <li>Tabular Q-learning updates Q-values using TD error: Q(s, a) ← Q(s, a) + α[r + γ max Q(s′, a′) - Q(s, a)].</li>
+        <li>DQN replaces the Q-table with a neural network to handle high-dimensional state spaces like images.</li>
+        <li>Experience replay decorrelates training data by sampling uniformly from past transitions.</li>
+        <li>Target networks stabilize training by fixing the Q-learning target for multiple update steps.</li>
+        <li>Extensions like Double DQN, Dueling DQN, and Prioritized Replay significantly improve upon the original DQN.</li>
+      </ul>
+
+      <div style="display:flex;align-items:center;gap:var(--space-4);margin-top:var(--space-10);padding:var(--space-5) var(--space-6);background:var(--color-bg-surface);border:1px solid var(--color-border);border-radius:var(--radius-xl);">
+        <button id="mark-complete-btn" class="btn btn--ghost" aria-pressed="false" type="button"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M5 8l2.5 2.5 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="btn-label">Mark Complete</span></button>
+        <a href="../../quiz.html?quiz=q-learning-quiz" class="btn btn--primary">Take the Quiz →</a>
+      </div>
+      <nav class="lesson-nav" aria-label="Lesson navigation">
+        <a href="rl-fundamentals.html" class="lesson-nav__btn lesson-nav__btn--prev"><span class="lesson-nav__dir"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4l-4 4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Previous</span><span class="lesson-nav__title">RL Fundamentals</span></a>
+        <a href="policy-gradient.html" class="lesson-nav__btn lesson-nav__btn--next"><span class="lesson-nav__dir">Next <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lesson-nav__title">Policy Gradient Methods</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail" id="toc-rail"></aside>
+  </div>
+  <footer class="footer" role="contentinfo"><div class="footer__bottom" style="max-width:var(--page-max);margin:0 auto;padding:var(--space-6) var(--space-8);"><span>© 2026 AI Learning Hub</span><span style="display:flex;gap:16px;"><a href="../../catalog.html" class="footer__link">Catalog</a><a href="../../glossary.html" class="footer__link">Glossary</a></span></div></footer>
+  <script type="module" src="../../assets/js/main.js"></script>
+</body>
+</html>

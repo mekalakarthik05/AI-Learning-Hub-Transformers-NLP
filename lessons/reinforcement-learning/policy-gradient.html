@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Policy Gradient Methods — AI Learning Hub</title>
+  <meta name="description" content="Explore policy gradient reinforcement learning: REINFORCE, Actor-Critic methods, PPO, and TRPO. Learn how direct policy optimization enables continuous control and stable training at scale."/>
+  <script>(function(){var s=localStorage.getItem('ai-hub-theme');var m=window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',s?JSON.parse(s):(m?'dark':'light'));})();</script>
+    <link rel="stylesheet" href="../../assets/css/tokens.css"/>
+  <link rel="stylesheet" href="../../assets/css/reset.css"/>
+  <link rel="stylesheet" href="../../assets/css/typography.css"/>
+  <link rel="stylesheet" href="../../assets/css/layout.css"/>
+  <link rel="stylesheet" href="../../assets/css/components.css"/>
+  <link rel="stylesheet" href="../../assets/css/animations.css"/>
+  <link rel="stylesheet" href="../../assets/css/themes.css"/>
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/logo.svg"/>
+</head>
+<body data-page="lesson" data-domain="reinforcement-learning" data-lesson="policy-gradient">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <nav class="nav" role="navigation" aria-label="Main navigation"><div class="nav__inner"><a href="../../index.html" class="nav__brand"><img src="../../assets/images/logo.svg" alt="" class="nav__logo-img" width="32" height="32"/><span class="nav__brand-name">AI Learning Hub</span></a><div class="nav__links" role="list"><a href="../../catalog.html" class="nav__link">Catalog</a><a href="../../catalog.html" class="nav__link">Learning Paths</a><a href="../../glossary.html" class="nav__link">Glossary</a><a href="../../resources.html" class="nav__link">Resources</a></div><div class="nav__actions"><button class="btn-search" data-search-open aria-label="Search"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Search…<span class="kbd">Ctrl K</span></button><button class="btn-icon" id="theme-toggle" aria-label="Switch to light mode"><svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button class="nav__hamburger btn-icon" aria-label="Open navigation menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div></div></nav>
+  <div id="drawer-overlay" class="drawer-overlay"></div>
+  <div id="drawer" class="drawer" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;"><a href="../../index.html" class="nav__brand"><img src="../../assets/images/logo.svg" alt="" width="28" height="28"/><span class="nav__brand-name" style="font-size:.9rem;">AI Learning Hub</span></a><button id="drawer-close" class="btn-icon" aria-label="Close menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><nav style="display:flex;flex-direction:column;gap:4px;margin-bottom:24px;"><a href="../../index.html" class="sidebar-link">🏠 Home</a><a href="../../catalog.html" class="sidebar-link">📚 Catalog</a><a href="../../catalog.html" class="sidebar-link">🗺️ Learning Paths</a><a href="../../glossary.html" class="sidebar-link">📝 Glossary</a><a href="../../resources.html" class="sidebar-link">📁 Resources</a></nav><div id="drawer-nav"></div></div>
+  <div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-hidden="true"><div id="search-backdrop" class="search-modal__backdrop"></div><div class="search-modal__box"><div class="search-modal__input-wrap"><svg class="search-modal__icon" width="18" height="18" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input id="search-input" class="search-modal__input" type="search" placeholder="Search…" autocomplete="off" aria-label="Search input" role="combobox" aria-expanded="false" aria-controls="search-results"/><button id="search-close" class="search-modal__esc">Esc</button></div><div id="search-results" class="search-results" role="listbox"></div><div class="search-footer"><span>↑↓ Navigate</span><span>↵ Select</span><span>Esc Close</span></div></div></div>
+
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main-content lesson-article" id="main-content" role="main">
+      <nav class="breadcrumb"><a href="../../index.html">Home</a><span class="breadcrumb__sep">/</span><a href="../../catalog.html?domain=reinforcement-learning">Reinforcement Learning</a><span class="breadcrumb__sep">/</span><span class="breadcrumb__current">Policy Gradient Methods</span></nav>
+      <header class="lesson-header">
+        <div class="lesson-header__badges"><span class="badge badge--rl">Reinforcement Learning</span><span class="badge badge--advanced">Advanced</span></div>
+        <h1>Policy Gradient Methods</h1>
+        <div class="lesson-meta"><span class="lesson-meta__item"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v3.5l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 16 min read</span><span>📖 Lesson 3 of 3</span></div>
+      </header>
+
+      <p class="lead">Policy gradient methods directly optimize the policy — the function that maps states to actions — rather than learning a value function and deriving a policy from it. This approach naturally handles continuous action spaces, learns stochastic policies, and has produced some of the most impressive RL results, including OpenAI's hand-manipulation and Dota 2 agents.</p>
+
+      <h2 id="why-policy-gradients">Why Policy Gradients?</h2>
+      <p>Value-based methods like Q-learning have fundamental limitations. First, they require a <strong>max</strong> operation over actions, which is intractable in continuous action spaces — you cannot evaluate Q(s, a) for every possible torque applied to a robotic joint. Second, the optimal policy can be <strong>stochastic</strong> in partially observable environments or in games with mixed strategies (rock-paper-scissors). Value-based methods always produce deterministic policies (greedy with respect to Q).</p>
+      <p>Policy gradient methods parameterize the policy directly as π<sub>θ</sub>(a|s), where θ are the parameters of a neural network. The objective is to maximize the expected return J(θ) = E<sub>τ∼π<sub>θ</sub></sub>[R(τ)], where τ = (s₀, a₀, r₁, s₁, …) is a trajectory sampled from the policy. The policy gradient theorem provides the gradient of this objective in a form that can be estimated from experience.</p>
+
+      <div class="diagram"><figure class="diagram__inner"><svg viewBox="0 0 700 160" width="100%" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="30" width="160" height="100" rx="8" fill="#F59E0B" opacity="0.9"/><text x="100" y="70" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">Policy Network</text><text x="100" y="90" text-anchor="middle" fill="#fff" font-size="10">π<sub>θ</sub>(a|s)</text><text x="100" y="108" text-anchor="middle" fill="#fff" font-size="10">Output: action prob</text><path d="M180 80h36" stroke="#6366F1" stroke-width="2" marker-end="url(#pg-arrow)"/><rect x="216" y="35" width="140" height="90" rx="8" fill="#6366F1" opacity="0.9"/><text x="286" y="72" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">Environent</text><text x="286" y="94" text-anchor="middle" fill="#fff" font-size="10">Collect trajectory τ</text><path d="M356 45h36" stroke="#8B5CF6" stroke-width="2" marker-end="url(#pg-arrow)"/><path d="M356 115h36" stroke="#8B5CF6" stroke-width="2" marker-end="url(#pg-arrow)"/><rect x="392" y="10" width="150" height="140" rx="8" fill="#8B5CF6" opacity="0.9"/><text x="467" y="55" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">Compute Gradient</text><text x="467" y="78" text-anchor="middle" fill="#fff" font-size="10">∇<sub>θ</sub> log π<sub>θ</sub>(a|s) · R(τ)</text><text x="467" y="98" text-anchor="middle" fill="#fff" font-size="10">or advantage A(s, a)</text><path d="M542 80h36" stroke="#10B981" stroke-width="2" marker-end="url(#pg-arrow)"/><rect x="578" y="35" width="110" height="90" rx="8" fill="#10B981" opacity="0.9"/><text x="633" y="72" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">Update θ</text><text x="633" y="94" text-anchor="middle" fill="#fff" font-size="10">θ ← θ + α ∇J</text><path d="M633 125v-10" stroke="#10B981" stroke-width="2" stroke-dasharray="4 3"/><text x="320" y="150" text-anchor="middle" fill="#94A3B8" font-size="11">Repeat: sample → compute gradient → update policy</text><defs><marker id="pg-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0l10 5-10 5Z" fill="#6366F1"/></marker></defs></svg><figcaption>The policy gradient loop: the policy generates trajectories, the gradient of expected return is estimated from the collected data, and the policy parameters are updated via gradient ascent.</figcaption></figure></div>
+
+      <h2 id="the-policy-gradient-theorem">The Policy Gradient Theorem</h2>
+      <p>The policy gradient theorem provides an unbiased estimate of the gradient ∇<sub>θ</sub>J(θ):</p>
+      <p><strong>∇<sub>θ</sub>J(θ) = E<sub>τ∼π<sub>θ</sub></sub>[ Σ<sub>t=0</sub><sup>T</sup> ∇<sub>θ</sub> log π<sub>θ</sub>(a<sub>t</sub>|s<sub>t</sub>) · R(τ) ]</strong></p>
+      <p>The intuition: for each trajectory, compute the log-probability of each action under the current policy, multiply by the total return, and average across trajectories. Actions that led to high returns are made more probable; actions that led to low returns are made less probable. The log-probability formulation elegantly handles both discrete and continuous action spaces through the appropriate probability distribution (categorical for discrete, Gaussian for continuous).</p>
+
+      <div class="code-block" data-lang="python"><div class="code-block__header"><span class="code-block__lang">python</span><button class="code-block__copy" type="button">Copy</button></div>
+      <pre><code><span class="kw">import</span> torch
+<span class="kw">import</span> torch.nn <span class="kw">as</span> nn
+<span class="kw">import</span> torch.optim <span class="kw">as</span> optim
+
+<span class="kw">class</span> <span class="fn">REINFORCE</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="nm">self</span>, policy_net, lr=<span class="nb">1e-3</span>, gamma=<span class="nb">0.99</span>):
+        <span class="nm">self</span>.policy = policy_net
+        <span class="nm">self</span>.optim = optim.Adam(<span class="nm">self</span>.policy.parameters(), lr=lr)
+        <span class="nm">self</span>.gamma = gamma
+
+    <span class="kw">def</span> <span class="fn">learn</span>(<span class="nm">self</span>, log_probs, rewards):
+        <span class="cm"># Compute discounted returns</span>
+        returns = []
+        G = <span class="nb">0</span>
+        <span class="kw">for</span> r <span class="kw">in</span> <span class="fn">reversed</span>(rewards):
+            G = r + <span class="nm">self</span>.gamma * G
+            returns.insert(<span class="nb">0</span>, G)
+        returns = torch.tensor(returns)
+
+        <span class="cm"># REINFORCE loss = -Σ log π(a|s) * G</span>
+        loss = -torch.sum(torch.stack(log_probs) * returns)
+        <span class="nm">self</span>.optim.zero_grad()
+        loss.backward()
+        <span class="nm">self</span>.optim.step()</code></pre></div>
+
+      <h2 id="reducing-variance">Reducing Variance with Actor-Critic</h2>
+      <p>The REINFORCE algorithm (the simplest policy gradient method) suffers from high variance because it uses the full trajectory return R(τ) as the credit-assignment signal. A single good action in an otherwise poor trajectory might be incorrectly penalized, and vice versa.</p>
+      <p><strong>Actor-Critic</strong> methods reduce variance by introducing a <strong>critic</strong> — a learned value function V<sub>φ</sub>(s) — that estimates the expected return from each state. The policy gradient then uses the <strong>advantage function</strong> A(s, a) = Q(s, a) - V(s) instead of the raw return. The advantage measures how much better an action is compared to the average action in that state, providing a relative (rather than absolute) signal:</p>
+      <p><strong>∇<sub>θ</sub>J(θ) = E[∇<sub>θ</sub> log π<sub>θ</sub>(a|s) · A(s, a)]</strong></p>
+
+      <div class="code-block" data-lang="python"><div class="code-block__header"><span class="code-block__lang">python</span><button class="code-block__copy" type="button">Copy</button></div>
+      <pre><code><span class="kw">class</span> <span class="fn">ActorCritic</span>(nn.Module):
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="nm">self</span>, n_obs, n_actions):
+        <span class="nb">super</span>().<span class="fn">__init__</span>()
+        <span class="nm">self</span>.shared = nn.Sequential(
+            nn.Linear(n_obs, <span class="nb">128</span>), nn.ReLU(),
+        )
+        <span class="cm"># Actor: policy head</span>
+        <span class="nm">self</span>.actor = nn.Linear(<span class="nb">128</span>, n_actions)
+        <span class="cm"># Critic: value head</span>
+        <span class="nm">self</span>.critic = nn.Linear(<span class="nb">128</span>, <span class="nb">1</span>)
+
+    <span class="kw">def</span> <span class="fn">forward</span>(<span class="nm">self</span>, x):
+        features = <span class="nm">self</span>.shared(x)
+        action_probs = torch.softmax(<span class="nm">self</span>.actor(features), dim=-<span class="nb">1</span>)
+        value = <span class="nm">self</span>.critic(features)
+        <span class="kw">return</span> action_probs, value</code></pre></div>
+
+      <div class="callout callout--tip"><span class="callout__icon">⚡</span><div class="callout__content"><div class="callout__title">A2C vs. A3C</div><div class="callout__body">A2C (Advantage Actor-Critic) is the synchronous version of A3C. Instead of running multiple parallel workers asynchronously, A2C waits for all workers to finish before updating the global network. This is simpler, more GPU-efficient, and often performs comparably or better due to more consistent gradient updates.</div></div></div>
+
+      <h2 id="ppo">Proximal Policy Optimization (PPO)</h2>
+      <p>PPO is the most widely used policy gradient algorithm in modern RL, favored for its simplicity, stability, and strong performance. It addresses the problem of <strong>policy collapse</strong> — a single bad gradient update can destroy the policy's performance because the training data is always generated by the current policy (on-policy learning).</p>
+      <p>PPO clips the policy update to prevent large changes. The clipped surrogate objective is:</p>
+      <p><strong>L<sup>CLIP</sup>(θ) = E[min(r<sub>t</sub>(θ) · A<sub>t</sub>, clip(r<sub>t</sub>(θ), 1-ε, 1+ε) · A<sub>t</sub>)]</strong></p>
+      <p>where r<sub>t</sub>(θ) = π<sub>θ</sub>(a<sub>t</sub>|s<sub>t</sub>) / π<sub>θ<sub>old</sub></sub>(a<sub>t</sub>|s<sub>t</sub>) is the probability ratio. The clip function prevents the ratio from moving outside [1-ε, 1+ε] (typically ε = 0.2), ensuring that each update stays within a trusted region. PPO also typically includes a value function loss and an entropy bonus to encourage exploration.</p>
+
+      <div class="code-block" data-lang="python"><div class="code-block__header"><span class="code-block__lang">python</span><button class="code-block__copy" type="button">Copy</button></div>
+      <pre><code><span class="kw">def</span> <span class="fn">ppo_loss</span>(log_probs, old_log_probs, advantages, clip_eps=<span class="nb">0.2</span>):
+    <span class="cm"># Probability ratio r(θ)</span>
+    ratio = torch.exp(log_probs - old_log_probs)
+
+    <span class="cm"># Clipped and unclipped objectives</span>
+    obj1 = ratio * advantages
+    obj2 = torch.clamp(ratio, <span class="nb">1</span>-clip_eps, <span class="nb">1</span>+clip_eps) * advantages
+
+    <span class="cm"># Use the pessimistic (minimum) bound</span>
+    <span class="kw">return</span> -torch.mean(torch.min(obj1, obj2))</code></pre></div>
+
+      <h2 id="advanced-topics">Advanced Topics in Policy Gradients</h2>
+      <ul>
+        <li><strong>TRPO (Trust Region Policy Optimization)</strong> — The predecessor to PPO that uses a hard constraint on the KL divergence between old and new policies rather than a soft clip. Theoretically elegant but computationally expensive due to the conjugate gradient step.</li>
+        <li><strong>SAC (Soft Actor-Critic)</strong> — Combines off-policy learning (via a replay buffer) with maximum entropy RL. The policy is trained to maximize both expected return and entropy, leading to better exploration and robustness. SAC is the state-of-the-art for continuous control tasks.</li>
+        <li><strong>GAE (Generalized Advantage Estimation)</strong> — A technique that trades off bias and variance in advantage estimation by using a weighted average of n-step returns. The parameter λ controls this trade-off (λ=0 gives high bias, low variance; λ=1 gives low bias, high variance).</li>
+      </ul>
+
+      <div class="callout callout--note"><span class="callout__icon">📌</span><div class="callout__content"><div class="callout__title">On-Policy vs. Off-Policy</div><div class="callout__body">REINFORCE, A2C, and PPO are <strong>on-policy</strong> — they require fresh data from the current policy for each gradient update, making them sample-inefficient. SAC and DDPG are <strong>off-policy</strong> — they can reuse past data via a replay buffer. On-policy methods are more stable and have better convergence guarantees; off-policy methods are more sample-efficient. Choose based on whether you have a simulator (use on-policy) or limited real-world interaction (use off-policy).</div></div></div>
+
+      <h2 id="summary">Summary</h2>
+      <ul>
+        <li>Policy gradient methods directly optimize the policy using ∇<sub>θ</sub>J(θ) = E[∇<sub>θ</sub> log π<sub>θ</sub>(a|s) · R(τ)].</li>
+        <li>REINFORCE is the simplest policy gradient but suffers from high variance.</li>
+        <li>Actor-critic methods reduce variance by using a learned value function (critic) to compute advantages.</li>
+        <li>PPO clips policy updates for stable, trustworthy gradient steps and is the most popular on-policy algorithm.</li>
+        <li>SAC combines maximum entropy RL with off-policy learning for state-of-the-art continuous control.</li>
+      </ul>
+
+      <div style="display:flex;align-items:center;gap:var(--space-4);margin-top:var(--space-10);padding:var(--space-5) var(--space-6);background:var(--color-bg-surface);border:1px solid var(--color-border);border-radius:var(--radius-xl);">
+        <button id="mark-complete-btn" class="btn btn--ghost" aria-pressed="false" type="button"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M5 8l2.5 2.5 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="btn-label">Mark Complete</span></button>
+        <a href="../../quiz.html?quiz=policy-gradient-quiz" class="btn btn--primary">Take the Quiz →</a>
+      </div>
+      <nav class="lesson-nav" aria-label="Lesson navigation">
+        <a href="q-learning.html" class="lesson-nav__btn lesson-nav__btn--prev"><span class="lesson-nav__dir"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4l-4 4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Previous</span><span class="lesson-nav__title">Q-Learning & Deep Q-Networks</span></a>
+        <a href="../../catalog.html?domain=reinforcement-learning" class="lesson-nav__btn lesson-nav__btn--next"><span class="lesson-nav__dir">Next <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lesson-nav__title">All Reinforcement Learning Lessons</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail" id="toc-rail"></aside>
+  </div>
+  <footer class="footer" role="contentinfo"><div class="footer__bottom" style="max-width:var(--page-max);margin:0 auto;padding:var(--space-6) var(--space-8);"><span>© 2026 AI Learning Hub</span><span style="display:flex;gap:16px;"><a href="../../catalog.html" class="footer__link">Catalog</a><a href="../../glossary.html" class="footer__link">Glossary</a></span></div></footer>
+  <script type="module" src="../../assets/js/main.js"></script>
+</body>
+</html>

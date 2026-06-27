@@ -1,0 +1,179 @@
+{
+  "quizzes": {
+    "module-9-quiz": {
+      "title": "Module 9: Attention Mechanisms & Transformers",
+      "questions": [
+        {
+          "question": "What primary problem with traditional sequence-to-sequence models did the attention mechanism solve?",
+          "options": [
+            "The inability to use word embeddings",
+            "The information bottleneck of a fixed-length context vector",
+            "The exploding gradient problem in CNNs",
+            "The slow inference speed of autoregressive generation"
+          ],
+          "answer": 1,
+          "explanation": "In early Seq2Seq models, the entire input sequence had to be compressed into a single fixed-length vector (the bottleneck), causing performance to drop on long sentences. Attention solves this by allowing the decoder to 'look back' at all encoder states."
+        },
+        {
+          "question": "In the self-attention mechanism, the output for a given token is a weighted sum of which vectors?",
+          "options": [
+            "Query vectors",
+            "Key vectors",
+            "Value vectors",
+            "Positional vectors"
+          ],
+          "answer": 2,
+          "explanation": "The attention scores (weights) are calculated by taking the dot product of Queries and Keys, applying softmax, and then using these weights to sum the Value vectors."
+        },
+        {
+          "question": "Why is the dot product of Query and Key scaled by the inverse square root of their dimension (d_k) in Transformers?",
+          "options": [
+            "To reduce memory consumption",
+            "To prevent the softmax gradients from vanishing",
+            "To introduce non-linearity",
+            "To ensure the attention weights sum to 1"
+          ],
+          "answer": 1,
+          "explanation": "Without scaling, the dot products can grow very large in high dimensions, pushing the softmax function into regions with extremely small gradients, which stalls learning."
+        },
+        {
+          "question": "What is the purpose of Positional Encoding in the Transformer architecture?",
+          "options": [
+            "To calculate the attention weights faster",
+            "To inject sequence order information since the model processes tokens in parallel",
+            "To normalize the outputs of the self-attention layer",
+            "To reduce the vocabulary size"
+          ],
+          "answer": 1,
+          "explanation": "Unlike RNNs, Transformers process all tokens simultaneously. Positional encoding adds unique patterns to the input embeddings so the model knows the relative and absolute positions of the tokens."
+        },
+        {
+          "question": "In the Transformer Decoder, why is 'masked' self-attention used?",
+          "options": [
+            "To prevent the model from 'cheating' by looking at future tokens during training",
+            "To hide padded tokens so they don't affect the calculation",
+            "To compress the representations",
+            "To drop out random neurons and prevent overfitting"
+          ],
+          "answer": 0,
+          "explanation": "During training, the decoder predicts the next token. Masking ensures that when predicting token i, the self-attention can only attend to positions 1 through i, not i+1 and beyond."
+        },
+        {
+          "question": "What does Multi-Head Attention allow the Transformer to do?",
+          "options": [
+            "Process images and text simultaneously",
+            "Jointly attend to information from different representation subspaces at different positions",
+            "Generate multiple distinct sentences at once",
+            "Train on multiple GPUs"
+          ],
+          "answer": 1,
+          "explanation": "By splitting the attention mechanism into multiple 'heads', the model can focus on different types of relationships (e.g., subject-verb, adjective-noun) in parallel."
+        },
+        {
+          "question": "In the Encoder-Decoder cross-attention layer, where do the Queries, Keys, and Values come from?",
+          "options": [
+            "Q, K, and V all come from the Decoder",
+            "Q, K, and V all come from the Encoder",
+            "Q comes from the Decoder; K and V come from the Encoder",
+            "Q comes from the Encoder; K and V come from the Decoder"
+          ],
+          "answer": 2,
+          "explanation": "In cross-attention, the Decoder uses its current state as the Query to search against the Keys and Values produced by the final layer of the Encoder."
+        },
+        {
+          "question": "Which component immediately follows the self-attention sub-layer in a standard Transformer block?",
+          "options": [
+            "Softmax activation",
+            "A Position-wise Feed-Forward Network",
+            "Another self-attention layer",
+            "The output embedding layer"
+          ],
+          "answer": 1,
+          "explanation": "A standard Transformer block (both encoder and decoder) consists of a self-attention sub-layer followed by a position-wise Feed-Forward Network (FFN), with residual connections and layer normalization around both."
+        }
+      ]
+    },
+    "module-10-quiz": {
+      "title": "Module 10: Natural Language Processing",
+      "questions": [
+        {
+          "question": "What is the primary advantage of subword tokenization algorithms like Byte-Pair Encoding (BPE) over word-level tokenization?",
+          "options": [
+            "They are computationally much faster",
+            "They completely eliminate the need for word embeddings",
+            "They balance vocabulary size while handling out-of-vocabulary (OOV) words by breaking them into known subwords",
+            "They automatically correct spelling errors"
+          ],
+          "answer": 2,
+          "explanation": "Word-level models struggle with rare words or typos (mapping them to an <UNK> token). Subword models like BPE split unknown words into known smaller pieces, effectively solving the OOV problem."
+        },
+        {
+          "question": "In algorithms like Word2Vec, what underlying linguistic hypothesis is leveraged to create word embeddings?",
+          "options": [
+            "The Chomsky Hierarchy",
+            "The Distributional Hypothesis (words appearing in similar contexts have similar meanings)",
+            "The Universal Grammar Hypothesis",
+            "The Sapir-Whorf Hypothesis"
+          ],
+          "answer": 1,
+          "explanation": "Word2Vec relies on the idea that 'you shall know a word by the company it keeps.' Models are trained to predict a word given its context (CBOW) or the context given a word (Skip-gram)."
+        },
+        {
+          "question": "How does BERT's pre-training differ fundamentally from early GPT models?",
+          "options": [
+            "BERT is much smaller than GPT",
+            "BERT uses an Encoder-only architecture trained bidirectionally using Masked Language Modeling",
+            "BERT is trained to generate the next word in a sequence",
+            "BERT does not use attention mechanisms"
+          ],
+          "answer": 1,
+          "explanation": "BERT (Bidirectional Encoder Representations from Transformers) reads the entire sequence at once (bidirectional context) and tries to predict masked words, whereas GPT models read left-to-right to predict the next word."
+        },
+        {
+          "question": "A model trained to categorize customer reviews into 'Positive', 'Negative', or 'Neutral' is performing what specific NLP task?",
+          "options": [
+            "Named Entity Recognition",
+            "Text Summarization",
+            "Sentiment Analysis",
+            "Machine Translation"
+          ],
+          "answer": 2,
+          "explanation": "Sentiment analysis (or opinion mining) is the classification of text based on its emotional tone or polarity."
+        },
+        {
+          "question": "Which metric is most commonly used to evaluate Text Summarization and Machine Translation tasks by measuring n-gram overlap?",
+          "options": [
+            "Accuracy",
+            "F1-Score",
+            "ROUGE / BLEU",
+            "Area Under the ROC Curve (AUC)"
+          ],
+          "answer": 2,
+          "explanation": "ROUGE (Recall-Oriented Understudy for Gisting Evaluation) and BLEU evaluate generation tasks by comparing the model's output to human-written reference summaries/translations based on overlapping word sequences."
+        },
+        {
+          "question": "In Named Entity Recognition (NER), the BIO tagging format is often used. What does BIO stand for?",
+          "options": [
+            "Binary, Integer, Object",
+            "Begin, Inside, Outside",
+            "Before, In-between, Over",
+            "Basic, Intermediate, Overall"
+          ],
+          "answer": 1,
+          "explanation": "BIO (Begin, Inside, Outside) tagging is used to mark the boundaries of entities. 'B' marks the first token of an entity, 'I' marks subsequent tokens of the same entity, and 'O' marks non-entity tokens."
+        },
+        {
+          "question": "What is 'Zero-Shot Learning' in the context of Large Language Models (LLMs)?",
+          "options": [
+            "Training a model with zero epochs",
+            "The model's ability to perform a task it has never explicitly been trained for, given only a prompt description",
+            "A training technique that sets all initial weights to zero",
+            "A method to compress models to zero-byte sizes"
+          ],
+          "answer": 1,
+          "explanation": "Modern LLMs have learned such robust general representations during pre-training that they can execute new tasks (like translation or summarization) simply by being prompted to do so, without any task-specific fine-tuning examples."
+        }
+      ]
+    }
+  }
+}

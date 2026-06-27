@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Object Detection — AI Learning Hub</title>
+  <meta name="description" content="Explore modern object detection architectures: R-CNN, YOLO, SSD, and RetinaNet. Learn about anchor boxes, IoU, NMS, and how models localize and classify objects in images."/>
+  <script>(function(){var s=localStorage.getItem('ai-hub-theme');var m=window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',s?JSON.parse(s):(m?'dark':'light'));})();</script>
+    <link rel="stylesheet" href="../../assets/css/tokens.css"/>
+  <link rel="stylesheet" href="../../assets/css/reset.css"/>
+  <link rel="stylesheet" href="../../assets/css/typography.css"/>
+  <link rel="stylesheet" href="../../assets/css/layout.css"/>
+  <link rel="stylesheet" href="../../assets/css/components.css"/>
+  <link rel="stylesheet" href="../../assets/css/animations.css"/>
+  <link rel="stylesheet" href="../../assets/css/themes.css"/>
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/logo.svg"/>
+</head>
+<body data-page="lesson" data-domain="computer-vision" data-lesson="object-detection">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <nav class="nav" role="navigation" aria-label="Main navigation"><div class="nav__inner"><a href="../../index.html" class="nav__brand"><img src="../../assets/images/logo.svg" alt="" class="nav__logo-img" width="32" height="32"/><span class="nav__brand-name">AI Learning Hub</span></a><div class="nav__links" role="list"><a href="../../catalog.html" class="nav__link">Catalog</a><a href="../../catalog.html" class="nav__link">Learning Paths</a><a href="../../glossary.html" class="nav__link">Glossary</a><a href="../../resources.html" class="nav__link">Resources</a></div><div class="nav__actions"><button class="btn-search" data-search-open aria-label="Search"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Search…<span class="kbd">Ctrl K</span></button><button class="btn-icon" id="theme-toggle" aria-label="Switch to light mode"><svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button class="nav__hamburger btn-icon" aria-label="Open navigation menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div></div></nav>
+  <div id="drawer-overlay" class="drawer-overlay"></div>
+  <div id="drawer" class="drawer" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;"><a href="../../index.html" class="nav__brand"><img src="../../assets/images/logo.svg" alt="" width="28" height="28"/><span class="nav__brand-name" style="font-size:.9rem;">AI Learning Hub</span></a><button id="drawer-close" class="btn-icon" aria-label="Close menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><nav style="display:flex;flex-direction:column;gap:4px;margin-bottom:24px;"><a href="../../index.html" class="sidebar-link">🏠 Home</a><a href="../../catalog.html" class="sidebar-link">📚 Catalog</a><a href="../../catalog.html" class="sidebar-link">🗺️ Learning Paths</a><a href="../../glossary.html" class="sidebar-link">📝 Glossary</a><a href="../../resources.html" class="sidebar-link">📁 Resources</a></nav><div id="drawer-nav"></div></div>
+  <div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-hidden="true"><div id="search-backdrop" class="search-modal__backdrop"></div><div class="search-modal__box"><div class="search-modal__input-wrap"><svg class="search-modal__icon" width="18" height="18" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input id="search-input" class="search-modal__input" type="search" placeholder="Search…" autocomplete="off" aria-label="Search input" role="combobox" aria-expanded="false" aria-controls="search-results"/><button id="search-close" class="search-modal__esc">Esc</button></div><div id="search-results" class="search-results" role="listbox"></div><div class="search-footer"><span>↑↓ Navigate</span><span>↵ Select</span><span>Esc Close</span></div></div></div>
+
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main-content lesson-article" id="main-content" role="main">
+      <nav class="breadcrumb"><a href="../../index.html">Home</a><span class="breadcrumb__sep">/</span><a href="../../catalog.html?domain=computer-vision">Computer Vision</a><span class="breadcrumb__sep">/</span><span class="breadcrumb__current">Object Detection</span></nav>
+      <header class="lesson-header">
+        <div class="lesson-header__badges"><span class="badge badge--cv">Computer Vision</span><span class="badge badge--intermediate">Intermediate</span></div>
+        <h1>Object Detection</h1>
+        <div class="lesson-meta"><span class="lesson-meta__item"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v3.5l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 16 min read</span><span>📖 Lesson 2 of 3</span></div>
+      </header>
+
+      <p class="lead">Object detection is the computer vision task of localizing and classifying objects within an image. Unlike image classification — which assigns a single label to an entire image — detection produces multiple bounding boxes with associated class labels, enabling models to understand complex visual scenes.</p>
+
+      <h2 id="problem-formulation">Problem Formulation</h2>
+      <p>Object detection requires solving two sub-problems simultaneously: <strong>localization</strong> (where is the object?) and <strong>classification</strong> (what is the object?). The output is a set of detections, each containing:</p>
+      <ul>
+        <li>A <strong>bounding box</strong> — typically defined by (x, y, width, height) or (x₁, y₁, x₂, y₂) in pixel coordinates.</li>
+        <li>A <strong>class label</strong> — the category of the detected object (person, car, dog, etc.).</li>
+        <li>A <strong>confidence score</strong> — the model's estimate that the box contains the predicted class (between 0 and 1).</li>
+      </ul>
+      <p>Modern detectors output hundreds or thousands of candidate boxes per image, then use post-processing to filter down to the final set. The core challenge is balancing accuracy, speed, and the ability to detect objects at multiple scales.</p>
+
+      <div class="diagram"><figure class="diagram__inner"><svg viewBox="0 0 720 180" width="100%" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="40" width="120" height="100" rx="8" fill="#10B981" opacity="0.9"/><text x="70" y="80" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">Input Image</text><text x="70" y="100" text-anchor="middle" fill="#fff" font-size="10">(H, W, 3)</text><path d="M130 90h36" stroke="#6366F1" stroke-width="2" marker-end="url(#od-arrow)"/><rect x="166" y="25" width="130" height="130" rx="8" fill="#6366F1" opacity="0.9"/><text x="231" y="80" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">Backbone</text><text x="231" y="100" text-anchor="middle" fill="#fff" font-size="10">CNN / Transformer</text><text x="231" y="120" text-anchor="middle" fill="#fff" font-size="10">Feature Extractor</text><path d="M296 90h36" stroke="#8B5CF6" stroke-width="2" marker-end="url(#od-arrow)"/><rect x="332" y="25" width="140" height="130" rx="8" fill="#8B5CF6" opacity="0.9"/><text x="402" y="70" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">Detection Head</text><text x="402" y="92" text-anchor="middle" fill="#fff" font-size="10">Classification +</text><text x="402" y="108" text-anchor="middle" fill="#fff" font-size="10">Bounding Box</text><text x="402" y="124" text-anchor="middle" fill="#fff" font-size="10">Regression</text><path d="M472 90h36" stroke="#F59E0B" stroke-width="2" marker-end="url(#od-arrow)"/><rect x="508" y="40" width="200" height="100" rx="8" fill="#F59E0B" opacity="0.9"/><text x="608" y="75" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">Post-Processing</text><text x="608" y="95" text-anchor="middle" fill="#fff" font-size="10">NMS + Score Filtering</text><text x="608" y="115" text-anchor="middle" fill="#fff" font-size="10">→ Final Detections</text><defs><marker id="od-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0l10 5-10 5Z" fill="#6366F1"/></marker></defs></svg><figcaption>The high-level object detection pipeline: a backbone extracts features, a detection head predicts boxes and classes, and post-processing yields the final detections.</figcaption></figure></div>
+
+      <h2 id="evaluation-metrics">Evaluation Metrics</h2>
+      <p>Object detection models are evaluated using <strong>Intersection over Union (IoU)</strong> and <strong>mean Average Precision (mAP)</strong>:</p>
+      <p><strong>IoU</strong> measures the overlap between a predicted bounding box and the ground-truth box: IoU = Area of Overlap / Area of Union. A detection is considered a true positive if its IoU with a ground-truth box exceeds a threshold (commonly 0.5 or 0.75).</p>
+      <p><strong>mAP</strong> is the primary benchmark metric. It computes the area under the precision-recall curve for each class, then averages across all classes. The COCO evaluation protocol reports mAP at IoU thresholds from 0.50 to 0.95 in steps of 0.05, providing a comprehensive view of detection quality across strictness levels.</p>
+
+      <div class="callout callout--note"><span class="callout__icon">📐</span><div class="callout__content"><div class="callout__title">IoU Interpretation</div><div class="callout__body">IoU ≥ 0.5 is the standard threshold for a "correct" detection in PASCAL VOC. COCO uses the stricter average over IoU ∈ [0.5, 0.95], which penalizes imprecise boxes. A model scoring 0.40 mAP on COCO is considered strong; 0.50+ is state-of-the-art.</div></div></div>
+
+      <h2 id="two-stage-detectors">Two-Stage Detectors: R-CNN Family</h2>
+      <p>Two-stage detectors first propose candidate regions, then classify each region. The R-CNN family pioneered this approach:</p>
+      <ul>
+        <li><strong>R-CNN</strong> — Uses selective search to generate ~2000 region proposals, warps each to a fixed size, runs a CNN on each region independently, then classifies with an SVM. Extremely slow (~47s per image) because each region is processed separately.</li>
+        <li><strong>Fast R-CNN</strong> — Runs the CNN once on the entire image, then uses <strong>RoI Pooling</strong> to extract fixed-size feature maps for each region proposal. Single-stage training with a multi-task loss (classification + box regression). ~146× faster than R-CNN.</li>
+        <li><strong>Faster R-CNN</strong> — Replaces selective search with a <strong>Region Proposal Network (RPN)</strong> that shares convolutional features with the detection network. The RPN predicts objectness scores and box refinements at each location, making the entire pipeline end-to-end trainable at ~7 FPS.</li>
+      </ul>
+
+      <div class="code-block" data-lang="python"><div class="code-block__header"><span class="code-block__lang">python</span><button class="code-block__copy" type="button">Copy</button></div>
+      <pre><code><span class="kw">import</span> torch
+<span class="kw">import</span> torchvision
+<span class="kw">from</span> torchvision.models.detection <span class="kw">import</span> fasterrcnn_resnet50_fpn
+
+<span class="cm"># Load a pre-trained Faster R-CNN model</span>
+model = fasterrcnn_resnet50_fpn(pretrained=<span class="nb">True</span>)
+model.<span class="fn">eval</span>()
+
+image = torch.randn(<span class="nb">1</span>, <span class="nb">3</span>, <span class="nb">800</span>, <span class="nb">800</span>)
+<span class="kw">with</span> torch.no_grad():
+    predictions = model(image)
+
+<span class="cm"># predictions[0] dict with 'boxes', 'labels', 'scores'</span>
+boxes = predictions[<span class="nb">0</span>][<span class="st">'boxes'</span>]</code></pre></div>
+
+      <h2 id="single-stage-detectors">Single-Stage Detectors: YOLO and SSD</h2>
+      <p>Single-stage detectors eliminate the region proposal step, predicting boxes and class probabilities directly from grid cells in a single forward pass. This makes them significantly faster than two-stage counterparts, ideal for real-time applications.</p>
+      <p><strong>YOLO (You Only Look Once)</strong> divides the image into an S×S grid. Each grid cell predicts B bounding boxes (with confidence scores) and C class probabilities. Early versions struggled with small objects, but YOLOv3 introduced multi-scale predictions over three feature maps, dramatically improving performance. YOLOv5 and later versions incorporate anchor boxes, mosaic augmentation, and CSPNet backbones for state-of-the-art speed-accuracy trade-offs.</p>
+      <p><strong>SSD (Single Shot MultiBox Detector)</strong> uses a feed-forward CNN to produce fixed-size collections of bounding boxes over multiple feature layers with different scales. Each feature map location predicts offsets to default anchor boxes. SSD matches YOLO's speed while approaching Faster R-CNN's accuracy, especially on small objects, due to its multi-scale feature pyramid approach.</p>
+
+      <div class="code-block" data-lang="python"><div class="code-block__header"><span class="code-block__lang">python</span><button class="code-block__copy" type="button">Copy</button></div>
+      <pre><code><span class="kw">from</span> ultralytics <span class="kw">import</span> YOLO
+
+<span class="cm"># Load a pre-trained YOLOv8 model</span>
+model = YOLO(<span class="st">'yolov8n.pt'</span>)
+
+<span class="cm"># Run inference on an image</span>
+results = model(<span class="st">'image.jpg'</span>)
+
+<span class="cm"># Access detections</span>
+<span class="kw">for</span> r <span class="kw">in</span> results:
+    boxes = r.boxes  <span class="cm"># xyxy format</span>
+    <span class="kw">for</span> box <span class="kw">in</span> boxes:
+        cls, conf, xyxy = box.cls, box.conf, box.xyxy
+        <span class="fn">print</span>(<span class="st">f"Class {int(cls)}: {float(conf):.2f}"</span>)</code></pre></div>
+
+      <div class="callout callout--tip"><span class="callout__icon">⚡</span><div class="callout__content"><div class="callout__title">Real-Time Detection</div><div class="callout__body">YOLOv8n achieves over 80 FPS on a modern GPU while maintaining competitive accuracy. For edge deployment on devices like the Raspberry Pi or Jetson Nano, consider YOLOv8nano (n) or YOLOv8tiny (t) variants with fewer parameters and quantized weights.</div></div></div>
+
+      <h2 id="anchor-boxes-and-nms">Anchor Boxes and Non-Maximum Suppression</h2>
+      <p><strong>Anchor boxes</strong> are pre-defined bounding boxes of various scales and aspect ratios placed at each grid location. Rather than predicting absolute coordinates, the model predicts offsets relative to these anchors. This simplifies the learning problem — the model learns to refine existing boxes rather than predicting from scratch. Typical anchor scales: (0.75, 1.0, 1.33) × (0.5, 1.0, 2.0) aspect ratios.</p>
+      <p><strong>Non-Maximum Suppression (NMS)</strong> is the final post-processing step that eliminates duplicate detections. It works greedily: (1) select the box with the highest confidence score, (2) remove all other boxes with IoU above a threshold (e.g., 0.5) that share the same class, (3) repeat until no boxes remain. The result is a clean set of non-overlapping detections.</p>
+
+      <div class="code-block" data-lang="python"><div class="code-block__header"><span class="code-block__lang">python</span><button class="code-block__copy" type="button">Copy</button></div>
+      <pre><code><span class="kw">import</span> torch
+<span class="kw">from</span> torchvision.ops <span class="kw">import</span> nms
+
+<span class="cm"># Example boxes, scores, and a confidence threshold</span>
+boxes  = torch.tensor([[<span class="nb">10</span>, <span class="nb">20</span>, <span class="nb">100</span>, <span class="nb">120</span>],
+                       [<span class="nb">12</span>, <span class="nb">22</span>, <span class="nb">98</span>,  <span class="nb">118</span>],
+                       [<span class="nb">200</span>, <span class="nb">50</span>, <span class="nb">280</span>, <span class="nb">150</span>]])
+scores = torch.tensor([<span class="nb">0.95</span>, <span class="nb">0.85</span>, <span class="nb">0.90</span>])
+
+<span class="cm"># Apply NMS with IoU threshold of 0.5</span>
+keep = nms(boxes, scores, iou_threshold=<span class="nb">0.5</span>)
+
+<span class="fn">print</span>(keep)  <span class="cm"># Indices of kept boxes</span></code></pre></div>
+
+      <div class="callout callout--caution"><span class="callout__icon">🔴</span><div class="callout__content"><div class="callout__title">NMS Limitations</div><div class="callout__body">NMS is sensitive to its IoU threshold — too low and you miss overlapping objects (e.g., a crowd of people); too high and you get false duplicates. Soft-NMS and IoU-aware NMS are alternatives that decay, rather than suppress, overlapping box scores. For crowded scenes, consider NMS-free approaches like CenterNet or DETR.</div></div></div>
+
+      <h2 id="summary">Summary</h2>
+      <ul>
+        <li>Object detection solves localization and classification simultaneously, outputting bounding boxes with class labels and confidence scores.</li>
+        <li>Two-stage detectors (Faster R-CNN) propose regions then classify them; they excel at accuracy but are slower.</li>
+        <li>Single-stage detectors (YOLO, SSD) predict boxes and classes in one pass; they excel at speed and are ideal for real-time applications.</li>
+        <li>Anchor boxes provide a prior for box prediction; NMS post-processing removes duplicate detections.</li>
+        <li>mAP is the standard evaluation metric, with COCO mAP averaging over IoU thresholds from 0.50 to 0.95.</li>
+      </ul>
+
+      <div style="display:flex;align-items:center;gap:var(--space-4);margin-top:var(--space-10);padding:var(--space-5) var(--space-6);background:var(--color-bg-surface);border:1px solid var(--color-border);border-radius:var(--radius-xl);">
+        <button id="mark-complete-btn" class="btn btn--ghost" aria-pressed="false" type="button"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M5 8l2.5 2.5 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="btn-label">Mark Complete</span></button>
+        <a href="../../quiz.html?quiz=object-detection-quiz" class="btn btn--primary">Take the Quiz →</a>
+      </div>
+      <nav class="lesson-nav" aria-label="Lesson navigation">
+        <a href="image-fundamentals.html" class="lesson-nav__btn lesson-nav__btn--prev"><span class="lesson-nav__dir"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4l-4 4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Previous</span><span class="lesson-nav__title">Image Fundamentals</span></a>
+        <a href="image-segmentation.html" class="lesson-nav__btn lesson-nav__btn--next"><span class="lesson-nav__dir">Next <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lesson-nav__title">Image Segmentation</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail" id="toc-rail"></aside>
+  </div>
+  <footer class="footer" role="contentinfo"><div class="footer__bottom" style="max-width:var(--page-max);margin:0 auto;padding:var(--space-6) var(--space-8);"><span>© 2026 AI Learning Hub</span><span style="display:flex;gap:16px;"><a href="../../catalog.html" class="footer__link">Catalog</a><a href="../../glossary.html" class="footer__link">Glossary</a></span></div></footer>
+  <script type="module" src="../../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+{
+  "resources": [
+    {
+      "title": "Attention Is All You Need",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "type": "paper",
+      "category": "Transformer",
+      "authors": "Ashish Vaswani et al.",
+      "year": 2017,
+      "description": "The seminal paper that introduced the Transformer architecture, dispensing with recurrence and relying entirely on attention mechanisms."
+    },
+    {
+      "title": "BERT: Pre-training of Deep Bidirectional Transformers",
+      "url": "https://arxiv.org/abs/1810.04805",
+      "type": "paper",
+      "category": "NLP",
+      "authors": "Jacob Devlin et al.",
+      "year": 2018,
+      "description": "Introduces BERT, an encoder-only model that achieved state-of-the-art results on 11 NLP tasks using bidirectional pre-training via Masked Language Modeling."
+    },
+    {
+      "title": "Language Models are Few-Shot Learners (GPT-3)",
+      "url": "https://arxiv.org/abs/2005.14165",
+      "type": "paper",
+      "category": "NLP",
+      "authors": "Tom B. Brown et al.",
+      "year": 2020,
+      "description": "The GPT-3 paper demonstrating that scaling up language models significantly improves task-agnostic, few-shot performance without gradient updates."
+    },
+    {
+      "title": "Efficient Estimation of Word Representations in Vector Space",
+      "url": "https://arxiv.org/abs/1301.3781",
+      "type": "paper",
+      "category": "NLP",
+      "authors": "Tomas Mikolov et al.",
+      "year": 2013,
+      "description": "The original Word2Vec paper, proposing the Continuous Bag-of-Words (CBOW) and Skip-gram architectures for computing continuous vector representations of words."
+    },
+    {
+      "title": "Neural Machine Translation by Jointly Learning to Align and Translate",
+      "url": "https://arxiv.org/abs/1409.0473",
+      "type": "paper",
+      "category": "Attention",
+      "authors": "Dzmitry Bahdanau et al.",
+      "year": 2014,
+      "description": "Introduces the concept of attention to solve the bottleneck problem in sequence-to-sequence models."
+    },
+    {
+      "title": "Hugging Face Transformers Course",
+      "url": "https://huggingface.co/course/chapter1/1",
+      "type": "course",
+      "category": "NLP",
+      "authors": "Hugging Face",
+      "year": 2024,
+      "description": "A comprehensive, practical course on using the Transformers library for NLP, covering both theory and implementation."
+    },
+    {
+      "title": "Hugging Face Transformers Library",
+      "url": "https://huggingface.co/docs/transformers/index",
+      "type": "tool",
+      "category": "NLP",
+      "authors": "Hugging Face",
+      "year": 2024,
+      "description": "The standard open-source library for accessing, fine-tuning, and deploying state-of-the-art Transformer models (PyTorch and TensorFlow)."
+    },
+    {
+      "title": "spaCy",
+      "url": "https://spacy.io/",
+      "type": "tool",
+      "category": "NLP",
+      "authors": "Explosion AI",
+      "year": 2024,
+      "description": "Industrial-strength Natural Language Processing in Python. Fast, efficient, and perfect for production pipelines (Tokenization, NER, POS tagging)."
+    },
+    {
+      "title": "Transformer Architecture Cheat Sheet",
+      "url": "https://github.com/dformoso/machine-learning-mindmaps",
+      "type": "cheatsheet",
+      "category": "Transformer",
+      "authors": "Community",
+      "year": 2023,
+      "description": "A visual guide to the components, dimensions, and equations underlying the Transformer architecture."
+    }
+  ]
+}

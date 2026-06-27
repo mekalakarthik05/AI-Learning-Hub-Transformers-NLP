@@ -1,0 +1,137 @@
+/* ============================================================
+   animations.css — AI Learning Hub
+   Keyframes, transitions, scroll reveals, micro-interactions
+   ============================================================ */
+
+/* ── Keyframe Definitions ── */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in-down {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 12px rgba(99,102,241,0.15); }
+  50%       { box-shadow: 0 0 24px rgba(99,102,241,0.35); }
+}
+
+@keyframes progress-fill {
+  from { width: 0; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes dots {
+  0%, 80%, 100% { transform: scale(0); opacity: 0; }
+  40%           { transform: scale(1); opacity: 1; }
+}
+
+/* ── Animation Utility Classes ── */
+.animate-fade-in     { animation: fade-in     0.3s ease both; }
+.animate-fade-in-up  { animation: fade-in-up  0.4s ease both; }
+.animate-scale-in    { animation: scale-in    0.3s ease both; }
+
+/* Staggered children */
+.stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-children > *:nth-child(2) { animation-delay: 80ms; }
+.stagger-children > *:nth-child(3) { animation-delay: 160ms; }
+.stagger-children > *:nth-child(4) { animation-delay: 240ms; }
+.stagger-children > *:nth-child(5) { animation-delay: 320ms; }
+.stagger-children > *:nth-child(6) { animation-delay: 400ms; }
+.stagger-children > *:nth-child(n+7) { animation-delay: 480ms; }
+
+/* ── Scroll Reveal ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Spinner ── */
+.spinner {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--color-border);
+  border-top-color: var(--color-brand-500);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+/* ── Nav link underline animation ── */
+.nav__link::after {
+  content: '';
+  display: block;
+  height: 2px;
+  background: var(--color-brand-500);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform var(--transition-base);
+  margin-top: 2px;
+  border-radius: var(--radius-full);
+}
+
+.nav__link:hover::after,
+.nav__link.is-active::after {
+  transform: scaleX(1);
+}
+
+/* ── Button press ── */
+.btn:active { transform: translateY(0) scale(0.98); }
+
+/* ── Quiz option pulse on select ── */
+.quiz-option.is-selected {
+  animation: pulse-glow 1s ease-out;
+}
+
+/* ── Progress bar fill animation ── */
+.progress-bar__fill {
+  animation: progress-fill 0.8s ease-out both;
+}
+
+/* ── Search modal entrance ── */
+.search-modal.is-open .search-modal__box {
+  animation: fade-in-down 0.2s ease both;
+}
+
+/* ── Drawer slide ── */
+.drawer { transition: transform var(--transition-smooth); }
+
+/* ── ToC active indicator ── */
+.toc-link.is-active {
+  transition: all var(--transition-base);
+}
+
+/* ── Glossary card expand ── */
+.glossary-card__body {
+  animation: fade-in 0.2s ease both;
+}
+
+/* ── Score circle conic gradient animation ── */
+.quiz-score-circle {
+  animation: scale-in 0.5s var(--transition-spring) both;
+}
+
+

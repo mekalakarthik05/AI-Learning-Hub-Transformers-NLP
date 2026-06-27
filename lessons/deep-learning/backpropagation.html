@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Backpropagation & Gradient Descent — AI Learning Hub</title>
+  <meta name="description" content="Master backpropagation and gradient descent — the algorithms that train neural networks. Understand the chain rule, loss landscapes, optimizers, and learning rate schedules."/>
+  <script>(function(){var s=localStorage.getItem('ai-hub-theme');var m=window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',s?JSON.parse(s):(m?'dark':'light'));})();</script>
+    <link rel="stylesheet" href="../../assets/css/tokens.css"/>
+  <link rel="stylesheet" href="../../assets/css/reset.css"/>
+  <link rel="stylesheet" href="../../assets/css/typography.css"/>
+  <link rel="stylesheet" href="../../assets/css/layout.css"/>
+  <link rel="stylesheet" href="../../assets/css/components.css"/>
+  <link rel="stylesheet" href="../../assets/css/animations.css"/>
+  <link rel="stylesheet" href="../../assets/css/themes.css"/>
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/logo.svg"/>
+</head>
+<body data-page="lesson" data-domain="deep-learning" data-lesson="backpropagation">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <nav class="nav" role="navigation" aria-label="Main navigation"><div class="nav__inner"><a href="../../index.html" class="nav__brand"><img src="../../assets/images/logo.svg" alt="" class="nav__logo-img" width="32" height="32"/><span class="nav__brand-name">AI Learning Hub</span></a><div class="nav__links" role="list"><a href="../../catalog.html" class="nav__link">Catalog</a><a href="../../catalog.html" class="nav__link">Learning Paths</a><a href="../../glossary.html" class="nav__link">Glossary</a><a href="../../resources.html" class="nav__link">Resources</a></div><div class="nav__actions"><button class="btn-search" data-search-open aria-label="Search"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Search…<span class="kbd">Ctrl K</span></button><button class="btn-icon" id="theme-toggle" aria-label="Switch to light mode"><svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button class="nav__hamburger btn-icon" aria-label="Open navigation menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div></div></nav>
+  <div id="drawer-overlay" class="drawer-overlay"></div>
+  <div id="drawer" class="drawer" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;"><a href="../../index.html" class="nav__brand"><img src="../../assets/images/logo.svg" alt="" width="28" height="28"/><span class="nav__brand-name" style="font-size:.9rem;">AI Learning Hub</span></a><button id="drawer-close" class="btn-icon" aria-label="Close menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><nav style="display:flex;flex-direction:column;gap:4px;margin-bottom:24px;"><a href="../../index.html" class="sidebar-link">🏠 Home</a><a href="../../catalog.html" class="sidebar-link">📚 Catalog</a><a href="../../catalog.html" class="sidebar-link">🗺️ Learning Paths</a><a href="../../glossary.html" class="sidebar-link">📝 Glossary</a><a href="../../resources.html" class="sidebar-link">📁 Resources</a></nav><div id="drawer-nav"></div></div>
+  <div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-hidden="true"><div id="search-backdrop" class="search-modal__backdrop"></div><div class="search-modal__box"><div class="search-modal__input-wrap"><svg class="search-modal__icon" width="18" height="18" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input id="search-input" class="search-modal__input" type="search" placeholder="Search…" autocomplete="off" aria-label="Search input" role="combobox" aria-expanded="false" aria-controls="search-results"/><button id="search-close" class="search-modal__esc">Esc</button></div><div id="search-results" class="search-results" role="listbox"></div><div class="search-footer"><span>↑↓ Navigate</span><span>↵ Select</span><span>Esc Close</span></div></div></div>
+
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main-content lesson-article" id="main-content" role="main">
+      <nav class="breadcrumb"><a href="../../index.html">Home</a><span class="breadcrumb__sep">/</span><a href="../../catalog.html?domain=deep-learning">Deep Learning</a><span class="breadcrumb__sep">/</span><span class="breadcrumb__current">Backpropagation & Gradient Descent</span></nav>
+      <header class="lesson-header">
+        <div class="lesson-header__badges"><span class="badge badge--dl">Deep Learning</span><span class="badge badge--intermediate">Intermediate</span></div>
+        <h1>Backpropagation & Gradient Descent</h1>
+        <div class="lesson-meta"><span class="lesson-meta__item"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v3.5l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 16 min read</span><span>📖 Lesson 2 of 4</span></div>
+      </header>
+
+      <p class="lead">Backpropagation is the algorithm that makes deep learning possible. It computes how much each weight in a network contributed to the final prediction error, then gradient descent uses that information to update every weight in the direction that reduces future errors. Together, they form the learning mechanism of every neural network.</p>
+
+      <h2 id="gradient-descent">Gradient Descent: The Core Idea</h2>
+      <p>Gradient descent is a first-order iterative optimization algorithm for finding the minimum of a function. In machine learning, that function is the <strong>loss function</strong> L(w) — a measure of how wrong the model's predictions are. The gradient ∇L(w) points in the direction of steepest <em>ascent</em>; we subtract it (scaled by a learning rate η) to move downhill toward a minimum:</p>
+      <p><strong>w ← w − η · ∇L(w)</strong></p>
+      <p>The loss landscape for neural networks is high-dimensional, non-convex, and riddled with local minima and saddle points. Despite this theoretical obstacle, in practice gradient descent reliably finds low-loss solutions, especially in overparameterized networks where the number of parameters exceeds the number of training points. Recent research suggests that in such settings, local minima are nearly equivalent in value and saddle points are the greater practical challenge.</p>
+
+      <div class="callout callout--note"><span class="callout__icon">🧠</span><div class="callout__content"><div class="callout__title">Stochastic vs. Batch vs. Mini-Batch</div><div class="callout__body"><strong>Batch GD</strong> computes the gradient over the entire dataset — accurate but slow for large datasets. <strong>Stochastic GD</strong> uses one sample at a time — fast but noisy. <strong>Mini-batch GD</strong> (the standard choice) strikes a balance: compute gradients on a small random subset (e.g., 32–256 samples), combining computational efficiency with stable convergence.</div></div></div>
+
+      <h2 id="chain-rule">The Chain Rule: Calculus Behind Backpropagation</h2>
+      <p>Backpropagation is simply the chain rule of calculus applied efficiently to neural networks. The chain rule tells us how to compute the derivative of a composite function: if y = f(u) and u = g(x), then dy/dx = (dy/du) · (du/dx). In a neural network, the loss is a composition of many functions — each layer, each activation — stacked together.</p>
+      <p>The key insight is that we can compute gradients layer by layer, working backward from the output. The gradient at layer L depends on the gradient at layer L+1, allowing a single forward pass (to compute activations) followed by a single backward pass (to compute gradients) to produce gradients for every parameter in the network. This is dramatically more efficient than individually perturbing each weight and measuring the change in loss.</p>
+
+      <div class="diagram"><figure class="diagram__inner"><svg viewBox="0 0 680 180" width="100%" xmlns="http://www.w3.org/2000/svg"><defs><marker id="bp-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0l10 5-10 5Z" fill="#0EA5E9"/></marker><marker id="fp-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0l10 5-10 5Z" fill="#6366F1"/></marker></defs><rect x="30" y="20" width="100" height="50" rx="8" fill="#6366F1" opacity="0.85"/><text x="80" y="50" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">Input x</text><path d="M130 45h30" stroke="#6366F1" stroke-width="2" marker-end="url(#fp-arrow)"/><rect x="160" y="20" width="100" height="50" rx="8" fill="#8B5CF6" opacity="0.85"/><text x="210" y="38" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">Layer 1</text><text x="210" y="55" text-anchor="middle" fill="#fff" font-size="10" opacity="0.7">W₁, b₁</text><path d="M260 45h30" stroke="#6366F1" stroke-width="2" marker-end="url(#fp-arrow)"/><rect x="290" y="20" width="100" height="50" rx="8" fill="#8B5CF6" opacity="0.85"/><text x="340" y="38" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">Layer 2</text><text x="340" y="55" text-anchor="middle" fill="#fff" font-size="10" opacity="0.7">W₂, b₂</text><path d="M390 45h30" stroke="#6366F1" stroke-width="2" marker-end="url(#fp-arrow)"/><rect x="420" y="20" width="100" height="50" rx="8" fill="#0EA5E9" opacity="0.85"/><text x="470" y="50" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">Loss L</text><text x="80" y="110" text-anchor="middle" fill="#6366F1" font-size="11">▶ Forward pass</text><text x="80" y="130" text-anchor="middle" fill="#6366F1" font-size="11">(compute predictions)</text><text x="470" y="110" text-anchor="middle" fill="#0EA5E9" font-size="11">◀ Backward pass</text><text x="470" y="130" text-anchor="middle" fill="#0EA5E9" font-size="11">(compute gradients)</text><path d="M470 70v50" stroke="#0EA5E9" stroke-width="2" stroke-dasharray="4 3"/><path d="M470 120H340" stroke="#0EA5E9" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#bp-arrow)"/><path d="M340 120H210" stroke="#0EA5E9" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#bp-arrow)"/><path d="M210 120H80" stroke="#0EA5E9" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#bp-arrow)"/></svg><figcaption>Forward pass computes predictions and loss; backward pass propagates gradients from the loss back through each layer using the chain rule.</figcaption></figure></div>
+
+      <h2 id="backpropagation-algorithm">The Backpropagation Algorithm Step by Step</h2>
+      <p>The algorithm operates in four phases for each training example:</p>
+      <ol>
+        <li><strong>Forward pass:</strong> Feed the input through the network, computing and storing the activations at each layer. These cached values are needed during the backward pass.</li>
+        <li><strong>Compute loss:</strong> Compare the network output ŷ to the true label y using the chosen loss function (e.g., cross-entropy, MSE).</li>
+        <li><strong>Backward pass:</strong> Starting at the output layer, compute the gradient of the loss with respect to each layer's output. Then apply the chain rule to compute gradients for weights and biases in the preceding layer. This repeats until the input layer is reached.</li>
+        <li><strong>Update parameters:</strong> Use the computed gradients in an optimizer step (SGD, Adam, etc.) to update every weight and bias in the network.</li>
+      </ol>
+
+      <div class="code-block" data-lang="python"><div class="code-block__header"><span class="code-block__lang">python</span><button class="code-block__copy" type="button">Copy</button></div>
+      <pre><code><span class="kw">import</span> numpy <span class="kw">as</span> np
+
+<span class="kw">def</span> <span class="fn">mse_loss</span>(y_true, y_pred):
+    <span class="kw">return</span> np.mean((y_pred - y_true) ** <span class="nb">2</span>)
+
+<span class="kw">def</span> <span class="fn">mse_gradient</span>(y_true, y_pred):
+    <span class="kw">return</span> <span class="nb">2</span> * (y_pred - y_true) / y_true.shape[<span class="nb">0</span>]
+
+<span class="kw">def</span> <span class="fn">backward_pass</span>(X, y, a1, a2, W2):
+    <span class="cm"># Gradient of loss w.r.t. output</span>
+    dL_da2 = mse_gradient(y, a2)
+    <span class="cm"># Gradient through sigmoid: da/dz = a * (1 - a)</span>
+    dL_dz2 = dL_da2 * a2 * (<span class="nb">1</span> - a2)
+    <span class="cm"># Gradient for W2 and b2</span>
+    dL_dW2 = np.dot(a1.T, dL_dz2)
+    dL_db2 = np.sum(dL_dz2, axis=<span class="nb">0</span>, keepdims=<span class="nb">True</span>)
+    <span class="cm"># Propagate to hidden layer</span>
+    dL_da1 = np.dot(dL_dz2, W2.T)
+    dL_dz1 = dL_da1 * (a1 > <span class="nb">0</span>)  <span class="cm"># ReLU derivative</span>
+    dL_dW1 = np.dot(X.T, dL_dz1)
+    dL_db1 = np.sum(dL_dz1, axis=<span class="nb">0</span>, keepdims=<span class="nb">True</span>)
+    <span class="kw">return</span> dL_dW1, dL_db1, dL_dW2, dL_db2</code></pre></div>
+
+      <h2 id="optimizers">Optimizers Beyond Vanilla SGD</h2>
+      <p>Simple SGD often converges slowly or oscillates in ravines — regions where the loss surface curves more steeply in one direction than another. Modern optimizers incorporate <strong>momentum</strong> to accelerate through consistent gradient directions and dampen oscillations:</p>
+      <ul>
+        <li><strong>SGD with Momentum:</strong> Accumulates a velocity vector v ← αv − η∇L, then w ← w + v. The momentum term α (typically 0.9) smooths out erratic gradient updates.</li>
+        <li><strong>AdaGrad:</strong> Adapts the learning rate per-parameter, shrinking it for frequently updated parameters. Good for sparse data but the learning rate can decay to zero.</li>
+        <li><strong>RMSProp:</strong> Maintains a moving average of squared gradients per parameter, normalizing the learning rate. Handles non-stationary objectives well.</li>
+        <li><strong>Adam:</strong> Combines momentum + RMSProp. Maintains both a first-moment (mean) and second-moment (uncentered variance) estimate per parameter. The most widely used default optimizer.</li>
+      </ul>
+
+      <div class="callout callout--warning"><span class="callout__icon">⚠️</span><div class="callout__content"><div class="callout__title">Learning Rate Tuning</div><div class="callout__body">The learning rate is the single most important hyperparameter. Too high → divergence; too low → painfully slow convergence. A common strategy is learning rate warmup (start small, ramp up) followed by cosine annealing or step decay. The <strong>learning rate finder</strong> (increasing LR over a few epochs to find the steepest descent slope) helps identify a good range.</div></div></div>
+
+      <h2 id="vanishing-exploding">Vanishing and Exploding Gradients</h2>
+      <p>In deep networks, repeated multiplication during backpropagation can cause gradients to vanish (approach zero, halting learning in early layers) or explode (grow exponentially, causing unstable updates). Several techniques mitigate these problems:</p>
+      <p><strong>Gradient clipping</strong> caps the norm of the gradient vector before applying the update, preventing explosive updates. <strong>Proper weight initialization</strong> (Xavier for tanh, He for ReLU) keeps gradient magnitudes stable across layers. <strong>Residual connections</strong> (skip connections) provide a direct gradient highway, allowing signals to bypass intermediate layers entirely. <strong>Batch normalization</strong> stabilizes the distribution of layer inputs, reducing internal covariate shift and smoothing the loss landscape for more predictable gradient behavior.</p>
+
+      <h2 id="summary">Summary</h2>
+      <ul>
+        <li>Gradient descent minimizes the loss function by iteratively moving parameters in the direction opposite the gradient.</li>
+        <li>Backpropagation uses the chain rule to compute gradients efficiently for all parameters in a single forward + backward pass.</li>
+        <li>Mini-batch SGD with momentum is the standard training approach; Adam is the most popular adaptive optimizer.</li>
+        <li>Vanishing/exploding gradients are mitigated via careful initialization, batch normalization, skip connections, and gradient clipping.</li>
+        <li>The learning rate is the most critical hyperparameter — use schedulers and learning rate finders to set it effectively.</li>
+      </ul>
+
+      <div style="display:flex;align-items:center;gap:var(--space-4);margin-top:var(--space-10);padding:var(--space-5) var(--space-6);background:var(--color-bg-surface);border:1px solid var(--color-border);border-radius:var(--radius-xl);">
+        <button id="mark-complete-btn" class="btn btn--ghost" aria-pressed="false" type="button"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M5 8l2.5 2.5 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="btn-label">Mark Complete</span></button>
+        <a href="../../quiz.html?quiz=backpropagation-quiz" class="btn btn--primary">Test Your Knowledge →</a>
+      </div>
+      <nav class="lesson-nav" aria-label="Lesson navigation">
+        <a href="neural-networks.html" class="lesson-nav__btn lesson-nav__btn--prev"><span class="lesson-nav__dir"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4l-4 4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Previous</span><span class="lesson-nav__title">Neural Networks Fundamentals</span></a>
+        <a href="cnn.html" class="lesson-nav__btn lesson-nav__btn--next"><span class="lesson-nav__dir">Next <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lesson-nav__title">Convolutional Neural Networks</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail" id="toc-rail"></aside>
+  </div>
+  <footer class="footer" role="contentinfo"><div class="footer__bottom" style="max-width:var(--page-max);margin:0 auto;padding:var(--space-6) var(--space-8);"><span>© 2026 AI Learning Hub</span><span style="display:flex;gap:16px;"><a href="../../catalog.html" class="footer__link">Catalog</a><a href="../../glossary.html" class="footer__link">Glossary</a></span></div></footer>
+  <script type="module" src="../../assets/js/main.js"></script>
+</body>
+</html>

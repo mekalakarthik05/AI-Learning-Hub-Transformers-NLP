@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LLMs, RAG & AI Agents — AI Learning Hub</title>
+  <meta name="description" content="Explore large language models, retrieval-augmented generation, and AI agents. Covers pretraining, fine-tuning, RLHF, RAG architecture, and autonomous agent design."/>
+  <script>(function(){var s=localStorage.getItem('ai-hub-theme');var m=window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',s?JSON.parse(s):(m?'dark':'light'));})();</script>
+    <link rel="stylesheet" href="../../assets/css/tokens.css"/>
+  <link rel="stylesheet" href="../../assets/css/reset.css"/>
+  <link rel="stylesheet" href="../../assets/css/typography.css"/>
+  <link rel="stylesheet" href="../../assets/css/layout.css"/>
+  <link rel="stylesheet" href="../../assets/css/components.css"/>
+  <link rel="stylesheet" href="../../assets/css/animations.css"/>
+  <link rel="stylesheet" href="../../assets/css/themes.css"/>
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/logo.svg"/>
+</head>
+<body data-page="lesson" data-domain="nlp" data-lesson="llm-overview">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <nav class="nav" role="navigation" aria-label="Main navigation"><div class="nav__inner"><a href="../../index.html" class="nav__brand"><img src="../../assets/images/logo.svg" alt="" class="nav__logo-img" width="32" height="32"/><span class="nav__brand-name">AI Learning Hub</span></a><div class="nav__links" role="list"><a href="../../catalog.html" class="nav__link">Catalog</a><a href="../../catalog.html" class="nav__link">Learning Paths</a><a href="../../glossary.html" class="nav__link">Glossary</a><a href="../../resources.html" class="nav__link">Resources</a></div><div class="nav__actions"><button class="btn-search" data-search-open aria-label="Search"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Search…<span class="kbd">Ctrl K</span></button><button class="btn-icon" id="theme-toggle" aria-label="Switch to light mode"><svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button class="nav__hamburger btn-icon" aria-label="Open navigation menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div></div></nav>
+  <div id="drawer-overlay" class="drawer-overlay"></div>
+  <div id="drawer" class="drawer" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;"><a href="../../index.html" class="nav__brand"><img src="../../assets/images/logo.svg" alt="" width="28" height="28"/><span class="nav__brand-name" style="font-size:.9rem;">AI Learning Hub</span></a><button id="drawer-close" class="btn-icon" aria-label="Close menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><nav style="display:flex;flex-direction:column;gap:4px;margin-bottom:24px;"><a href="../../index.html" class="sidebar-link">🏠 Home</a><a href="../../catalog.html" class="sidebar-link">📚 Catalog</a><a href="../../catalog.html" class="sidebar-link">🗺️ Learning Paths</a><a href="../../glossary.html" class="sidebar-link">📝 Glossary</a><a href="../../resources.html" class="sidebar-link">📁 Resources</a></nav><div id="drawer-nav"></div></div>
+  <div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-hidden="true"><div id="search-backdrop" class="search-modal__backdrop"></div><div class="search-modal__box"><div class="search-modal__input-wrap"><svg class="search-modal__icon" width="18" height="18" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input id="search-input" class="search-modal__input" type="search" placeholder="Search…" autocomplete="off" aria-label="Search input" role="combobox" aria-expanded="false" aria-controls="search-results"/><button id="search-close" class="search-modal__esc">Esc</button></div><div id="search-results" class="search-results" role="listbox"></div><div class="search-footer"><span>↑↓ Navigate</span><span>↵ Select</span><span>Esc Close</span></div></div></div>
+
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main-content lesson-article" id="main-content" role="main">
+      <nav class="breadcrumb"><a href="../../index.html">Home</a><span class="breadcrumb__sep">/</span><a href="../../catalog.html?domain=nlp">NLP</a><span class="breadcrumb__sep">/</span><span class="breadcrumb__current">LLMs, RAG & AI Agents</span></nav>
+      <header class="lesson-header">
+        <div class="lesson-header__badges"><span class="badge badge--nlp">NLP</span><span class="badge badge--intermediate">Intermediate</span></div>
+        <h1>LLMs, RAG & AI Agents</h1>
+        <div class="lesson-meta"><span class="lesson-meta__item"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v3.5l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 17 min read</span><span>📖 Lesson 4 of 4</span></div>
+      </header>
+
+      <p class="lead">Large Language Models represent the culmination of the NLP pipeline — transformers trained at unprecedented scale on internet text. This lesson covers how LLMs are built, how they can be augmented with external knowledge through retrieval-augmented generation, and how they serve as the reasoning engine for autonomous AI agents.</p>
+
+      <h2 id="llm-architecture">Large Language Models</h2>
+      <p>A large language model is a transformer-based neural network with billions of parameters trained on massive text corpora. The core training objective is <strong>next token prediction</strong>: given a sequence of tokens, predict the next token. Despite its simplicity, this autoregressive objective forces the model to learn syntax, semantics, reasoning, factual knowledge, and even some aspects of world models.</p>
+      <p>The training process has two main stages. <strong>Pretraining</strong> trains the model on a large, diverse corpus (trillions of tokens from web pages, books, code, scientific papers) using next-token prediction. This stage consumes thousands of GPU-months and produces the base model. <strong>Fine-tuning</strong> adapts the pretrained model to specific instructions and preferences. <strong>Supervised fine-tuning (SFT)</strong> trains the model on instruction-response pairs to follow human instructions. <strong>Reinforcement Learning from Human Feedback (RLHF)</strong> further aligns the model by training a reward model on human preferences and then optimizing the LLM against that reward using PPO.</p>
+
+      <div class="callout callout--note"><span class="callout__icon">🔬</span><div class="callout__content"><div class="callout__title">Emergent Abilities</div><div class="callout__body">As models cross certain scale thresholds (typically >1B parameters), they exhibit <strong>emergent abilities</strong> not present in smaller models — in-context learning (learning from examples in the prompt), chain-of-thought reasoning, instruction following, and code generation. These abilities appear suddenly at specific model sizes, suggesting fundamental phase transitions in model capability.</div></div></div>
+
+      <div class="code-block" data-lang="python"><div class="code-block__header"><span class="code-block__lang">python</span><button class="code-block__copy" type="button">Copy</button></div>
+      <pre><code><span class="kw">from</span> transformers <span class="kw">import</span> AutoModelForCausalLM, AutoTokenizer
+
+<span class="cm"># Load a pretrained LLM (e.g., Llama 3, Mistral, Phi-3)</span>
+model_name = <span class="st">"microsoft/Phi-3-mini-4k-instruct"</span>
+tokenizer = AutoTokenizer.from_pretrained(model_name)
+model = AutoModelForCausalLM.from_pretrained(model_name)
+
+<span class="cm"># Format an instruction prompt</span>
+prompt = <span class="st">"<|user|>\nExplain what an LLM is in one sentence.<|end|>\n<|assistant|>\n"</span>
+inputs = tokenizer(prompt, return_tensors=<span class="st">"pt"</span>)
+
+<span class="cm"># Generate a response (autoregressive decoding)</span>
+outputs = model.generate(
+    **inputs,
+    max_new_tokens=<span class="nb">50</span>,
+    temperature=<span class="nb">0.7</span>,
+    top_p=<span class="nb">0.9</span>,
+    do_sample=<span class="nb">True</span>
+)
+
+response = tokenizer.decode(outputs[<span class="nb">0</span>], skip_special_tokens=<span class="nb">True</span>)
+<span class="fn">print</span>(response)</code></pre></div>
+
+      <h2 id="rag">Retrieval-Augmented Generation</h2>
+      <p>LLMs have a critical limitation: their knowledge is frozen at the time of training. A model trained in 2023 doesn't know about events in 2024. They also hallucinate — generating plausible but incorrect information. <strong>Retrieval-Augmented Generation (RAG)</strong> addresses both problems by giving the LLM access to an external knowledge base.</p>
+      <p>A RAG system works in three phases. First, a <strong>retriever</strong> searches a document store for passages relevant to the user's question, using embeddings and vector similarity search (cosine similarity in a vector database like Pinecone, Chroma, or FAISS). Second, the retrieved passages are inserted into the LLM's context window as part of a structured prompt. Third, the LLM generates an answer grounded in the retrieved context, with the instruction to use only the provided information.</p>
+
+      <div class="diagram"><figure class="diagram__inner"><svg viewBox="0 0 700 160" width="100%" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="55" width="140" height="50" rx="8" fill="#818CF8" opacity="0.9"/><text x="80" y="86" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">User Query</text><path d="M150 80h30" stroke="#818CF8" stroke-width="2" marker-end="url(#rag-arrow)"/><rect x="180" y="30" width="140" height="50" rx="8" fill="#06B6D4" opacity="0.9"/><text x="250" y="61" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">Vector Search</text><path d="M250 80v30" stroke="#06B6D4" stroke-width="2" stroke-dasharray="4 3"/><rect x="180" y="110" width="140" height="40" rx="8" fill="#1A2235" stroke="#22D3EE" stroke-width="1"/><text x="250" y="136" text-anchor="middle" fill="#22D3EE" font-size="11">Document Store</text><rect x="340" y="30" width="140" height="100" rx="10" fill="#10B981" opacity="0.15" stroke="#10B981" stroke-width="1"/><text x="410" y="62" text-anchor="middle" fill="#10B981" font-size="12" font-weight="600">Context + Query</text><text x="410" y="82" text-anchor="middle" fill="#94A3B8" font-size="11">Prompt with</text><text x="410" y="98" text-anchor="middle" fill="#94A3B8" font-size="11">retrieved chunks</text><path d="M180 55l160 0" stroke="#818CF8" stroke-width="2" marker-end="url(#rag-arrow)"/><rect x="500" y="55" width="140" height="50" rx="8" fill="#F59E0B" opacity="0.9"/><text x="570" y="86" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">LLM Response</text><path d="M320 80h20" stroke="#818CF8" stroke-width="2" marker-end="url(#rag-arrow)"/><defs><marker id="rag-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0l10 5-10 5Z" fill="#818CF8"/></marker></defs></svg><figcaption>Retrieval-Augmented Generation: a user query is used to retrieve relevant documents via vector search, which are then injected into the prompt context for a grounded LLM response.</figcaption></figure></div>
+
+      <p>RAG has become the standard architecture for production LLM applications because it keeps the knowledge base updatable without retraining, reduces hallucinations by grounding responses in retrieved evidence, and allows the system to cite sources for verification. Advanced RAG systems incorporate query rewriting, multi-hop retrieval, re-ranking, and hybrid search (combining semantic and keyword search).</p>
+
+      <h2 id="ai-agents">AI Agents</h2>
+      <p>An <strong>AI agent</strong> extends an LLM with the ability to perceive its environment, reason about goals, use tools, and take actions. While a bare LLM is a text-in-text-out system, an agent uses the LLM as its "brain" within a loop that includes observation, planning, and action execution.</p>
+      <p>The core agent loop consists of several steps. The agent receives a task and observes the current state (via tool outputs or environment feedback). The LLM reasons about what to do next — this might involve decomposing the task into sub-steps (chain-of-thought), deciding which tool to call, or generating a final answer. The agent then executes an action: calling an API, running code, searching the web, reading a file, or generating text. The result of that action becomes the new observation, and the loop continues until the task is complete.</p>
+
+      <div class="callout callout--tip"><span class="callout__icon">🛠️</span><div class="callout__content"><div class="callout__title">The Tool-Use Paradigm</div><div class="callout__body">The key enabler of modern AI agents is the function-calling capability built into LLMs. Models like GPT-4, Claude, and Llama 3 can be given structured descriptions of available tools (with names, parameters, and schemas) and will output a formatted tool call when appropriate. Frameworks like LangChain, AutoGen, and CrewAI orchestrate multi-agent systems where agents delegate tasks to each other.</div></div></div>
+
+      <div class="code-block" data-lang="python"><div class="code-block__header"><span class="code-block__lang">python</span><button class="code-block__copy" type="button">Copy</button></div>
+      <pre><code><span class="kw">import</span> json
+
+<span class="kw">def</span> <span class="fn">agent_loop</span>(llm, task, tools, max_steps=<span class="nb">10</span>):
+    messages = [{<span class="st">"role"</span>: <span class="st">"system"</span>, <span class="st">"content"</span>: <span class="st">"You are a helpful agent."</span>},
+                {<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: task}]
+
+    <span class="kw">for</span> step <span class="kw">in</span> <span class="nb">range</span>(max_steps):
+        response = llm.generate(messages, tools=tools)
+        msg = response[<span class="st">"choices"</span>][<span class="nb">0</span>][<span class="st">"message"</span>]
+
+        <span class="kw">if</span> msg.get(<span class="st">"tool_calls"</span>):
+            <span class="kw">for</span> call <span class="kw">in</span> msg[<span class="st">"tool_calls"</span>]:
+                result = <span class="fn">execute_tool</span>(call[<span class="st">"function"</span>])
+                messages.append({<span class="st">"role"</span>: <span class="st">"tool"</span>,
+                                <span class="st">"content"</span>: result,
+                                <span class="st">"tool_call_id"</span>: call[<span class="st">"id"</span>]})
+        <span class="kw">else</span>:
+            <span class="kw">return</span> msg[<span class="st">"content"</span>]
+
+    <span class="kw">return</span> <span class="st">"Max steps reached."</span></code></pre></div>
+
+      <h2 id="ethical-considerations">Ethical Considerations</h2>
+      <p>The power of LLMs and agents comes with significant responsibilities. <strong>Hallucinations</strong> — confident generation of false information — remain an unsolved challenge. <strong>Bias and fairness</strong> issues arise from training data that reflects societal biases. <strong>Safety and alignment</strong> research focuses on ensuring models behave according to human values, refuse harmful requests, and remain controllable. <strong>Environmental cost</strong> is also a concern: training a single large LLM can emit as much CO₂ as several transatlantic flights. Techniques like quantization, distillation, and efficient architectures are actively reducing this footprint.</p>
+
+      <h2 id="summary">Summary</h2>
+      <ul>
+        <li>LLMs are transformer-based models trained on massive text corpora using next-token prediction, exhibiting emergent abilities at scale.</li>
+        <li>Fine-tuning (SFT + RLHF) adapts pretrained models to follow instructions and align with human preferences.</li>
+        <li>RAG augments LLMs with external knowledge retrieval, reducing hallucinations and enabling updatable knowledge bases.</li>
+        <li>AI agents extend LLMs with tool use, planning, and multi-step reasoning to autonomously complete complex tasks.</li>
+        <li>Ethical considerations around hallucination, bias, safety, and environmental impact are critical to responsible deployment.</li>
+      </ul>
+
+      <div style="display:flex;align-items:center;gap:var(--space-4);margin-top:var(--space-10);padding:var(--space-5) var(--space-6);background:var(--color-bg-surface);border:1px solid var(--color-border);border-radius:var(--radius-xl);">
+        <button id="mark-complete-btn" class="btn btn--ghost" aria-pressed="false" type="button"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M5 8l2.5 2.5 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="btn-label">Mark Complete</span></button>
+        <a href="../../quiz.html?quiz=nlp-llm-overview-quiz" class="btn btn--primary">Take the Quiz →</a>
+      </div>
+      <nav class="lesson-nav" aria-label="Lesson navigation">
+        <a href="transformers.html" class="lesson-nav__btn lesson-nav__btn--prev"><span class="lesson-nav__dir"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4l-4 4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Previous</span><span class="lesson-nav__title">Transformers & Attention Mechanisms</span></a>
+        <a href="../../catalog.html?domain=nlp" class="lesson-nav__btn lesson-nav__btn--next"><span class="lesson-nav__dir">Next <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lesson-nav__title">All NLP Lessons</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail" id="toc-rail"></aside>
+  </div>
+  <footer class="footer" role="contentinfo"><div class="footer__bottom" style="max-width:var(--page-max);margin:0 auto;padding:var(--space-6) var(--space-8);"><span>© 2026 AI Learning Hub</span><span style="display:flex;gap:16px;"><a href="../../catalog.html" class="footer__link">Catalog</a><a href="../../glossary.html" class="footer__link">Glossary</a></span></div></footer>
+  <script type="module" src="../../assets/js/main.js"></script>
+</body>
+</html>

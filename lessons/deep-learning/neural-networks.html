@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Neural Networks Fundamentals — AI Learning Hub</title>
+  <meta name="description" content="Learn the fundamentals of neural networks: perceptrons, activation functions, forward propagation, layers, and how they learn. The foundation of deep learning."/>
+  <script>(function(){var s=localStorage.getItem('ai-hub-theme');var m=window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',s?JSON.parse(s):(m?'dark':'light'));})();</script>
+    <link rel="stylesheet" href="../../assets/css/tokens.css"/>
+  <link rel="stylesheet" href="../../assets/css/reset.css"/>
+  <link rel="stylesheet" href="../../assets/css/typography.css"/>
+  <link rel="stylesheet" href="../../assets/css/layout.css"/>
+  <link rel="stylesheet" href="../../assets/css/components.css"/>
+  <link rel="stylesheet" href="../../assets/css/animations.css"/>
+  <link rel="stylesheet" href="../../assets/css/themes.css"/>
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/logo.svg"/>
+</head>
+<body data-page="lesson" data-domain="deep-learning" data-lesson="neural-networks">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <nav class="nav" role="navigation" aria-label="Main navigation"><div class="nav__inner"><a href="../../index.html" class="nav__brand"><img src="../../assets/images/logo.svg" alt="" class="nav__logo-img" width="32" height="32"/><span class="nav__brand-name">AI Learning Hub</span></a><div class="nav__links" role="list"><a href="../../catalog.html" class="nav__link">Catalog</a><a href="../../catalog.html" class="nav__link">Learning Paths</a><a href="../../glossary.html" class="nav__link">Glossary</a><a href="../../resources.html" class="nav__link">Resources</a></div><div class="nav__actions"><button class="btn-search" data-search-open aria-label="Search"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Search…<span class="kbd">Ctrl K</span></button><button class="btn-icon" id="theme-toggle" aria-label="Switch to light mode"><svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button class="nav__hamburger btn-icon" aria-label="Open navigation menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div></div></nav>
+  <div id="drawer-overlay" class="drawer-overlay"></div>
+  <div id="drawer" class="drawer" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;"><a href="../../index.html" class="nav__brand"><img src="../../assets/images/logo.svg" alt="" width="28" height="28"/><span class="nav__brand-name" style="font-size:.9rem;">AI Learning Hub</span></a><button id="drawer-close" class="btn-icon" aria-label="Close menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><nav style="display:flex;flex-direction:column;gap:4px;margin-bottom:24px;"><a href="../../index.html" class="sidebar-link">🏠 Home</a><a href="../../catalog.html" class="sidebar-link">📚 Catalog</a><a href="../../catalog.html" class="sidebar-link">🗺️ Learning Paths</a><a href="../../glossary.html" class="sidebar-link">📝 Glossary</a><a href="../../resources.html" class="sidebar-link">📁 Resources</a></nav><div id="drawer-nav"></div></div>
+  <div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-hidden="true"><div id="search-backdrop" class="search-modal__backdrop"></div><div class="search-modal__box"><div class="search-modal__input-wrap"><svg class="search-modal__icon" width="18" height="18" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input id="search-input" class="search-modal__input" type="search" placeholder="Search…" autocomplete="off" aria-label="Search input" role="combobox" aria-expanded="false" aria-controls="search-results"/><button id="search-close" class="search-modal__esc">Esc</button></div><div id="search-results" class="search-results" role="listbox"></div><div class="search-footer"><span>↑↓ Navigate</span><span>↵ Select</span><span>Esc Close</span></div></div></div>
+
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main-content lesson-article" id="main-content" role="main">
+      <nav class="breadcrumb"><a href="../../index.html">Home</a><span class="breadcrumb__sep">/</span><a href="../../catalog.html?domain=deep-learning">Deep Learning</a><span class="breadcrumb__sep">/</span><span class="breadcrumb__current">Neural Networks Fundamentals</span></nav>
+      <header class="lesson-header">
+        <div class="lesson-header__badges"><span class="badge badge--dl">Deep Learning</span><span class="badge badge--intermediate">Intermediate</span></div>
+        <h1>Neural Networks Fundamentals</h1>
+        <div class="lesson-meta"><span class="lesson-meta__item"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v3.5l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 14 min read</span><span>📖 Lesson 1 of 4</span></div>
+      </header>
+
+      <p class="lead">Neural networks are the computational engine behind the deep learning revolution. Inspired by the brain's network of interconnected neurons, these models can learn extraordinarily complex patterns from data — powering everything from voice assistants to self-driving cars.</p>
+
+      <h2 id="the-perceptron">The Perceptron: Building Block of Neural Networks</h2>
+      <p>The perceptron, introduced by Frank Rosenblatt in 1958, is the simplest form of a neural network. It takes a vector of input features <strong>x = (x₁, x₂, …, x<sub>n</sub>)</strong>, multiplies each by a corresponding weight <strong>w</strong>, adds a bias term <strong>b</strong>, and passes the result through an activation function to produce an output. Mathematically: <strong>ŷ = φ(w·x + b)</strong>, where φ is the activation function.</p>
+      <p>A single perceptron can only learn linearly separable patterns — it famously cannot solve the XOR problem, as Minsky and Papert demonstrated in 1969. This limitation arises because a single layer of perceptrons draws a linear decision boundary. To model non-linear relationships, we must stack multiple perceptrons into layers, creating what we now call a <strong>multilayer perceptron</strong> (MLP).</p>
+      <p>Modern neural networks extend this idea dramatically. They compose thousands or even millions of these units organized into layers, each layer learning increasingly abstract representations of the input data. The "depth" of these stacked layers is what gives deep learning its name and its power.</p>
+
+      <div class="diagram"><figure class="diagram__inner"><svg viewBox="0 0 640 200" width="100%" xmlns="http://www.w3.org/2000/svg"><defs><marker id="n-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0l10 5-10 5Z" fill="#6366F1"/></marker></defs><rect x="20" y="75" width="100" height="60" rx="8" fill="#6366F1" opacity="0.85"/><text x="70" y="108" text-anchor="middle" fill="#fff" font-size="13" font-weight="600">Input Layer</text><circle cx="70" cy="100" r="16" fill="none" stroke="#fff" stroke-width="1" opacity="0.5"/><path d="M120 105h30" stroke="#6366F1" stroke-width="2" marker-end="url(#n-arrow)"/><rect x="150" y="60" width="100" height="60" rx="8" fill="#8B5CF6" opacity="0.85"/><text x="200" y="93" text-anchor="middle" fill="#fff" font-size="13" font-weight="600">Hidden 1</text><path d="M250 90h30" stroke="#8B5CF6" stroke-width="2" marker-end="url(#n-arrow)"/><rect x="280" y="60" width="100" height="60" rx="8" fill="#8B5CF6" opacity="0.85"/><text x="330" y="93" text-anchor="middle" fill="#fff" font-size="13" font-weight="600">Hidden 2</text><path d="M380 90h30" stroke="#8B5CF6" stroke-width="2" marker-end="url(#n-arrow)"/><rect x="410" y="75" width="100" height="60" rx="8" fill="#8B5CF6" opacity="0.85"/><text x="460" y="108" text-anchor="middle" fill="#fff" font-size="13" font-weight="600">Hidden 3</text><path d="M510 105h30" stroke="#8B5CF6" stroke-width="2" marker-end="url(#n-arrow)"/><rect x="540" y="75" width="80" height="60" rx="8" fill="#0EA5E9" opacity="0.9"/><text x="580" y="108" text-anchor="middle" fill="#fff" font-size="13" font-weight="600">Output</text><text x="330" y="45" text-anchor="middle" fill="#8B5CF6" font-size="11">× N hidden layers</text><line x1="330" y1="120" x2="330" y2="145" stroke="#8B5CF6" stroke-width="1.5" stroke-dasharray="4 3"/><text x="330" y="165" text-anchor="middle" fill="#8B5CF6" font-size="11">Deep = 3+ hidden layers</text></svg><figcaption>A deep neural network with multiple hidden layers. Each layer transforms the data into progressively more abstract representations.</figcaption></figure></div>
+
+      <h2 id="activation-functions">Activation Functions: Adding Non-Linearity</h2>
+      <p>Without activation functions, stacking linear layers would still produce a linear transformation — no matter how many layers you added. Activation functions introduce non-linearity, allowing the network to approximate arbitrarily complex functions. This is the <strong>universal approximation theorem</strong>: a feedforward network with a single hidden layer containing enough neurons can approximate any continuous function to any desired accuracy.</p>
+
+      <h3 id="sigmoid-tanh">Sigmoid and Tanh</h3>
+      <p>The sigmoid function σ(z) = 1 / (1 + e<sup>-z</sup>) squashes values to the range (0, 1), making it useful for binary classification output. The hyperbolic tangent tanh(z) = (e<sup>z</sup> - e<sup>-z</sup>) / (e<sup>z</sup> + e<sup>-z</sup>) squashes to (-1, 1) and is zero-centered, often making it a better choice for hidden layers. Both suffer from the <strong>vanishing gradient problem</strong> — for large |z|, gradients become extremely small, slowing or halting learning in deep networks.</p>
+
+      <h3 id="relu">ReLU and Variants</h3>
+      <p>The Rectified Linear Unit — ReLU(z) = max(0, z) — is the most widely used activation in modern deep learning. It is computationally efficient, does not saturate for positive values, and introduces sparsity (many neurons output exactly zero). Variants like Leaky ReLU (allowing a small negative slope) and ELU address the "dying ReLU" problem where neurons can permanently become inactive.</p>
+
+      <div class="code-block" data-lang="python"><div class="code-block__header"><span class="code-block__lang">python</span><button class="code-block__copy" type="button">Copy</button></div>
+      <pre><code><span class="kw">import</span> numpy <span class="kw">as</span> np
+
+<span class="kw">def</span> <span class="fn">sigmoid</span>(z):
+    <span class="kw">return</span> <span class="nb">1</span> / (<span class="nb">1</span> + np.exp(-z))
+
+<span class="kw">def</span> <span class="fn">relu</span>(z):
+    <span class="kw">return</span> np.maximum(<span class="nb">0</span>, z)
+
+<span class="kw">def</span> <span class="fn">forward_pass</span>(X, W1, b1, W2, b2):
+    <span class="cm"># Hidden layer with ReLU</span>
+    z1 = np.dot(X, W1) + b1
+    a1 = relu(z1)
+    <span class="cm"># Output layer with sigmoid</span>
+    z2 = np.dot(a1, W2) + b2
+    a2 = sigmoid(z2)
+    <span class="kw">return</span> a2
+
+<span class="cm"># Example: 4 input features, 5 hidden units, 1 output</span>
+X = np.random.randn(<span class="nb">1</span>, <span class="nb">4</span>)
+W1 = np.random.randn(<span class="nb">4</span>, <span class="nb">5</span>) * <span class="nb">0.01</span>
+b1 = np.zeros((<span class="nb">1</span>, <span class="nb">5</span>))
+W2 = np.random.randn(<span class="nb">5</span>, <span class="nb">1</span>) * <span class="nb">0.01</span>
+b2 = np.zeros((<span class="nb">1</span>, <span class="nb">1</span>))
+prediction = forward_pass(X, W1, b1, W2, b2)
+<span class="fn">print</span>(<span class="st">f"Prediction: {prediction[0,0]:.4f}"</span>)</code></pre></div>
+
+      <h2 id="forward-propagation">Forward Propagation: How Data Flows</h2>
+      <p>Forward propagation is the process of passing input data through the network to produce a prediction. Each layer computes <strong>z = W·a + b</strong> (the weighted sum of inputs plus bias) and then applies the activation function <strong>a = φ(z)</strong>. The output of one layer becomes the input to the next.</p>
+      <p>The dimensions must align: if layer L has m neurons and layer L+1 has n neurons, the weight matrix W<sup>L</sup> has shape (m, n). This matrix multiplication is highly parallelizable on GPUs, which is why deep learning accelerators are essential for training large networks efficiently. Modern frameworks like PyTorch and TensorFlow handle all of this under the hood, but understanding the mechanics is critical for debugging and optimization.</p>
+
+      <div class="callout callout--tip"><span class="callout__icon">⚡</span><div class="callout__content"><div class="callout__title">GPU Acceleration</div><div class="callout__body">Matrix multiplications in forward (and backward) propagation are trivially parallelizable. A modern GPU with thousands of cores can perform these operations orders of magnitude faster than a CPU. This is why the deep learning boom coincided with the advent of general-purpose GPU computing (CUDA, cuDNN).</div></div></div>
+
+      <h2 id="weight-initialization">Weight Initialization and the Vanishing Gradient Problem</h2>
+      <p>Initializing weights is surprisingly important. If weights are too large, activations saturate and gradients vanish. If they are too small, signals die out entirely as they pass through layers. Several initialization schemes have been developed:</p>
+      <ul>
+        <li><strong>Xavier/Glorot Initialization:</strong> Weights are drawn from a distribution with variance 2 / (n<sub>in</sub> + n<sub>out</sub>). Designed for sigmoid/tanh activations to maintain signal variance across layers.</li>
+        <li><strong>He Initialization:</strong> Variance of 2 / n<sub>in</sub>. Designed specifically for ReLU activations, accounting for the fact that ReLU zeros out half the neurons.</li>
+      </ul>
+      <p>The vanishing gradient problem occurs when gradients become exponentially smaller as they propagate backward through many layers. Sigmoid and tanh are especially prone to this because their derivatives saturate near zero for large |z|. ReLU largely mitigates this in the positive region, and architectures like residual networks (ResNets) with skip connections bypass the problem entirely by providing alternative gradient pathways.</p>
+
+      <h2 id="building-a-network">Building a Neural Network in Practice</h2>
+      <p>A practical workflow for building neural networks involves several design decisions beyond the architecture itself. First, you must choose a <strong>loss function</strong> appropriate to your task: mean squared error for regression, cross-entropy for classification. Then select an <strong>optimizer</strong> (SGD, Adam, RMSProp) that controls how weights are updated. The <strong>learning rate</strong> is the most important hyperparameter — too high and training diverges, too low and it stalls.</p>
+      <p>Regularization is equally important. Beyond L1/L2 weight penalties, <strong>dropout</strong> randomly sets a fraction of neurons to zero during training, forcing the network to learn redundant representations. <strong>Batch normalization</strong> normalizes layer outputs during training, stabilizing the learning process and allowing higher learning rates. Together, these techniques transform an unstable, overfitting network into a robust, generalizing model.</p>
+
+      <div class="callout callout--note"><span class="callout__icon">🔑</span><div class="callout__content"><div class="callout__title">The Universal Approximation Theorem</div><div class="callout__body">Cybenko (1989) proved that a feedforward network with a single hidden layer containing a finite number of neurons can approximate any continuous function on a compact subset of ℝⁿ, given a non-constant, bounded, and continuous activation function. Depth is not strictly necessary for approximation power — but it dramatically reduces the number of neurons required for efficient representation.</div></div></div>
+
+      <h2 id="summary">Summary</h2>
+      <ul>
+        <li>Neural networks consist of layers of interconnected neurons, each computing a weighted sum plus bias followed by a non-linear activation.</li>
+        <li>Activation functions (ReLU, sigmoid, tanh) introduce non-linearity, enabling the network to model complex patterns.</li>
+        <li>Forward propagation passes data through the network; the output is compared against the true label via a loss function.</li>
+        <li>Weight initialization, regularization (dropout, batch norm), and optimizer choice are critical to successful training.</li>
+        <li>The universal approximation theorem guarantees that a sufficiently wide network can approximate any continuous function.</li>
+      </ul>
+
+      <div style="display:flex;align-items:center;gap:var(--space-4);margin-top:var(--space-10);padding:var(--space-5) var(--space-6);background:var(--color-bg-surface);border:1px solid var(--color-border);border-radius:var(--radius-xl);">
+        <button id="mark-complete-btn" class="btn btn--ghost" aria-pressed="false" type="button"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M5 8l2.5 2.5 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="btn-label">Mark Complete</span></button>
+        <a href="../../quiz.html?quiz=neural-networks-quiz" class="btn btn--primary">Test Your Knowledge →</a>
+      </div>
+      <nav class="lesson-nav" aria-label="Lesson navigation">
+        <a href="../../catalog.html?domain=deep-learning" class="lesson-nav__btn lesson-nav__btn--prev"><span class="lesson-nav__dir"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4l-4 4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Previous</span><span class="lesson-nav__title">All Deep Learning Lessons</span></a>
+        <a href="backpropagation.html" class="lesson-nav__btn lesson-nav__btn--next"><span class="lesson-nav__dir">Next <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lesson-nav__title">Backpropagation & Gradient Descent</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail" id="toc-rail"></aside>
+  </div>
+  <footer class="footer" role="contentinfo"><div class="footer__bottom" style="max-width:var(--page-max);margin:0 auto;padding:var(--space-6) var(--space-8);"><span>© 2026 AI Learning Hub</span><span style="display:flex;gap:16px;"><a href="../../catalog.html" class="footer__link">Catalog</a><a href="../../glossary.html" class="footer__link">Glossary</a></span></div></footer>
+  <script type="module" src="../../assets/js/main.js"></script>
+</body>
+</html>

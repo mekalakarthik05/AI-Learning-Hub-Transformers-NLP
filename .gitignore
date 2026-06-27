@@ -1,0 +1,25 @@
+# AI Learning Hub — .gitignore
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node / Build (if any)
+node_modules/
+dist/
+build/
+*.log
+
+# Environment
+.env
+.env.local
+
+# Temp
+*.tmp
